@@ -72,10 +72,21 @@
                 <span>Payment</span>
                 <span>Cash on Delivery</span>
             </div>
-            <div class="track-info-row total">
-                <span>Amount Due</span>
-                <span>৳@Model.Total.ToString("N0")</span>
-            </div>
+           <div class="track-info-row total">
+    @if (Model.Status == "Delivered")
+    {
+        <span style="color:var(--green);">
+            <i class="fa fa-circle-check" style="color:#27ae60; margin-right:6px;"></i>
+            Amount Paid
+        </span>
+        <span style="color:#27ae60;">৳@Model.Total.ToString("N0")</span>
+    }
+    else
+    {
+        <span>Amount Due on Delivery</span>
+        <span>৳@Model.Total.ToString("N0")</span>
+    }
+</div>
         </div>
 
         <div class="track-info-box">

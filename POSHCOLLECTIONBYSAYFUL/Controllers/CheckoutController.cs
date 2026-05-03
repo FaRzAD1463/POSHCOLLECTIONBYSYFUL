@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using POSHCOLLECTIONBYSYFUL.Data;
 using POSHCOLLECTIONBYSYFUL.Models;
 using POSHCOLLECTIONBYSYFUL.ViewModels;
+using POSHCOLLECTIONBYSYFUL.Services;
 using System.Security.Claims;
 
 namespace POSHCOLLECTIONBYSYFUL.Controllers
@@ -11,27 +12,29 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
     {
         private readonly ApplicationDbContext _db;
         private readonly IHttpContextAccessor _http;
+        private readonly EmailService _email;
 
-        public CheckoutController(ApplicationDbContext db, IHttpContextAccessor http)
+        public CheckoutController(
+            ApplicationDbContext db,
+            IHttpContextAccessor http,
+            EmailService email)
         {
             _db = db;
             _http = http;
+            _email = email;
         }
 
-        // ── Same stable CartId used by CartController ──
         private string SessionId
         {
             get
             {
                 var session = _http.HttpContext!.Session;
                 var cartId = session.GetString("CartId");
-
                 if (string.IsNullOrEmpty(cartId))
                 {
                     cartId = Guid.NewGuid().ToString();
                     session.SetString("CartId", cartId);
                 }
-
                 return cartId;
             }
         }
@@ -72,7 +75,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             var subtotal = items.Sum(i => i.Product.Price * i.Quantity);
             var shipping = subtotal >= 5000 ? 0 : 150;
 
-            // ── Determine user identity ──
+            // ── Determine user ID ──
             string userId;
             if (User.Identity!.IsAuthenticated)
             {
@@ -80,7 +83,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             }
             else
             {
-                // Save guest ID in session so they can view their orders
                 var guestId = _http.HttpContext!.Session.GetString("GuestId");
                 if (string.IsNullOrEmpty(guestId))
                 {
@@ -109,6 +111,31 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             await _db.Orders.AddAsync(order);
             _db.CartItems.RemoveRange(items);
             await _db.SaveChangesAsync();
+
+            // ── Send confirmation email (don't crash if it fails) ──
+            try
+            {
+                var emailItems = items.Select(i => (
+                    ProductName: i.Product.Name,
+                    Size: i.SelectedSize,
+                    Qty: i.Quantity,
+                    Price: i.Product.Price
+                )).ToList();
+
+                await _email.SendOrderConfirmationAsync(
+                    toEmail: vm.Email,
+                    toName: $"{vm.FirstName} {vm.LastName}",
+                    orderId: order.Id,
+                    total: order.Total,
+                    shippingAddress: order.ShippingAddress,
+                    items: emailItems
+                );
+            }
+            catch (Exception ex)
+            {
+                // Log error but don't stop the order from completing
+                Console.WriteLine($"Email failed: {ex.Message}");
+            }
 
             TempData["OrderId"] = order.Id;
             return RedirectToAction("Confirmation");

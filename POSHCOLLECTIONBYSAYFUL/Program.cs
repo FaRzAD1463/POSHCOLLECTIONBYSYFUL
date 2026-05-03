@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using POSHCOLLECTIONBYSYFUL.Models;
 using POSHCOLLECTIONBYSYFUL.Data;
+using POSHCOLLECTIONBYSYFUL.Services;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +38,7 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<EmailService>();
 
 var app = builder.Build();
 
