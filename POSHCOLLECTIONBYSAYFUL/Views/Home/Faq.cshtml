@@ -1,0 +1,196 @@
+﻿@{
+    ViewData["Title"] = "FAQ";
+}
+
+<div class="page-hero">
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about Posh Collection By Syful</p>
+</div>
+
+<div class="static-layout">
+
+    <div class="faq-section">
+        <h2>Orders & Payment</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    How do I place an order?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Browse our collection, select your size and click ADD TO BAG. When you're ready go to your bag and click PROCEED TO CHECKOUT. Fill in your delivery details and click PLACE ORDER.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    What payment methods do you accept?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We currently accept cash on delivery for all orders across Bangladesh. Online payment via bKash, Nagad and card payment is coming soon.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Can I modify or cancel my order after placing it?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>You can cancel or modify your order within 1 hour of placing it by contacting us immediately. Once the order is dispatched we are unable to make changes.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Do I need an account to place an order?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>You can checkout as a guest without an account. However creating an account lets you track your orders, save items to your wishlist and checkout faster next time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-section">
+        <h2>Shipping & Delivery</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    How long does delivery take?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Standard delivery takes 3 – 5 business days across Bangladesh. Express delivery within Dhaka takes 1 – 2 business days.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Is there free shipping?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes — all orders over ৳5,000 qualify for free standard shipping. Orders below ৳5,000 have a flat shipping fee of ৳150.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    How do I track my order?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Once your order is dispatched you will receive a tracking number via email. You can also check your order status anytime from your account's order history page.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Do you ship outside Bangladesh?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We currently only ship within Bangladesh. International shipping is something we are actively working on and will announce soon.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-section">
+        <h2>Returns & Refunds</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    What is your return policy?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We offer free returns within 30 days of delivery. Items must be unworn, unwashed and in their original condition with all tags attached.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    How long does a refund take?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Once we receive and inspect the returned item your refund will be processed within 5 – 7 business days.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    What if I received a wrong or faulty item?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We are sorry about that. Please contact us immediately with your order number and photos of the item. We will arrange a free return and send you a replacement or issue a full refund.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-section">
+        <h2>Products & Sizing</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    How do I find my size?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Check our <a asp-controller="Home" asp-action="SizeGuide">Size Guide</a> for detailed measurements. If you are between sizes we recommend sizing up for a more comfortable fit.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Are your products authentic?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes — every product sold by Posh Collection By Syful is 100% authentic. We source directly from verified suppliers and stand behind the quality of every item.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    How do I care for my garments?
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Always follow the care label instructions on each garment. Most of our items are machine washable on a gentle cycle with cold water. Avoid tumble drying delicate fabrics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-banner">
+        <i class="fa fa-circle-question"></i>
+        <p>
+            Still have a question?
+            <a asp-controller="Home" asp-action="Contact">Contact our team</a>
+            — we're happy to help.
+        </p>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        function toggleFaq(btn) {
+            const item   = btn.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const icon   = btn.querySelector('i');
+            const isOpen = item.classList.contains('open');
+
+            // close all
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.faq-answer').style.maxHeight = null;
+                i.querySelector('i').style.transform = 'rotate(0deg)';
+            });
+
+            // open clicked if it was closed
+            if (!isOpen) {
+                item.classList.add('open');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+}

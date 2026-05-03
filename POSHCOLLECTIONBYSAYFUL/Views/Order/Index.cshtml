@@ -1,0 +1,41 @@
+﻿@model OrderViewModel
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="orders-layout">
+    <h2>MY ORDERS</h2>
+
+    @if (!Model.Orders.Any())
+    {
+        <div class="empty-state">
+            <i class="fa fa-box-open"></i>
+            <p>You haven't placed any orders yet.</p>
+            <a asp-controller="Product" asp-action="Index" class="btn-hero">START SHOPPING</a>
+        </div>
+    }
+    else
+    {
+        <div class="orders-table">
+            <div class="orders-header">
+                <span>Order ID</span>
+                <span>Date</span>
+                <span>Total</span>
+                <span>Status</span>
+                <span></span>
+            </div>
+            @foreach (var order in Model.Orders)
+            {
+                <div class="orders-row">
+                    <span>#@order.Id</span>
+                    <span>@order.OrderDate.ToString("dd MMM yyyy")</span>
+                    <span>৳@order.Total.ToString("N0")</span>
+                    <span class="badge-status @order.Status.ToLower()">@order.Status</span>
+                    <span>
+                        <a asp-controller="Order" asp-action="Detail" asp-route-id="@order.Id">View →</a>
+                    </span>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,124 @@
+﻿@model AdminOrderViewModel
+@{ ViewData["Title"] = "Orders"; Layout = "~/Views/Admin/_AdminLayout.cshtml"; }
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3>All Orders (@Model.Orders.Count)</h3>
+        <div class="filter-btns">
+            <a asp-controller="AdminOrder" asp-action="Index"
+               class="@(Model.FilterStatus == null ? "active" : "")">All</a>
+            <a asp-controller="AdminOrder" asp-action="Index"
+               asp-route-status="Pending"
+               class="@(Model.FilterStatus == "Pending" ? "active" : "")">Pending</a>
+            <a asp-controller="AdminOrder" asp-action="Index"
+               asp-route-status="Processing"
+               class="@(Model.FilterStatus == "Processing" ? "active" : "")">Processing</a>
+            <a asp-controller="AdminOrder" asp-action="Index"
+               asp-route-status="Shipped"
+               class="@(Model.FilterStatus == "Shipped" ? "active" : "")">Shipped</a>
+            <a asp-controller="AdminOrder" asp-action="Index"
+               asp-route-status="Delivered"
+               class="@(Model.FilterStatus == "Delivered" ? "active" : "")">Delivered</a>
+        </div>
+    </div>
+
+    @if (!Model.Orders.Any())
+    {
+        <div style="padding:48px; text-align:center; color:#aaa;">
+            <i class="fa fa-box-open" style="font-size:2rem; margin-bottom:12px; display:block;"></i>
+            No orders found.
+        </div>
+    }
+    else
+    {
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Email</th>
+                    <th>Date</th>
+                    <th>Shipping Address</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td><strong>#@o.Id</strong></td>
+                        <td style="font-size:0.78rem;">@o.UserId</td>
+                        <td>@o.OrderDate.ToString("dd MMM yyyy")</td>
+                        <td style="font-size:0.78rem;">@o.ShippingAddress</td>
+                        <td>৳@o.Total.ToString("N0")</td>
+                        <td>
+                            <span class="badge-status @o.Status.ToLower()">
+                                @o.Status
+                            </span>
+                        </td>
+                        <td>
+                            <form asp-controller="AdminOrder"
+                                  asp-action="UpdateStatus"
+                                  method="post"
+                                  style="display:flex; gap:6px; align-items:center;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@o.Id" />
+                                <select name="status" class="admin-select">
+                                    @if (o.Status == "Pending")
+                                    {
+                                        <option value="Pending" selected>Pending</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="Pending">Pending</option>
+                                    }
+
+                                    @if (o.Status == "Processing")
+                                    {
+                                        <option value="Processing" selected>Processing</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="Processing">Processing</option>
+                                    }
+
+                                    @if (o.Status == "Shipped")
+                                    {
+                                        <option value="Shipped" selected>Shipped</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="Shipped">Shipped</option>
+                                    }
+
+                                    @if (o.Status == "Delivered")
+                                    {
+                                        <option value="Delivered" selected>Delivered</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="Delivered">Delivered</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn-admin-edit"
+                                        title="Update Status">
+                                    <i class="fa fa-check"></i>
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            <a asp-controller="AdminOrder"
+                               asp-action="Detail"
+                               asp-route-id="@o.Id"
+                               class="btn-admin-edit">
+                                <i class="fa fa-eye"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,0 +1,96 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-sub">New Collection — 2026</p>
+        <h1>POSH COLLECTION <br /><em>BY SYFUL</em></h1>
+        <a asp-controller="Product" asp-action="Index" class="btn-hero">SHOP NOW</a>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="categories-section">
+    <div class="categories-grid">
+        @foreach (var cat in Model.Categories)
+        {
+            <a asp-controller="Product" asp-action="Index"
+               asp-route-category="@cat.Slug" class="cat-card">
+                <img src="@cat.ImageUrl" alt="@cat.Name" />
+                <div class="cat-overlay">
+                    <span>@cat.Name.ToUpper()</span>
+                </div>
+            </a>
+        }
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="products-section">
+    <div class="section-header">
+        <h2>Featured Pieces</h2>
+        <a asp-controller="Product" asp-action="Index" class="view-all">View All →</a>
+    </div>
+    <div class="products-grid">
+        @foreach (var p in Model.FeaturedProducts)
+        {
+            <div class="product-card">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">
+                    <div class="product-img-wrap">
+                        <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
+                        @if (p.IsNew)
+                        {
+                            <span class="badge-new">NEW</span>
+                        }
+                    </div>
+                    <div class="product-meta">
+                        <p class="product-category">@p.Category.Name</p>
+                        <p class="product-name">@p.Name</p>
+                        <p class="product-price">৳@p.Price.ToString("N0")</p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- New Arrivals -->
+<section class="products-section alt-bg">
+    <div class="section-header">
+        <h2>New Arrivals</h2>
+        <a asp-controller="Product" asp-action="Index"
+           asp-route-sort="newest" class="view-all">View All →</a>
+    </div>
+    <div class="products-grid">
+        @foreach (var p in Model.NewArrivals)
+        {
+            <div class="product-card">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">
+                    <div class="product-img-wrap">
+                        <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
+                        @if (p.IsNew)
+                        {
+                            <span class="badge-new">NEW</span>
+                        }
+                    </div>
+                    <div class="product-meta">
+                        <p class="product-category">@p.Category.Name</p>
+                        <p class="product-name">@p.Name</p>
+                        <p class="product-price">৳@p.Price.ToString("N0")</p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Banner Strip -->
+<section class="banner-strip">
+    <div class="strip-item"><i class="fa fa-truck"></i><span>Free Shipping over ৳5,000</span></div>
+    <div class="strip-item"><i class="fa fa-rotate-left"></i><span>30-Day Returns</span></div>
+    <div class="strip-item"><i class="fa fa-shield"></i><span>Authentic Products</span></div>
+    <div class="strip-item"><i class="fa fa-headset"></i><span>24/7 Support</span></div>
+</section>

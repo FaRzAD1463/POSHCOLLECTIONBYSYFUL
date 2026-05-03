@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Track Your Order";
+}
+
+<div class="track-layout">
+
+    <div class="track-hero">
+        <i class="fa fa-box-open"></i>
+        <h1>Track Your Order</h1>
+        <p>Enter your order ID to check the status of your delivery.</p>
+    </div>
+
+    <div class="track-form-box">
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="validation-error">
+                <i class="fa fa-circle-exclamation"></i>
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Track" asp-action="Index" method="post">
+            @Html.AntiForgeryToken()
+            <div class="track-input-row">
+                <div class="track-input-wrap">
+                    <span class="track-hash">#</span>
+                    <input type="number"
+                           name="orderId"
+                           placeholder="Enter your Order ID"
+                           min="1"
+                           class="track-input"
+                           required />
+                </div>
+                <button type="submit" class="btn-track">
+                    <i class="fa fa-magnifying-glass"></i>
+                    TRACK ORDER
+                </button>
+            </div>
+        </form>
+
+        <div class="track-hint">
+            <i class="fa fa-circle-info"></i>
+            <p>
+                Your order ID was sent to you after placing your order.
+                It looks like <strong>#1042</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="track-steps">
+        <h2>How Delivery Works</h2>
+        <div class="track-step-grid">
+            <div class="track-step">
+                <div class="track-step-icon">
+                    <i class="fa fa-bag-shopping"></i>
+                </div>
+                <h3>Order Placed</h3>
+                <p>We received your order and are getting it ready.</p>
+            </div>
+            <div class="track-step-line"></div>
+            <div class="track-step">
+                <div class="track-step-icon">
+                    <i class="fa fa-box"></i>
+                </div>
+                <h3>Processing</h3>
+                <p>Your items are being packed carefully.</p>
+            </div>
+            <div class="track-step-line"></div>
+            <div class="track-step">
+                <div class="track-step-icon">
+                    <i class="fa fa-truck"></i>
+                </div>
+                <h3>Shipped</h3>
+                <p>Your order is on its way to you.</p>
+            </div>
+            <div class="track-step-line"></div>
+            <div class="track-step">
+                <div class="track-step-icon">
+                    <i class="fa fa-house"></i>
+                </div>
+                <h3>Delivered</h3>
+                <p>Your order has arrived. Enjoy!</p>
+            </div>
+        </div>
+    </div>
+
+</div>

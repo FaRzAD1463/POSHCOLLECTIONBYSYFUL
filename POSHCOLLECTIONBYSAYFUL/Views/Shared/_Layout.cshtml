@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Posh Collection By Syful</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="overlay-bg"></div>
+
+    <nav class="mobile-menu">
+        <button class="close-btn"><i class="fa fa-xmark"></i></button>
+        <a asp-controller="Product" asp-action="Index" asp-route-category="men">Men</a>
+        <a asp-controller="Product" asp-action="Index" asp-route-category="women">Women</a>
+        <a asp-controller="Product" asp-action="Index" asp-route-category="footwear">Footwear</a>
+        <a asp-controller="Product" asp-action="Index" asp-route-category="accessories">Accessories</a>
+        <a asp-controller="Product" asp-action="Index">All Products</a>
+        <a asp-controller="Home" asp-action="About">About</a>
+        <a asp-controller="Home" asp-action="Contact">Contact</a>
+        <a asp-controller="Home" asp-action="SizeGuide">Size Guide</a>
+        <a asp-controller="Home" asp-action="ShippingReturns">Shipping & Returns</a>
+        <a asp-controller="Home" asp-action="Faq">FAQ</a>
+
+        @if (User.Identity!.IsAuthenticated)
+        {
+            <a asp-controller="Order" asp-action="Index">My Orders</a>
+            <a asp-controller="Wishlist" asp-action="Index">Wishlist</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-area="" asp-controller="Dashboard" asp-action="Index"
+                   style="color:var(--gold-light); font-weight:700;">
+                    Admin Panel
+                </a>
+            }
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login">Sign In</a>
+            <a asp-controller="Account" asp-action="Register">Create Account</a>
+        }
+        <a asp-controller="Cart" asp-action="Index">My Bag</a>
+    </nav>
+
+    <nav class="navbar">
+        <div class="nav-top">
+            <span>Free shipping on orders over ৳5,000 &nbsp;&middot;&nbsp; New Collection Now Live</span>
+        </div>
+        <div class="nav-main">
+            <div class="nav-links">
+                <a asp-controller="Product" asp-action="Index" asp-route-category="men">MEN</a>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="women">WOMEN</a>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="footwear">FOOTWEAR</a>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="accessories">ACCESSORIES</a>
+                <a asp-controller="Home" asp-action="About">ABOUT</a>
+            </div>
+            <div class="nav-brand">
+                <a asp-controller="Home" asp-action="Index">POSH COLLECTION</a>
+            </div>
+            <div class="nav-icons">
+                <a asp-controller="Search" asp-action="Index">
+                    <i class="fa fa-magnifying-glass"></i>
+                </a>
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-area="" asp-controller="Dashboard" asp-action="Index"
+                           style="font-size:0.65rem; letter-spacing:0.1em; font-weight:700;
+                                          color:var(--gold); border:1px solid var(--gold);
+                                          padding:4px 10px;">
+                            ADMIN
+                        </a>
+                    }
+                    <span class="nav-user">@User.Identity.Name?.Split('@')[0]</span>
+                    <a asp-controller="Order" asp-action="Index"><i class="fa fa-box"></i></a>
+                    <a asp-controller="Wishlist" asp-action="Index"><i class="fa fa-heart"></i></a>
+                    <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="icon-btn">
+                            <i class="fa fa-right-from-bracket"></i>
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login"><i class="fa fa-user"></i></a>
+                }
+                <a asp-controller="Cart" asp-action="Index"><i class="fa fa-bag-shopping"></i></a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>POSH COLLECTION</h2>
+                <p>By Syful &mdash; Premium clothing crafted for those who value refinement, quality, and timeless style.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="men">Men</a>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="women">Women</a>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="footwear">Footwear</a>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="accessories">Accessories</a>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a asp-controller="Home" asp-action="SizeGuide">Size Guide</a>
+                <a asp-controller="Home" asp-action="ShippingReturns">Shipping & Returns</a>
+                <a asp-controller="Home" asp-action="Contact">Contact Us</a>
+                <a asp-controller="Home" asp-action="Faq">FAQ</a>
+                <a asp-controller="Track" asp-action="Index">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+               
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; @DateTime.Now.Year Posh Collection By Syful. All rights reserved. &nbsp;&middot;&nbsp; Dhaka, Bangladesh</p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

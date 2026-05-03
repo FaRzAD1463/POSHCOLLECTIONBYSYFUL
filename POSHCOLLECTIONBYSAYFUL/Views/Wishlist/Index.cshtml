@@ -1,0 +1,43 @@
+﻿@model WishlistViewModel
+@{
+    ViewData["Title"] = "Wishlist";
+}
+
+<div class="wishlist-layout">
+    <h2>MY WISHLIST <span>(@Model.Items.Count)</span></h2>
+
+    @if (!Model.Items.Any())
+    {
+        <div class="empty-state">
+            <i class="fa fa-heart"></i>
+            <p>Your wishlist is empty.</p>
+            <a asp-controller="Product" asp-action="Index" class="btn-hero">BROWSE PRODUCTS</a>
+        </div>
+    }
+    else
+    {
+        <div class="products-grid">
+            @foreach (var item in Model.Items)
+            {
+                <div class="product-card">
+                    <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Product.Id">
+                        <div class="product-img-wrap">
+                            <img src="@item.Product.ImageUrl" alt="@item.Product.Name" />
+                        </div>
+                        <div class="product-meta">
+                            <p class="product-name">@item.Product.Name</p>
+                            <p class="product-price">৳@item.Product.Price.ToString("N0")</p>
+                        </div>
+                    </a>
+                    <form asp-controller="Wishlist" asp-action="Remove" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn-remove">
+                            <i class="fa fa-trash"></i> Remove
+                        </button>
+                    </form>
+                </div>
+            }
+        </div>
+    }
+</div>

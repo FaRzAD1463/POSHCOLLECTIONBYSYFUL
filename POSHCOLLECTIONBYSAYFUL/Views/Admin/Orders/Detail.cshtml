@@ -1,0 +1,146 @@
+﻿@model POSHCOLLECTIONBYSYFUL.Models.Order
+@{ ViewData["Title"] = $"Order #{Model.Id}"; Layout = "~/Views/Admin/_AdminLayout.cshtml"; }
+
+<div class="admin-card" style="max-width:900px;">
+    <div class="admin-card-header">
+        <h3>Order #@Model.Id</h3>
+        <a asp-controller="AdminOrder" asp-action="Index">← Back to Orders</a>
+    </div>
+
+    <div style="padding:24px;">
+
+        <!-- Order Info -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:32px;">
+            <div class="admin-info-box">
+                <h4>Order Information</h4>
+                <p><strong>Order ID:</strong> #@Model.Id</p>
+                <p><strong>Date:</strong> @Model.OrderDate.ToString("dd MMM yyyy, HH:mm")</p>
+                <p>
+                    <strong>Status:</strong>
+                    <span class="badge-status @Model.Status.ToLower()">@Model.Status</span>
+                </p>
+                <p><strong>Total:</strong> ৳@Model.Total.ToString("N0")</p>
+            </div>
+            <div class="admin-info-box">
+                <h4>Customer & Shipping</h4>
+                <p><strong>Customer ID:</strong> @Model.UserId</p>
+                <p><strong>Shipping Address:</strong> @Model.ShippingAddress</p>
+            </div>
+        </div>
+
+        <!-- Update Status -->
+        <div style="margin-bottom:32px; padding:20px; background:var(--admin-bg); border-radius:3px;">
+            <h4 style="margin-bottom:14px; font-size:0.8rem; letter-spacing:0.1em;">UPDATE STATUS</h4>
+            <form asp-controller="AdminOrder" asp-action="UpdateStatus"
+                  method="post" style="display:flex; gap:10px; align-items:center;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <select name="status" class="admin-select">
+                    @if (Model.Status == "Pending")
+                    {
+                        <option value="Pending" selected>Pending</option>
+                    }
+                    else
+                    {
+                        <option value="Pending">Pending</option>
+                    }
+
+                    @if (Model.Status == "Processing")
+                    {
+                        <option value="Processing" selected>Processing</option>
+                    }
+                    else
+                    {
+                        <option value="Processing">Processing</option>
+                    }
+
+                    @if (Model.Status == "Shipped")
+                    {
+                        <option value="Shipped" selected>Shipped</option>
+                    }
+                    else
+                    {
+                        <option value="Shipped">Shipped</option>
+                    }
+
+                    @if (Model.Status == "Delivered")
+                    {
+                        <option value="Delivered" selected>Delivered</option>
+                    }
+                    else
+                    {
+                        <option value="Delivered">Delivered</option>
+                    }
+                </select>
+                <button type="submit" class="btn-admin-primary">
+                    <i class="fa fa-check"></i> Update
+                </button>
+            </form>
+        </div>
+
+        <!-- Order Items -->
+        <h4 style="font-size:0.8rem; letter-spacing:0.1em; margin-bottom:16px;
+                   padding-bottom:10px; border-bottom:1px solid var(--admin-border);">
+            ITEMS ORDERED (@Model.OrderItems.Count)
+        </h4>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Size</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>
+                            <img src="@item.Product.ImageUrl"
+                                 alt="@item.Product.Name"
+                                 class="admin-thumb" />
+                        </td>
+                        <td>
+                            <strong>@item.Product.Name</strong>
+                            <div style="font-size:0.72rem; color:#888; margin-top:2px;">
+                                @item.Product.Category?.Name
+                            </div>
+                        </td>
+                        <td>
+                            <span style="background:var(--admin-bg); padding:3px 10px;
+                                         font-size:0.75rem; font-weight:600;
+                                         border-radius:2px;">
+                                @item.SelectedSize
+                            </span>
+                        </td>
+                        <td>৳@item.UnitPrice.ToString("N0")</td>
+                        <td>
+                            <strong style="font-size:1rem;">@item.Quantity</strong>
+                        </td>
+                        <td>
+                            <strong style="color:var(--admin-green);">
+                                ৳@((item.UnitPrice * item.Quantity).ToString("N0"))
+                            </strong>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!-- Order Total -->
+        <div style="margin-top:20px; padding:16px 0;
+                    border-top:2px solid var(--admin-green);
+                    display:flex; justify-content:space-between;
+                    align-items:center;">
+            <strong style="font-size:0.85rem; letter-spacing:0.1em;">ORDER TOTAL</strong>
+            <strong style="font-size:1.4rem; color:var(--admin-green);">
+                ৳@Model.Total.ToString("N0")
+            </strong>
+        </div>
+
+    </div>
+</div>

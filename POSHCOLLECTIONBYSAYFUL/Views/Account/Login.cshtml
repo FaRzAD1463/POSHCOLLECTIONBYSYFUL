@@ -1,0 +1,40 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign In"; Layout = "_Layout";
+}
+
+<div class="auth-layout">
+    <div class="auth-box">
+        <h2>SIGN IN</h2>
+        <p class="auth-sub">Welcome back to Posh Collection</p>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="validation-error"></div>
+
+            <div class="form-group">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" type="email" placeholder="your@@email.com" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" type="password" placeholder="••••••••" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="RememberMe" type="checkbox" />
+                <label asp-for="RememberMe">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn-auth">SIGN IN</button>
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a asp-controller="Account" asp-action="Register">Create one</a>
+        </p>
+    </div>
+</div>

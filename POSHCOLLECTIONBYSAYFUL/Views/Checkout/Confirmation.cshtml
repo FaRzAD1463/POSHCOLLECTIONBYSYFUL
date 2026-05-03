@@ -1,0 +1,96 @@
+﻿@model Order
+@{
+    ViewData["Title"] = "Order Confirmed";
+}
+
+<div class="confirmation-layout">
+    <div class="confirm-icon">
+        <i class="fa fa-circle-check"></i>
+    </div>
+
+    <h2>Order Placed!</h2>
+    <p class="confirm-sub">
+        Thank you for shopping with Posh Collection By Syful.<br />
+        Your order has been received and will be delivered soon.
+    </p>
+
+    <!-- Cash on Delivery Notice -->
+    <div class="cod-notice">
+        <i class="fa fa-money-bill-wave"></i>
+        <div>
+            <p class="cod-notice-title">Cash on Delivery</p>
+            <p class="cod-notice-desc">
+                Please have <strong>৳@Model.Total.ToString("N0")</strong> ready
+                in cash when your order arrives.
+            </p>
+        </div>
+    </div>
+
+    <div class="confirm-box">
+        <div class="confirm-row">
+            <span>Order ID</span>
+            <span><strong>#@Model.Id</strong></span>
+        </div>
+        <div class="confirm-row">
+            <span>Date</span>
+            <span>@Model.OrderDate.ToString("dd MMM yyyy, HH:mm")</span>
+        </div>
+        <div class="confirm-row">
+            <span>Status</span>
+            <span class="badge-status pending">@Model.Status</span>
+        </div>
+        <div class="confirm-row">
+            <span>Shipping To</span>
+            <span>@Model.ShippingAddress</span>
+        </div>
+        <div class="confirm-row">
+            <span>Payment</span>
+            <span>Cash on Delivery</span>
+        </div>
+        <div class="confirm-row total">
+            <span>Amount Due on Delivery</span>
+            <span>৳@Model.Total.ToString("N0")</span>
+        </div>
+    </div>
+
+    <div class="track-hint" style="justify-content:center; margin-bottom:20px;">
+        <i class="fa fa-circle-info"></i>
+        <p>
+            Save your order ID <strong>#@Model.Id</strong> to track your delivery at
+            <a asp-controller="Track" asp-action="Index" style="color:var(--gold); font-weight:600;">
+                Track Order
+            </a>
+        </p>
+    </div>
+
+    <div class="confirm-items">
+        <h3>Items Ordered</h3>
+        @foreach (var item in Model.OrderItems)
+        {
+            <div class="confirm-item">
+                <img src="@item.Product.ImageUrl" alt="@item.Product.Name" />
+                <div>
+                    <p style="font-family:var(--font-display); font-size:1rem;
+                                  color:var(--green); margin-bottom:4px;">
+                        @item.Product.Name
+                    </p>
+                    <p style="font-size:0.78rem; color:var(--text-light);">
+                        Size: @item.SelectedSize &nbsp;|&nbsp; Qty: @item.Quantity
+                    </p>
+                    <p style="font-size:0.85rem; font-weight:600; margin-top:4px;">
+                        ৳@item.UnitPrice.ToString("N0")
+                    </p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="confirm-actions">
+        <a asp-controller="Order" asp-action="Index" class="btn-hero">
+            VIEW MY ORDERS
+        </a>
+        <a asp-controller="Product" asp-action="Index" class="btn-continue">
+            Continue Shopping
+        </a>
+    </div>
+</div>

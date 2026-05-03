@@ -1,0 +1,54 @@
+﻿@model OrderDetailViewModel
+@{
+    ViewData["Title"] = $"Order #{Model.Order.Id}";
+}
+
+<div class="order-detail-layout">
+
+    <div class="order-detail-header">
+        <h2>ORDER #@Model.Order.Id</h2>
+        <span class="badge-status @Model.Order.Status.ToLower()">
+            @Model.Order.Status
+        </span>
+    </div>
+
+    <div class="order-meta">
+        <p><strong>Date:</strong> @Model.Order.OrderDate.ToString("dd MMM yyyy, HH:mm")</p>
+        <p><strong>Shipping To:</strong> @Model.Order.ShippingAddress</p>
+    </div>
+
+    <div class="order-items">
+        <h3>Items</h3>
+        @foreach (var item in Model.Items)
+        {
+            <div class="confirm-item">
+                <img src="@item.Product.ImageUrl" alt="@item.Product.Name" />
+                <div style="flex:1;">
+                    <p class="item-name">@item.Product.Name</p>
+                    <p style="font-size:0.78rem; color:var(--text-light); margin:4px 0;">
+                        Size: @item.SelectedSize &nbsp;|&nbsp; Qty: @item.Quantity
+                    </p>
+                    <p style="font-size:0.85rem; font-weight:600;">
+                        ৳@item.UnitPrice.ToString("N0") each
+                    </p>
+                </div>
+                <p class="item-subtotal">
+                    ৳@((item.UnitPrice * item.Quantity).ToString("N0"))
+                </p>
+            </div>
+        }
+    </div>
+
+    <div class="order-totals">
+        <div class="summary-row total">
+            <span>ORDER TOTAL</span>
+            <span>৳@Model.Order.Total.ToString("N0")</span>
+        </div>
+    </div>
+
+    <a asp-controller="Order" asp-action="Index" class="btn-continue"
+       style="display:inline-block; margin-top:24px;">
+        ← Back to Orders
+    </a>
+
+</div>

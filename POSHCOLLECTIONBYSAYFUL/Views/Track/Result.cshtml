@@ -1,0 +1,137 @@
+﻿@model POSHCOLLECTIONBYSYFUL.Models.Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+
+<div class="track-layout">
+
+    <div class="track-hero">
+        <i class="fa fa-box-open"></i>
+        <h1>Order #@Model.Id</h1>
+        <p>Here's the latest status of your order.</p>
+    </div>
+
+    <!-- Status Progress Bar -->
+    <div class="track-progress-wrap">
+        <div class="track-progress">
+
+            <div class="track-node @(true ? "done" : "")">
+                <div class="track-node-icon">
+                    <i class="fa fa-bag-shopping"></i>
+                </div>
+                <p>Order Placed</p>
+            </div>
+
+            <div class="track-line @(Model.Status == "Processing" || Model.Status == "Shipped" || Model.Status == "Delivered" ? "done" : "")"></div>
+
+            <div class="track-node @(Model.Status == "Processing" || Model.Status == "Shipped" || Model.Status == "Delivered" ? "done" : "")">
+                <div class="track-node-icon">
+                    <i class="fa fa-box"></i>
+                </div>
+                <p>Processing</p>
+            </div>
+
+            <div class="track-line @(Model.Status == "Shipped" || Model.Status == "Delivered" ? "done" : "")"></div>
+
+            <div class="track-node @(Model.Status == "Shipped" || Model.Status == "Delivered" ? "done" : "")">
+                <div class="track-node-icon">
+                    <i class="fa fa-truck"></i>
+                </div>
+                <p>Shipped</p>
+            </div>
+
+            <div class="track-line @(Model.Status == "Delivered" ? "done" : "")"></div>
+
+            <div class="track-node @(Model.Status == "Delivered" ? "done" : "")">
+                <div class="track-node-icon">
+                    <i class="fa fa-house"></i>
+                </div>
+                <p>Delivered</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Order Info -->
+    <div class="track-info-grid">
+        <div class="track-info-box">
+            <h3>Order Details</h3>
+            <div class="track-info-row">
+                <span>Order ID</span>
+                <span><strong>#@Model.Id</strong></span>
+            </div>
+            <div class="track-info-row">
+                <span>Date Placed</span>
+                <span>@Model.OrderDate.ToString("dd MMM yyyy, HH:mm")</span>
+            </div>
+            <div class="track-info-row">
+                <span>Current Status</span>
+                <span class="badge-status @Model.Status.ToLower()">@Model.Status</span>
+            </div>
+            <div class="track-info-row">
+                <span>Payment</span>
+                <span>Cash on Delivery</span>
+            </div>
+            <div class="track-info-row total">
+                <span>Amount Due</span>
+                <span>৳@Model.Total.ToString("N0")</span>
+            </div>
+        </div>
+
+        <div class="track-info-box">
+            <h3>Shipping To</h3>
+            <p class="track-address">
+                <i class="fa fa-location-dot"></i>
+                @Model.ShippingAddress
+            </p>
+
+            <div class="cod-notice" style="margin-top:20px;">
+                <i class="fa fa-money-bill-wave"></i>
+                <div>
+                    <p class="cod-notice-title">Cash on Delivery</p>
+                    <p class="cod-notice-desc">
+                        Please have <strong>৳@Model.Total.ToString("N0")</strong>
+                        ready when your order arrives.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items -->
+    <div class="track-items">
+        <h3>Items in Your Order</h3>
+        @foreach (var item in Model.OrderItems)
+        {
+            <div class="confirm-item">
+                <img src="@item.Product.ImageUrl" alt="@item.Product.Name" />
+                <div style="flex:1;">
+                    <p style="font-family:var(--font-display); font-size:1rem;
+                                  color:var(--green); margin-bottom:4px;">
+                        @item.Product.Name
+                    </p>
+                    <p style="font-size:0.78rem; color:var(--text-light);">
+                        Size: @item.SelectedSize &nbsp;|&nbsp; Qty: @item.Quantity
+                    </p>
+                    <p style="font-size:0.85rem; font-weight:600; margin-top:4px;">
+                        ৳@item.UnitPrice.ToString("N0") each
+                    </p>
+                </div>
+                <p style="font-weight:700; color:var(--green); font-size:0.9rem;">
+                    ৳@((item.UnitPrice * item.Quantity).ToString("N0"))
+                </p>
+            </div>
+        }
+    </div>
+
+    <!-- Actions -->
+    <div class="track-actions">
+        <a asp-controller="Track" asp-action="Index" class="btn-outline">
+            Track Another Order
+        </a>
+        <a asp-controller="Product" asp-action="Index" class="btn-hero">
+            Continue Shopping
+        </a>
+    </div>
+
+</div>

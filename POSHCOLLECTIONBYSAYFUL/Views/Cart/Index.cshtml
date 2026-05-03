@@ -1,0 +1,94 @@
+﻿@model CartViewModel
+@{
+    ViewData["Title"] = "Your Bag";
+}
+
+<div class="cart-layout">
+
+    <!-- Items -->
+    <div class="cart-left">
+        <h2>YOUR BAG <span>(@Model.Items.Count)</span></h2>
+
+        @if (!Model.Items.Any())
+        {
+            <div class="empty-cart">
+                <i class="fa fa-bag-shopping"></i>
+                <p>Your bag is empty.</p>
+                <a asp-controller="Product" asp-action="Index" class="btn-hero">
+                    CONTINUE SHOPPING
+                </a>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model.Items)
+            {
+                <div class="cart-row">
+                    <img src="@item.Product.ImageUrl" alt="@item.Product.Name" />
+
+                    <div class="cart-item-info">
+                        <p class="cart-name">@item.Product.Name</p>
+                        <p class="cart-size">Size: @item.SelectedSize</p>
+                        <p class="cart-price">৳@item.Product.Price.ToString("N0")</p>
+
+                        <form asp-controller="Cart" asp-action="UpdateQuantity"
+                              method="post" class="qty-form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <div class="qty-control">
+                                <button type="submit"
+                                        name="quantity"
+                                        value="@(item.Quantity - 1)">
+                                    −
+                                </button>
+                                <span>@item.Quantity</span>
+                                <button type="submit"
+                                        name="quantity"
+                                        value="@(item.Quantity + 1)">
+                                    +
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <form asp-controller="Cart" asp-action="Remove" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn-remove">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Summary -->
+    @if (Model.Items.Any())
+    {
+        <div class="cart-summary">
+            <h3>ORDER SUMMARY</h3>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>৳@Model.Subtotal.ToString("N0")</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>@(Model.Shipping == 0 ? "FREE" : "৳" + Model.Shipping.ToString("N0"))</span>
+            </div>
+            <div class="summary-row total">
+                <span>TOTAL</span>
+                <span>৳@Model.Total.ToString("N0")</span>
+            </div>
+
+            <a asp-controller="Checkout" asp-action="Index" class="btn-checkout">
+                <i class="fa fa-lock"></i> PROCEED TO CHECKOUT
+            </a>
+            <a asp-controller="Product" asp-action="Index" class="btn-continue">
+                Continue Shopping
+            </a>
+        </div>
+    }
+
+</div>

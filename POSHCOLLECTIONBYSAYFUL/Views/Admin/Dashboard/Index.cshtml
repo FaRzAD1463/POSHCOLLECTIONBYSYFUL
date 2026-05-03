@@ -1,0 +1,65 @@
+﻿@model POSHCOLLECTIONBYSYFUL.ViewModels.Admin.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard"; Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="stat-grid">
+    <div class="stat-card green">
+        <i class="fa fa-shirt"></i>
+        <div>
+            <p class="stat-label">Total Products</p>
+            <p class="stat-value">@Model.TotalProducts</p>
+        </div>
+    </div>
+    <div class="stat-card gold">
+        <i class="fa fa-box"></i>
+        <div>
+            <p class="stat-label">Total Orders</p>
+            <p class="stat-value">@Model.TotalOrders</p>
+        </div>
+    </div>
+    <div class="stat-card orange">
+        <i class="fa fa-clock"></i>
+        <div>
+            <p class="stat-label">Pending Orders</p>
+            <p class="stat-value">@Model.PendingOrders</p>
+        </div>
+    </div>
+    <div class="stat-card dark">
+        <i class="fa fa-bangladeshi-taka-sign"></i>
+        <div>
+            <p class="stat-label">Total Revenue</p>
+            <p class="stat-value">৳@Model.TotalRevenue.ToString("N0")</p>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3>Recent Orders</h3>
+        <a asp-controller="AdminOrder" asp-action="Index">View All →</a>
+    </div>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model.RecentOrders)
+            {
+                <tr>
+                    <td>#@o.Id</td>
+                    <td>@o.UserId</td>
+                    <td>@o.OrderDate.ToString("dd MMM yyyy")</td>
+                    <td>৳@o.Total.ToString("N0")</td>
+                    <td><span class="badge-status @o.Status.ToLower()">@o.Status</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

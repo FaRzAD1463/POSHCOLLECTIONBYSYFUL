@@ -1,0 +1,61 @@
+﻿@model List<POSHCOLLECTIONBYSYFUL.Models.Product>
+@{
+    ViewData["Title"] = "Products"; Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3>All Products (@Model.Count)</h3>
+        <a asp-controller="AdminProduct" asp-action="Create" class="btn-admin-primary">
+            <i class="fa fa-plus"></i> Add Product
+        </a>
+    </div>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Featured</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td><img src="@p.ImageUrl" alt="@p.Name" class="admin-thumb" /></td>
+                    <td>@p.Name</td>
+                    <td>@p.Category?.Name</td>
+                    <td>৳@p.Price.ToString("N0")</td>
+                    <td>@p.Stock</td>
+                    <td>
+                        @if (p.IsFeatured)
+                        {
+                            <i class="fa fa-star" style="color:var(--admin-gold)"></i>
+                        }
+                        else
+                        {
+
+                            <i class="fa fa-star" style="color:#ddd"></i>
+                        }
+                    </td>
+                    <td class="action-btns">
+                        <a asp-controller="AdminProduct" asp-action="Edit" asp-route-id="@p.Id"
+                           class="btn-admin-edit"><i class="fa fa-pen"></i></a>
+                        <form asp-controller="AdminProduct" asp-action="Delete"
+                              asp-route-id="@p.Id" method="post" style="display:inline"
+                              onsubmit="return confirm('Delete this product?')">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-admin-delete">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,49 @@
+﻿@model SearchViewModel
+@{
+    ViewData["Title"] = $"Search: {Model.Query}";
+}
+
+<div class="search-layout">
+    <div class="search-bar-wrap">
+        <form asp-controller="Search" asp-action="Index" method="get">
+            <input type="text" name="q" value="@Model.Query" placeholder="Search products..." class="search-input" />
+            <button type="submit" class="search-btn"><i class="fa fa-search"></i></button>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Query))
+    {
+        <p class="results-count">@Model.TotalCount result(s) for "@Model.Query"</p>
+
+        @if (!Model.Results.Any())
+        {
+            <div class="empty-state">
+                <p>No products found. Try a different keyword.</p>
+            </div>
+        }
+        else
+        {
+            <div class="products-grid">
+                @foreach (var p in Model.Results)
+                {
+                    <div class="product-card">
+                        <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">
+                            <div class="product-img-wrap">
+                                <img src="@p.ImageUrl" alt="@p.Name" />
+                                @if (p.IsNew)
+                                {
+                                    <span class="badge-new">NEW</span>
+                                }
+                            </div>
+                            <div class="product-meta">
+                                <p class="product-category">@p.Category.Name</p>
+                                <p class="product-name">@p.Name</p>
+                                <p class="product-price">৳@p.Price.ToString("N0")</p>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,155 @@
+﻿@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@* Anti Forgery Token for fetch requests *@
+<form id="af-form" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+<div class="detail-layout">
+
+    <!-- Image -->
+    <div class="detail-gallery">
+        <img src="@Model.ImageUrl" alt="@Model.Name" class="detail-main-img" />
+    </div>
+
+    <!-- Info -->
+    <div class="detail-info">
+        <p class="detail-category">@Model.Category.Name</p>
+        <h1 class="detail-name">@Model.Name</h1>
+        <p class="detail-price">৳@Model.Price.ToString("N0")</p>
+        <p class="detail-desc">@Model.Description</p>
+
+        <!-- Sizes -->
+        <div class="size-section">
+            <p class="size-label">SELECT SIZE</p>
+            <div class="size-options">
+                @foreach (var size in Model.Sizes.Split(','))
+                {
+                    <button class="size-btn" data-size="@size.Trim()">
+                        @size.Trim()
+                    </button>
+                }
+            </div>
+        </div>
+
+        <!-- Add to Cart -->
+        @if (Model.Stock > 0)
+        {
+            <button class="btn-add-to-cart" id="addToCartBtn"
+                    data-product-id="@Model.Id">
+                <i class="fa fa-bag-shopping"></i> ADD TO BAG
+            </button>
+        }
+        else
+        {
+            <button class="btn-sold-out" disabled>SOLD OUT</button>
+        }
+
+        <!-- Wishlist -->
+        @if (User.Identity!.IsAuthenticated)
+        {
+            <button class="wishlist-toggle" data-product-id="@Model.Id"
+                    style="margin-top:12px; width:100%; padding:12px;
+                               border:1.5px solid var(--gray-light);
+                               background:transparent; font-size:0.78rem;
+                               letter-spacing:0.14em; font-weight:600;
+                               cursor:pointer; color:var(--text);
+                               transition:all 0.3s ease; display:flex;
+                               align-items:center; justify-content:center; gap:8px;">
+                <i class="fa-regular fa-heart"></i> ADD TO WISHLIST
+            </button>
+        }
+
+        <!-- Features -->
+        <div class="detail-features">
+            <div class="feature">
+                <i class="fa fa-truck"></i>
+                <span>Free shipping on orders over ৳5,000</span>
+            </div>
+            <div class="feature">
+                <i class="fa fa-rotate-left"></i>
+                <span>Free 30-day returns</span>
+            </div>
+            <div class="feature">
+                <i class="fa fa-shield"></i>
+                <span>100% authentic product</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let selectedSize = null;
+
+        // ── Size selector ──
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.size-btn')
+                        .forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedSize = this.dataset.size;
+            });
+        });
+
+        // ── Add to Cart ──
+        document.getElementById('addToCartBtn')?.addEventListener('click', function () {
+            if (!selectedSize) {
+                showToast('Please select a size first.', 'warn');
+                return;
+            }
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+
+            const formData = new FormData();
+            formData.append('productId', this.dataset.productId);
+            formData.append('size',      selectedSize);
+            formData.append('quantity',  '1');
+            formData.append('__RequestVerificationToken', token);
+
+            fetch('/Cart/AddToCart', {
+                method: 'POST',
+                body:   formData
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.success) {
+                    showToast('Added to your bag!');
+                    pulseCartIcon();
+                }
+            })
+            .catch(() => showToast('Something went wrong.', 'error'));
+        });
+
+        // ── Wishlist Toggle ──
+        document.querySelector('.wishlist-toggle')?.addEventListener('click', function () {
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+
+            const formData = new FormData();
+            formData.append('productId', this.dataset.productId);
+            formData.append('__RequestVerificationToken', token);
+
+            fetch('/Wishlist/Toggle', {
+                method: 'POST',
+                body:   formData
+            })
+            .then(r => r.json())
+            .then(d => {
+                const icon = this.querySelector('i');
+                if (d.added) {
+                    icon?.classList.replace('fa-regular', 'fa-solid');
+                    this.style.color = '#c0392b';
+                    showToast('Added to wishlist!');
+                } else {
+                    icon?.classList.replace('fa-solid', 'fa-regular');
+                    this.style.color = '';
+                    showToast('Removed from wishlist.');
+                }
+            })
+            .catch(() => showToast('Something went wrong.', 'error'));
+        });
+    </script>
+}
