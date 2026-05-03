@@ -96,16 +96,32 @@
                 @Model.ShippingAddress
             </p>
 
-            <div class="cod-notice" style="margin-top:20px;">
-                <i class="fa fa-money-bill-wave"></i>
-                <div>
-                    <p class="cod-notice-title">Cash on Delivery</p>
-                    <p class="cod-notice-desc">
-                        Please have <strong>৳@Model.Total.ToString("N0")</strong>
-                        ready when your order arrives.
-                    </p>
+            @if (Model.Status != "Delivered")
+            {
+                <div class="cod-notice" style="margin-top:20px;">
+                    <i class="fa fa-money-bill-wave"></i>
+                    <div>
+                        <p class="cod-notice-title">Cash on Delivery</p>
+                        <p class="cod-notice-desc">
+                            Please have <strong>৳@Model.Total.ToString("N0")</strong>
+                            ready when your order arrives.
+                        </p>
+                    </div>
                 </div>
-            </div>
+            }
+            else
+            {
+                <div class="cod-notice" style="margin-top:20px; background:#edf7f0; border-left-color:var(--green);">
+                    <i class="fa fa-circle-check" style="color:#27ae60;"></i>
+                    <div>
+                        <p class="cod-notice-title" style="color:#27ae60;">Payment Received</p>
+                        <p class="cod-notice-desc">
+                            Thank you! ৳@Model.Total.ToString("N0") has been collected on delivery.
+                        </p>
+                    </div>
+                </div>
+            }
+
         </div>
     </div>
 
