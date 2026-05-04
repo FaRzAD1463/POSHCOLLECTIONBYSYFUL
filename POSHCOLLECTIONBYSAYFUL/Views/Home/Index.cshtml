@@ -12,21 +12,7 @@
     </div>
 </section>
 
-<!-- Categories -->
-<section class="categories-section">
-    <div class="categories-grid">
-        @foreach (var cat in Model.Categories)
-        {
-            <a asp-controller="Product" asp-action="Index"
-               asp-route-category="@cat.Slug" class="cat-card">
-                <img src="@cat.ImageUrl" alt="@cat.Name" />
-                <div class="cat-overlay">
-                    <span>@cat.Name.ToUpper()</span>
-                </div>
-            </a>
-        }
-    </div>
-</section>
+
 
 <!-- Featured Products -->
 <section class="products-section">
