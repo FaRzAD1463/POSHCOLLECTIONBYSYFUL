@@ -10,7 +10,6 @@
 
 <div class="detail-layout">
 
-    <!-- Image -->
     <div class="detail-gallery">
         <img src="@Model.ImageUrl" alt="@Model.Name" class="detail-main-img" />
     </div>
@@ -53,12 +52,12 @@
         {
             <button class="wishlist-toggle" data-product-id="@Model.Id"
                     style="margin-top:12px; width:100%; padding:12px;
-                               border:1.5px solid var(--gray-light);
-                               background:transparent; font-size:0.78rem;
-                               letter-spacing:0.14em; font-weight:600;
-                               cursor:pointer; color:var(--text);
-                               transition:all 0.3s ease; display:flex;
-                               align-items:center; justify-content:center; gap:8px;">
+                           border:1.5px solid var(--gray-light);
+                           background:transparent; font-size:0.78rem;
+                           letter-spacing:0.14em; font-weight:600;
+                           cursor:pointer; color:var(--text);
+                           transition:all 0.3s ease; display:flex;
+                           align-items:center; justify-content:center; gap:8px;">
                 <i class="fa-regular fa-heart"></i> ADD TO WISHLIST
             </button>
         }
@@ -94,6 +93,74 @@
                 selectedSize = this.dataset.size;
             });
         });
+
+        // ── Thumbnail switcher ──
+        function switchImage(src, el) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+
+            const result = document.getElementById('zoomResult');
+            result.style.backgroundImage = `url('${src}')`;
+        }
+
+        // ── Image zoom on hover ──
+        const container = document.getElementById('zoomContainer');
+        const img       = document.getElementById('mainImage');
+        const lens      = document.getElementById('zoomLens');
+        const result    = document.getElementById('zoomResult');
+
+        if (container && img && lens && result) {
+
+            const ZOOM = 2.5;
+
+            result.style.backgroundImage = `url('${img.src}')`;
+
+            img.addEventListener('mousemove', moveLens);
+            lens.addEventListener('mousemove', moveLens);
+            img.addEventListener('mouseenter', () => {
+                lens.style.display   = 'block';
+                result.style.display = 'block';
+            });
+            img.addEventListener('mouseleave', () => {
+                lens.style.display   = 'none';
+                result.style.display = 'none';
+            });
+            lens.addEventListener('mouseleave', () => {
+                lens.style.display   = 'none';
+                result.style.display = 'none';
+            });
+
+            function moveLens(e) {
+                e.preventDefault();
+                const pos  = getCursorPos(e);
+                const imgW = img.offsetWidth;
+                const imgH = img.offsetHeight;
+                const lensW = lens.offsetWidth;
+                const lensH = lens.offsetHeight;
+
+                let x = pos.x - lensW / 2;
+                let y = pos.y - lensH / 2;
+
+                x = Math.max(0, Math.min(x, imgW - lensW));
+                y = Math.max(0, Math.min(y, imgH - lensH));
+
+                lens.style.left = x + 'px';
+                lens.style.top  = y + 'px';
+
+                result.style.backgroundSize     = `${imgW * ZOOM}px ${imgH * ZOOM}px`;
+                result.style.backgroundPosition = `-${x * ZOOM}px -${y * ZOOM}px`;
+                result.style.backgroundImage    = `url('${img.src}')`;
+            }
+
+            function getCursorPos(e) {
+                const rect = img.getBoundingClientRect();
+                return {
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top
+                };
+            }
+        }
 
         // ── Add to Cart ──
         document.getElementById('addToCartBtn')?.addEventListener('click', function () {

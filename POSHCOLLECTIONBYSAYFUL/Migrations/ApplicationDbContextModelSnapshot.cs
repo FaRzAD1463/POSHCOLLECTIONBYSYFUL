@@ -47,20 +47,6 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "role-admin-001",
-                            Name = "Admin",
-                            NormalizedName = "ADMIN"
-                        },
-                        new
-                        {
-                            Id = "role-customer-001",
-                            Name = "Customer",
-                            NormalizedName = "CUSTOMER"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -148,13 +134,6 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            UserId = "admin-user-001",
-                            RoleId = "role-admin-001"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -190,6 +169,10 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Designation")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
@@ -251,27 +234,6 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "admin-user-001",
-                            AccessFailedCount = 0,
-                            Address = "",
-                            ConcurrencyStamp = "b7fe79b7-3807-4365-a65c-f9b46ff57283",
-                            Email = "admin@poshcollection.com",
-                            EmailConfirmed = true,
-                            FirstName = "Syful",
-                            LastName = "Admin",
-                            LockoutEnabled = false,
-                            NormalizedEmail = "ADMIN@POSHCOLLECTION.COM",
-                            NormalizedUserName = "ADMIN@POSHCOLLECTION.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKtvIDCj4IMQ9PBJ+HP5APF8Aa0tl3hYKYVUayOA2V+hxOUq3GbcH5BmhKpBdEe/mg==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "static-security-stamp-001",
-                            TwoFactorEnabled = false,
-                            UserName = "admin@poshcollection.com"
-                        });
                 });
 
             modelBuilder.Entity("POSHCOLLECTIONBYSYFUL.Models.CartItem", b =>
@@ -443,6 +405,15 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Image2Url")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Image3Url")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Image4Url")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ImageUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -495,7 +466,7 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                             CategoryId = 1,
                             Color = "Navy",
                             Description = "Slim-fit polo with signature croc embroidery.",
-                            ImageUrl = "/images/products/polo-navy.jpg",
+                            ImageUrl = "/images/products/black-panjabi premium.JPG",
                             IsFeatured = true,
                             IsNew = false,
                             Name = "Navy Slim Polo",

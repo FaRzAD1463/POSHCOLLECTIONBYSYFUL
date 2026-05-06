@@ -1,0 +1,73 @@
+﻿@model AdminUserListViewModel
+@{
+    ViewData["Title"] = "Users"; Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3>All Users (@Model.Users.Count)</h3>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="admin-alert error" style="margin:0 0 0 0;">
+            <i class="fa fa-circle-exclamation"></i> @TempData["Error"]
+        </div>
+    }
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Make Admin / Remove</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.FirstName @user.LastName</td>
+                    <td style="font-size:0.78rem;">@user.Email</td>
+                    <td>
+                        @if (user.IsAdmin)
+                        {
+                            <span class="badge-status delivered">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="badge-status pending">Customer</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-controller="AdminUser"
+                              asp-action="ToggleAdmin"
+                              method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <button type="submit"
+                                    class="@(user.IsAdmin ? "btn-admin-delete" : "btn-admin-edit")"
+                                    onclick="return confirm('@(user.IsAdmin ? "Remove admin role?" : "Make this user an admin?")')">
+                                @(user.IsAdmin ? "Remove Admin" : "Make Admin")
+                            </button>
+                        </form>
+                    </td>
+                    <td>
+                        <form asp-controller="AdminUser"
+                              asp-action="Delete"
+                              method="post" style="display:inline"
+                              onsubmit="return confirm('Delete this user permanently?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <button type="submit" class="btn-admin-delete">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

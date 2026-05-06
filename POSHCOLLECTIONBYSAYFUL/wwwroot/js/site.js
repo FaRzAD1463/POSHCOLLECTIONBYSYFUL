@@ -62,7 +62,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const productId = this.dataset.productId;
         const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
-        // Send as FormData NOT json
         const formData = new FormData();
         formData.append('productId', productId);
         formData.append('size', selectedSize);
@@ -87,10 +86,8 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.wishlist-toggle').forEach(btn => {
         btn.addEventListener('click', function () {
             const productId = this.dataset.productId;
-            const icon = this.querySelector('i');
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
-            // Send as FormData NOT json
             const formData = new FormData();
             formData.append('productId', productId);
             formData.append('__RequestVerificationToken', token);
@@ -160,6 +157,38 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 4000);
     }
 
+});
+
+/* ── IMAGE PROTECTION ── */
+
+// Block right-click context menu on images
+document.addEventListener('contextmenu', function (e) {
+    if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// Block drag and drop saving of images
+document.addEventListener('dragstart', function (e) {
+    if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// Block keyboard shortcuts
+document.addEventListener('keydown', function (e) {
+    // Disable Ctrl+S (Save page)
+    if (e.ctrlKey && e.key === 's') {
+        e.preventDefault();
+        return false;
+    }
+    // Disable Ctrl+U (View source)
+    if (e.ctrlKey && e.key === 'u') {
+        e.preventDefault();
+        return false;
+    }
 });
 
 /* ── TOAST HELPER ── */

@@ -18,8 +18,13 @@ namespace POSHCOLLECTIONBYSYFUL.ViewModels.Admin
         public bool IsFeatured { get; set; }
 
         public string? ExistingImageUrl { get; set; }
+        public string? ExistingImage2Url { get; set; }
+        public string? ExistingImage3Url { get; set; }
+        public string? ExistingImage4Url { get; set; }
         public IFormFile? ImageFile { get; set; }
-
+        public IFormFile? ImageFile2 { get; set; }
+        public IFormFile? ImageFile3 { get; set; }
+        public IFormFile? ImageFile4 { get; set; }
         public List<Category> Categories { get; set; } = new();
     }
 }

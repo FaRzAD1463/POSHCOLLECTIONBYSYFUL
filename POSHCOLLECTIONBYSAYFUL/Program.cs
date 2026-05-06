@@ -1,12 +1,16 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using POSHCOLLECTIONBYSYFUL.Models;
 using POSHCOLLECTIONBYSYFUL.Data;
+using POSHCOLLECTIONBYSYFUL.Models;
 using POSHCOLLECTIONBYSYFUL.Services;
 
-
-
 var builder = WebApplication.CreateBuilder(args);
+
+// ── User Secrets (development only) ──
+if (builder.Environment.IsDevelopment())
+{
+    builder.Configuration.AddUserSecrets<Program>();
+}
 
 builder.Services.AddControllersWithViews();
 
@@ -42,6 +46,12 @@ builder.Services.AddScoped<EmailService>();
 
 var app = builder.Build();
 
+// ── Seed roles and admin at startup ──
+using (var scope = app.Services.CreateScope())
+{
+    await SeederService.SeedRolesAndAdminAsync(scope.ServiceProvider);
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -55,12 +65,11 @@ app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Admin route � must come BEFORE default route
 app.MapControllerRoute(
     name: "admin",
-    pattern: "Admin/{controller=Dashboard}/{action=Index}/{id?}");
+    pattern: "Admin/{controller=Dashboard}/{action=Index}/{id?}",
+    constraints: new { controller = "Dashboard|AdminProduct|AdminOrder|AdminUser" });
 
-// Default route
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

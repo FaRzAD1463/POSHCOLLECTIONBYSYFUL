@@ -13,6 +13,8 @@ namespace POSHCOLLECTIONBYSYFUL.ViewModels
         [Required] public string PostalCode { get; set; } = string.Empty;
         public string Notes { get; set; } = string.Empty;
 
+        [Required]
+        public string DeliveryOption { get; set; } = "standard";
         public decimal Subtotal { get; set; }
         public decimal Shipping { get; set; }
         public decimal Total { get; set; }

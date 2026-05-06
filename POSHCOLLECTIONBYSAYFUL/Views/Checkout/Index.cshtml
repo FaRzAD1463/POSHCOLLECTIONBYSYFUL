@@ -38,23 +38,107 @@
                 <span asp-validation-for="Phone" class="field-error"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Address">Street Address</label>
-                <input asp-for="Address" placeholder="House 12, Road 5, Block A" />
-                <span asp-validation-for="Address" class="field-error"></span>
-            </div>
+            <!-- ── Delivery Options ── -->
+            <div class="delivery-section">
+                <p class="payment-title">DELIVERY METHOD</p>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label asp-for="City">City</label>
-                    <input asp-for="City" placeholder="Dhaka" />
-                    <span asp-validation-for="City" class="field-error"></span>
+                <div class="delivery-options">
+
+                    <!-- Standard -->
+                    <label class="delivery-option selected" id="opt-standard">
+                        <input type="radio" name="DeliveryOption"
+                               value="standard" checked
+                               onchange="updateDelivery(this)" />
+                        <div class="delivery-icon">
+                            <i class="fa fa-truck"></i>
+                        </div>
+                        <div class="delivery-info">
+                            <p class="delivery-name">Standard Delivery</p>
+                            <p class="delivery-desc">3–5 business days</p>
+                        </div>
+                        <div class="delivery-price">
+                            <p>৳150</p>
+                            <p class="delivery-free">FREE over ৳5,000</p>
+                        </div>
+                        <i class="fa fa-circle-check delivery-check"></i>
+                    </label>
+
+                    <!-- Express -->
+                    <label class="delivery-option" id="opt-express">
+                        <input type="radio" name="DeliveryOption"
+                               value="express"
+                               onchange="updateDelivery(this)" />
+                        <div class="delivery-icon">
+                            <i class="fa fa-bolt"></i>
+                        </div>
+                        <div class="delivery-info">
+                            <p class="delivery-name">Express Delivery</p>
+                            <p class="delivery-desc">Next day delivery</p>
+                        </div>
+                        <div class="delivery-price">
+                            <p>৳300</p>
+                            <p class="delivery-free">৳100 over ৳5,000</p>
+                        </div>
+                        <i class="fa fa-circle-check delivery-check"></i>
+                    </label>
+
+                    <!-- Pick from shop -->
+                    <label class="delivery-option" id="opt-pickup">
+                        <input type="radio" name="DeliveryOption"
+                               value="pickup"
+                               onchange="updateDelivery(this)" />
+                        <div class="delivery-icon">
+                            <i class="fa fa-store"></i>
+                        </div>
+                        <div class="delivery-info">
+                            <p class="delivery-name">Pick Up From Shop</p>
+                            <p class="delivery-desc">Collect from our Dhaka store</p>
+                        </div>
+                        <div class="delivery-price">
+                            <p style="color:var(--green); font-weight:700;">FREE</p>
+                            <p class="delivery-free">No shipping fee</p>
+                        </div>
+                        <i class="fa fa-circle-check delivery-check"></i>
+                    </label>
+
                 </div>
-                <div class="form-group">
-                    <label asp-for="PostalCode">Postal Code</label>
-                    <input asp-for="PostalCode" placeholder="1200" />
-                    <span asp-validation-for="PostalCode" class="field-error"></span>
+
+                <!-- Address — hidden when pickup selected -->
+                <div id="addressSection">
+                    <div class="form-group">
+                        <label asp-for="Address">Street Address</label>
+                        <input asp-for="Address" placeholder="House 12, Road 5, Block A" />
+                        <span asp-validation-for="Address" class="field-error"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="City">City</label>
+                            <input asp-for="City" placeholder="Dhaka" />
+                            <span asp-validation-for="City" class="field-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="PostalCode">Postal Code</label>
+                            <input asp-for="PostalCode" placeholder="1200" />
+                            <span asp-validation-for="PostalCode" class="field-error"></span>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Pickup info — shown only when pickup selected -->
+                <div id="pickupSection" style="display:none;">
+                    <div class="pickup-info">
+                        <i class="fa fa-location-dot"></i>
+                        <div>
+                            <p class="pickup-title">Our Store Location</p>
+                            <p class="pickup-address">
+                                Posh Collection By Syful<br />
+                                [Your Store Address], Dhaka<br />
+                                Open: Sat–Thu, 10am–8pm
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <div class="form-group">
@@ -79,6 +163,7 @@
             <button type="submit" class="btn-checkout">
                 <i class="fa fa-bag-shopping"></i> PLACE ORDER
             </button>
+
         </form>
     </div>
 
@@ -91,19 +176,68 @@
         </div>
         <div class="summary-row">
             <span>Shipping</span>
-            <span>@(Model.Shipping == 0 ? "FREE" : "৳" + Model.Shipping.ToString("N0"))</span>
+            <span id="summaryShipping">
+                @(Model.Shipping == 0 ? "FREE" : "৳" + Model.Shipping.ToString("N0"))
+            </span>
         </div>
         <div class="summary-row total">
             <span>TOTAL</span>
-            <span>৳@Model.Total.ToString("N0")</span>
+            <span id="summaryTotal">৳@Model.Total.ToString("N0")</span>
         </div>
         <div class="cod-badge">
             <i class="fa fa-money-bill-wave"></i>
             <span>Cash on Delivery</span>
         </div>
         <p style="font-size:0.72rem; color:var(--gray); margin-top:12px; line-height:1.6;">
-            You will pay ৳@Model.Total.ToString("N0") in cash when your order is delivered.
+            You will pay in cash when your order is delivered or picked up.
         </p>
     </div>
 
 </div>
+
+@section Scripts {
+    <script>
+        const subtotal = parseFloat('@Model.Subtotal.ToString("F2")');
+
+        function updateDelivery(radio) {
+            // Update selected styling
+            document.querySelectorAll('.delivery-option').forEach(o => {
+                o.classList.remove('selected');
+            });
+            radio.closest('.delivery-option').classList.add('selected');
+
+            const addressSection = document.getElementById('addressSection');
+            const pickupSection  = document.getElementById('pickupSection');
+
+            if (radio.value === 'pickup') {
+                addressSection.style.display = 'none';
+                pickupSection.style.display  = 'block';
+                updateSummary(0);
+            } else {
+                addressSection.style.display = 'block';
+                pickupSection.style.display  = 'none';
+
+                if (radio.value === 'express') {
+                    updateSummary(subtotal >= 5000 ? 100 : 300);
+                } else {
+                    updateSummary(subtotal >= 5000 ? 0 : 150);
+                }
+            }
+        }
+
+        function updateSummary(shippingCost) {
+            const shippingEl = document.getElementById('summaryShipping');
+            const totalEl    = document.getElementById('summaryTotal');
+
+            if (shippingEl) {
+                shippingEl.textContent = shippingCost === 0
+                    ? 'FREE'
+                    : '৳' + shippingCost.toLocaleString();
+            }
+            if (totalEl) {
+                totalEl.textContent = '৳' + (subtotal + shippingCost).toLocaleString();
+            }
+        }
+          document.querySelector('.delivery-option').classList.add('selected');
+    </script>
+}

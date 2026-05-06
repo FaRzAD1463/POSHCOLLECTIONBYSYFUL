@@ -27,36 +27,7 @@ namespace POSHCOLLECTIONBYSYFUL.Data
             builder.Entity<Order>().Property(o => o.Total).HasPrecision(18, 2);
             builder.Entity<OrderItem>().Property(o => o.UnitPrice).HasPrecision(18, 2);
 
-            // ── Seed Roles ──
-            builder.Entity<IdentityRole>().HasData(
-                new IdentityRole { Id = "role-admin-001", Name = "Admin", NormalizedName = "ADMIN" },
-                new IdentityRole { Id = "role-customer-001", Name = "Customer", NormalizedName = "CUSTOMER" }
-            );
-
-            // ── Seed Admin User ──
-            var hasher = new PasswordHasher<ApplicationUser>();
-            var adminUser = new ApplicationUser
-            {
-                Id = "admin-user-001",
-                UserName = "admin@poshcollection.com",
-                NormalizedUserName = "ADMIN@POSHCOLLECTION.COM",
-                Email = "admin@poshcollection.com",
-                NormalizedEmail = "ADMIN@POSHCOLLECTION.COM",
-                EmailConfirmed = true,
-                FirstName = "Syful",
-                LastName = "Admin",
-                SecurityStamp = "static-security-stamp-001"
-            };
-            adminUser.PasswordHash = hasher.HashPassword(adminUser, "Admin@123");
-
-            builder.Entity<ApplicationUser>().HasData(adminUser);
-
-            // ── Assign Admin Role ──
-            builder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
-            {
-                RoleId = "role-admin-001",
-                UserId = "admin-user-001"
-            });
+           
 
             // ── Seed Categories ──
             builder.Entity<Category>().HasData(

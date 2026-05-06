@@ -55,7 +55,8 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             {
                 Subtotal = subtotal,
                 Shipping = shipping,
-                Total = subtotal + shipping
+                Total = subtotal + shipping,
+                DeliveryOption = "standard"   // ← default delivery
             });
         }
 
@@ -73,7 +74,19 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             if (!items.Any()) return RedirectToAction("Index", "Cart");
 
             var subtotal = items.Sum(i => i.Product.Price * i.Quantity);
-            var shipping = subtotal >= 5000 ? 0 : 150;
+
+            // ── Calculate shipping based on delivery option ──
+            decimal shipping = vm.DeliveryOption switch
+            {
+                "express" => subtotal >= 5000 ? 100 : 300,
+                "pickup" => 0,
+                _ => subtotal >= 5000 ? 0 : 150   // standard
+            };
+
+            // ── Shipping address based on delivery option ──
+            var shippingAddress = vm.DeliveryOption == "pickup"
+                ? "PICK UP FROM SHOP — Posh Collection By Syful, Dhaka"
+                : $"{vm.Address}, {vm.City}, {vm.PostalCode}";
 
             // ── Determine user ID ──
             string userId;
@@ -98,7 +111,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 OrderDate = DateTime.UtcNow,
                 Total = subtotal + shipping,
                 Status = "Pending",
-                ShippingAddress = $"{vm.Address}, {vm.City}, {vm.PostalCode}",
+                ShippingAddress = shippingAddress,   // ← uses delivery-aware address
                 OrderItems = items.Select(i => new OrderItem
                 {
                     ProductId = i.ProductId,
@@ -133,7 +146,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             }
             catch (Exception ex)
             {
-                // Log error but don't stop the order from completing
                 Console.WriteLine($"Email failed: {ex.Message}");
             }
 
