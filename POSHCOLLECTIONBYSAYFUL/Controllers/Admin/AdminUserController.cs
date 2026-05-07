@@ -15,6 +15,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             _userManager = userManager;
         }
 
+        // GET: /Admin/AdminUser
         public async Task<IActionResult> Index()
         {
             var users = await _userManager.Users.ToListAsync();
@@ -37,37 +38,26 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             return View("~/Views/Admin/Users/Index.cshtml", vm);
         }
 
+        // GET: /Admin/AdminUser/Create
+        public IActionResult Create()
+        {
+            return View("~/Views/Admin/Users/Create.cshtml",
+                new CreateAdminUserViewModel());
+        }
+
+        // POST: /Admin/AdminUser/CreatePost
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateAdminUserViewModel form)
+        public async Task<IActionResult> CreatePost(CreateAdminUserViewModel form)
         {
             if (!ModelState.IsValid)
-            {
-                // Reload user list and return with errors
-                var users = await _userManager.Users.ToListAsync();
-                var vm = new AdminUserListViewModel { CreateForm = form };
-                foreach (var u in users)
-                {
-                    vm.Users.Add(new AdminUserViewModel
-                    {
-                        Id = u.Id,
-                        Email = u.Email ?? string.Empty,
-                        FirstName = u.FirstName,
-                        LastName = u.LastName,
-                        Designation = u.Designation,
-                        PhoneNumber = u.PhoneNumber ?? string.Empty,
-                        IsAdmin = await _userManager.IsInRoleAsync(u, "Admin")
-                    });
-                }
-                return View("~/Views/Admin/Users/Index.cshtml", vm);
-            }
+                return View("~/Views/Admin/Users/Create.cshtml", form);
 
-            // Check if email already exists
             var existing = await _userManager.FindByEmailAsync(form.Email);
             if (existing != null)
             {
-                TempData["Error"] = $"{form.Email} already exists.";
-                return RedirectToAction("Index");
+                ModelState.AddModelError("Email", $"{form.Email} already exists.");
+                return View("~/Views/Admin/Users/Create.cshtml", form);
             }
 
             var newUser = new ApplicationUser
@@ -88,15 +78,16 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                 var role = form.IsAdmin ? "Admin" : "Customer";
                 await _userManager.AddToRoleAsync(newUser, role);
                 TempData["Success"] = $"{form.Email} added as {role} successfully.";
-            }
-            else
-            {
-                TempData["Error"] = string.Join(" ", result.Errors.Select(e => e.Description));
+                return RedirectToAction("Index");
             }
 
-            return RedirectToAction("Index");
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(string.Empty, error.Description);
+
+            return View("~/Views/Admin/Users/Create.cshtml", form);
         }
 
+        // POST: /Admin/AdminUser/ToggleAdmin
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleAdmin(string userId)
@@ -127,6 +118,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             return RedirectToAction("Index");
         }
 
+        // POST: /Admin/AdminUser/Delete
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(string userId)

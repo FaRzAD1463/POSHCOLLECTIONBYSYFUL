@@ -1,0 +1,113 @@
+﻿@model POSHCOLLECTIONBYSYFUL.ViewModels.Admin.CreateAdminUserViewModel
+@{
+    ViewData["Title"] = "Add New User";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div style="max-width:680px; margin:0 auto;">
+
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h3>
+                <i class="fa fa-user-plus"
+                   style="color:var(--admin-gold); margin-right:8px;"></i>
+                Add New User
+            </h3>
+            <a asp-controller="AdminUser" asp-action="Index"
+               class="btn-admin-edit">
+                <i class="fa fa-arrow-left"></i> Back to Users
+            </a>
+        </div>
+
+        <form asp-controller="AdminUser"
+              asp-action="CreatePost"
+              method="post"
+              style="padding:32px;">
+            @Html.AntiForgeryToken()
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="validation-error" style="margin-bottom:20px;">
+                    @foreach (var error in ViewData.ModelState.Values
+                                    .SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input name="FirstName"
+                           value="@Model.FirstName"
+                           placeholder="John" />
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input name="LastName"
+                           value="@Model.LastName"
+                           placeholder="Doe" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input name="Email"
+                           type="email"
+                           value="@Model.Email"
+                           placeholder="john@example.com" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input name="Password"
+                           type="password"
+                           placeholder="Min. 6 characters" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input name="Designation"
+                           value="@Model.Designation"
+                           placeholder="e.g. Store Manager" />
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input name="PhoneNumber"
+                           value="@Model.PhoneNumber"
+                           placeholder="+880 1XXX XXXXXX" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <select name="IsAdmin"
+                        style="width:100%; padding:12px 14px;
+                               border:1.5px solid #e0e0e0;
+                               border-radius:2px; font-family:inherit;
+                               font-size:0.88rem; background:white;">
+                    <option value="true">Admin</option>
+                    <option value="false">Customer</option>
+                </select>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:24px;">
+                <button type="submit"
+                        class="btn-admin-primary"
+                        style="flex:1; justify-content:center; padding:14px;">
+                    <i class="fa fa-user-plus"></i> Add User
+                </button>
+                <a asp-controller="AdminUser" asp-action="Index"
+                   class="btn-admin-edit"
+                   style="padding:14px 32px;">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
