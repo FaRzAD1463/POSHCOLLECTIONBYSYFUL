@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using POSHCOLLECTIONBYSYFUL.Data;
+using POSHCOLLECTIONBYSYFUL.Models;
+using POSHCOLLECTIONBYSYFUL.Services;
 using POSHCOLLECTIONBYSYFUL.ViewModels.Admin;
 
 namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
@@ -41,13 +44,37 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateStatus(int id, string status)
+        public async Task<IActionResult> UpdateStatus(int id, string status,
+    [FromServices] EmailService emailService,
+    [FromServices] UserManager<ApplicationUser> userManager)
         {
             var order = await _db.Orders.FindAsync(id);
             if (order != null)
             {
                 order.Status = status;
                 await _db.SaveChangesAsync();
+
+                // ── Send status update email ──
+                try
+                {
+                    // Find customer email
+                    var user = await userManager.FindByIdAsync(order.UserId);
+                    if (user != null && !string.IsNullOrEmpty(user.Email))
+                    {
+                        await emailService.SendOrderStatusUpdateAsync(
+                            toEmail: user.Email,
+                            toName: $"{user.FirstName} {user.LastName}",
+                            orderId: order.Id,
+                            newStatus: status,
+                            total: order.Total
+                        );
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Status email failed: {ex.Message}");
+                }
+
                 TempData["Success"] = $"Order #{id} updated to {status}.";
             }
             return RedirectToAction("Index");

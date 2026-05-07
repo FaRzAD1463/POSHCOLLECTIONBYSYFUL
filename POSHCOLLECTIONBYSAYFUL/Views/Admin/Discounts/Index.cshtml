@@ -1,0 +1,138 @@
+﻿@model List<POSHCOLLECTIONBYSYFUL.Models.DiscountCode>
+@{
+    ViewData["Title"] = "Discount Codes"; Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="admin-alert success">
+        <i class="fa fa-circle-check"></i> @TempData["Success"]
+    </div>
+}
+
+<div style="display:grid; grid-template-columns:1fr 360px; gap:24px; align-items:start;">
+
+    <!-- Codes Table -->
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h3>Discount Codes (@Model.Count)</h3>
+        </div>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Min Order</th>
+                    <th>Used</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td><strong style="letter-spacing:0.1em;">@c.Code</strong></td>
+                        <td>@c.Type</td>
+                        <td>
+                            @(c.Type == "percentage"
+                                                    ? $"{c.Value}%"
+                                                    : $"৳{c.Value:N0}")
+                                                                   </td>
+                                                                   <td>৳@c.MinOrder.ToString("N0")</td>
+                                                                   <td>
+                                                                       @c.UsedCount
+                                                                       @(c.UsageLimit > 0 ? $"/ {c.UsageLimit}" : "/ ∞")
+                                                                   </td>
+                                                                   <td style="font-size:0.75rem;">
+                            @(c.ExpiryDate.HasValue
+                                                    ? c.ExpiryDate.Value.ToString("dd MMM yyyy")
+                                                    : "No expiry")
+                    </td>
+                    <td>
+                        @if (c.IsActive)
+                            {
+                                <span class="badge-status shipped">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge-status pending">Inactive</span>
+                            }
+                        </td>
+                        <td style="display:flex; gap:6px;">
+                            <form asp-controller="AdminDiscount"
+                                  asp-action="Toggle" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@c.Id" />
+                                <button type="submit" class="btn-admin-edit">
+                                    @(c.IsActive ? "Deactivate" : "Activate")
+                                </button>
+                            </form>
+                            <form asp-controller="AdminDiscount"
+                                  asp-action="Delete" method="post"
+                                  onsubmit="return confirm('Delete this code?')">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@c.Id" />
+                                <button type="submit" class="btn-admin-delete">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Create Code Form -->
+    <div class="admin-card" style="position:sticky; top:80px;">
+        <div class="admin-card-header">
+            <h3>
+                <i class="fa fa-tag" style="color:var(--admin-gold);
+                margin-right:8px;"></i> New Code
+            </h3>
+        </div>
+        <form asp-controller="AdminDiscount" asp-action="Create"
+              method="post" style="padding:20px;">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label>Code</label>
+                <input name="Code" placeholder="e.g. EID20"
+                       style="text-transform:uppercase;" required />
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select name="Type" style="width:100%; padding:10px 12px;
+                        border:1.5px solid #e0e0e0; border-radius:2px;">
+                    <option value="percentage">Percentage (%)</option>
+                    <option value="fixed">Fixed Amount (৳)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Value</label>
+                <input name="Value" type="number" step="0.01"
+                       placeholder="e.g. 10 for 10% or ৳10" required />
+            </div>
+            <div class="form-group">
+                <label>Minimum Order (৳)</label>
+                <input name="MinOrder" type="number" value="0" />
+            </div>
+            <div class="form-group">
+                <label>Usage Limit (0 = unlimited)</label>
+                <input name="UsageLimit" type="number" value="0" />
+            </div>
+            <div class="form-group">
+                <label>Expiry Date (optional)</label>
+                <input name="ExpiryDate" type="date" />
+            </div>
+            <button type="submit" class="btn-admin-primary"
+                    style="width:100%; justify-content:center; padding:12px;">
+                <i class="fa fa-plus"></i> Create Code
+            </button>
+        </form>
+    </div>
+
+</div>

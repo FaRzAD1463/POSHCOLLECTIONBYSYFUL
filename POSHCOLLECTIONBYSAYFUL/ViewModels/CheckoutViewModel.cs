@@ -18,5 +18,9 @@ namespace POSHCOLLECTIONBYSYFUL.ViewModels
         public decimal Subtotal { get; set; }
         public decimal Shipping { get; set; }
         public decimal Total { get; set; }
+
+        public string? DiscountCode { get; set; }
+
+        public decimal DiscountAmount { get; set; }
     }
 }

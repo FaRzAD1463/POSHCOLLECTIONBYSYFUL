@@ -61,6 +61,43 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         }
 
         [HttpPost]
+        public async Task<IActionResult> ApplyDiscount(string code, decimal subtotal)
+        {
+            var discount = await _db.DiscountCodes
+                .FirstOrDefaultAsync(d => d.Code.ToLower() == code.ToLower()
+                                       && d.IsActive);
+
+            if (discount == null)
+                return Json(new { success = false, message = "Invalid discount code." });
+
+            if (discount.ExpiryDate.HasValue && discount.ExpiryDate < DateTime.UtcNow)
+                return Json(new { success = false, message = "This code has expired." });
+
+            if (discount.UsageLimit > 0 && discount.UsedCount >= discount.UsageLimit)
+                return Json(new { success = false, message = "This code has reached its usage limit." });
+
+            if (subtotal < discount.MinOrder)
+                return Json(new
+                {
+                    success = false,
+                    message = $"Minimum order of ৳{discount.MinOrder:N0} required."
+                });
+
+            var amount = discount.Type == "percentage"
+                ? Math.Round(subtotal * discount.Value / 100, 0)
+                : discount.Value;
+
+            return Json(new
+            {
+                success = true,
+                message = $"Code applied! You save ৳{amount:N0}.",
+                discountAmount = amount,
+                type = discount.Type,
+                value = discount.Value
+            });
+        }
+
+        [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> PlaceOrder(CheckoutViewModel vm)
         {
@@ -123,6 +160,14 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
             await _db.Orders.AddAsync(order);
             _db.CartItems.RemoveRange(items);
+            foreach (var item in items)
+            {
+                var product = await _db.Products.FindAsync(item.ProductId);
+                if (product != null)
+                {
+                    product.Stock = Math.Max(0, product.Stock - item.Quantity);
+                }
+            }
             await _db.SaveChangesAsync();
 
             // ── Send confirmation email (don't crash if it fails) ──

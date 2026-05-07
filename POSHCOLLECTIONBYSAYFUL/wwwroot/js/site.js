@@ -14,6 +14,43 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    /* ── TOUCHPAD SWIPE NAVIGATION ── */
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', function (e) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (e) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        // Only trigger if horizontal swipe is dominant
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 80) {
+            if (dx > 0) {
+                // Swipe right → go back
+                window.history.back();
+            }
+        }
+    }, { passive: true });
+
+    // Mouse wheel horizontal scroll (trackpad two-finger swipe)
+    let wheelTimer;
+    document.addEventListener('wheel', function (e) {
+        // Only trigger on strong horizontal scroll
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 60) {
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(() => {
+                if (e.deltaX < -60) {
+                    // Swipe right → go back
+                    window.history.back();
+                }
+            }, 50);
+        }
+    }, { passive: true });
+
     /* ── 2. MOBILE MENU ── */
     const hamburger = document.querySelector('.hamburger');
     const mobileMenu = document.querySelector('.mobile-menu');

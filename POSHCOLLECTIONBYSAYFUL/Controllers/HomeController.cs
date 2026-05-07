@@ -33,6 +33,8 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
         public IActionResult Faq() => View();
 
+        public IActionResult StoreLocator() => View();
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Contact(string name, string email, string message)

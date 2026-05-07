@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Find Our Store";
+}
+
+<div class="page-hero">
+    <h1>Find Our Store</h1>
+    <p>Visit us in person at our Banasree showroom</p>
+</div>
+
+<div class="store-locator-layout">
+
+    <!-- Map -->
+    <div class="store-map" id="map"></div>
+
+    <!-- Store Info -->
+    <div class="store-info-card">
+        <div class="store-info-header">
+            <i class="fa fa-store"></i>
+            <h2>Posh Collection By Syful</h2>
+        </div>
+
+        <div class="store-info-row">
+            <i class="fa fa-location-dot"></i>
+            <div>
+                <p class="store-info-label">Address</p>
+                <p class="store-info-value">
+                    House-35, Road-04, Block-D<br />
+                    Banasree, Rampura<br />
+                    Dhaka, Bangladesh 1219
+                </p>
+            </div>
+        </div>
+
+        <div class="store-info-row">
+            <i class="fa fa-clock"></i>
+            <div>
+                <p class="store-info-label">Opening Hours</p>
+                <p class="store-info-value">
+                    Saturday – Thursday: 10:00 AM – 8:00 PM<br />
+                    Friday: Closed
+                </p>
+            </div>
+        </div>
+
+        <div class="store-info-row">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+                <p class="store-info-label">WhatsApp</p>
+                <a href="https://wa.me/8801XXXXXXXXX"
+                   class="store-info-value"
+                   style="color:var(--gold);">
+                    +880 1XXX XXXXXX
+                </a>
+            </div>
+        </div>
+
+        <a href="https://www.google.com/maps/dir/?api=1&destination=23.7461,90.4328"
+           target="_blank"
+           class="btn-hero"
+           style="display:block; text-align:center; margin-top:24px;">
+            <i class="fa fa-diamond-turn-right"></i> GET DIRECTIONS
+        </a>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        // Leaflet.js — free, no API key needed
+        const map = L.map('map').setView([23.7461, 90.4328], 16);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Custom marker
+        const icon = L.divIcon({
+            className: 'custom-marker',
+            html: '<div class="marker-pin"><i class="fa fa-store"></i></div>',
+            iconSize: [40, 40],
+            iconAnchor: [20, 40]
+        });
+
+        L.marker([23.7461, 90.4328], { icon })
+         .addTo(map)
+         .bindPopup(`
+            <strong>Posh Collection By Syful</strong><br/>
+            House-35, Road-04, Block-D<br/>
+            Banasree, Rampura, Dhaka 1219
+         `)
+         .openPopup();
+    </script>
+}

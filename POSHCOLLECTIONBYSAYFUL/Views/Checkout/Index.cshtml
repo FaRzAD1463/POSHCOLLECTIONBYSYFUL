@@ -38,6 +38,25 @@
                 <span asp-validation-for="Phone" class="field-error"></span>
             </div>
 
+            <!-- Discount Code -->
+            <div class="discount-section">
+                <p class="payment-title">DISCOUNT CODE</p>
+                <div class="discount-row">
+                    <input type="text"
+                           id="discountInput"
+                           name="DiscountCode"
+                           placeholder="Enter promo code"
+                           class="discount-input" />
+                    <button type="button"
+                            onclick="applyDiscount()"
+                            class="btn-apply">
+                        APPLY
+                    </button>
+                </div>
+                <div id="discountMsg" style="font-size:0.78rem; margin-top:8px;"></div>
+                <input type="hidden" id="discountAmount" name="DiscountAmount" value="0" />
+            </div>
+
             <!-- ── Delivery Options ── -->
             <div class="delivery-section">
                 <p class="payment-title">DELIVERY METHOD</p>
@@ -239,5 +258,49 @@
             }
         }
           document.querySelector('.delivery-option').classList.add('selected');
+
+                  function applyDiscount() {
+            const code     = document.getElementById('discountInput').value.trim();
+            const subtotal = parseFloat('@Model.Subtotal.ToString("F2")');
+            const msgEl    = document.getElementById('discountMsg');
+            const amountEl = document.getElementById('discountAmount');
+
+            if (!code) {
+                msgEl.style.color = '#c0392b';
+                msgEl.textContent = 'Please enter a discount code.';
+                return;
+            }
+
+            fetch(`/Checkout/ApplyDiscount?code=${encodeURIComponent(code)}&subtotal=${subtotal}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        msgEl.style.color = '#27ae60';
+                        msgEl.textContent = data.message;
+                        amountEl.value    = data.discountAmount;
+
+                        // Update summary
+                        const discountRow = document.getElementById('discountRow');
+                        const totalEl     = document.getElementById('summaryTotal');
+                        const currentTotal = parseFloat(totalEl.textContent.replace(/[^\d.]/g, ''));
+                        totalEl.textContent = '৳' + (currentTotal - data.discountAmount).toLocaleString();
+
+                        if (!discountRow) {
+                            const row = document.createElement('div');
+                            row.id        = 'discountRow';
+                            row.className = 'summary-row';
+                            row.style.color = '#27ae60';
+                            row.innerHTML = `<span>Discount</span><span>-৳${data.discountAmount.toLocaleString()}</span>`;
+                            document.getElementById('summaryTotal').parentElement.before(row);
+                        }
+                    } else {
+                        msgEl.style.color = '#c0392b';
+                        msgEl.textContent = data.message;
+                        amountEl.value    = 0;
+                    }
+                });
+        }
+
+
     </script>
 }

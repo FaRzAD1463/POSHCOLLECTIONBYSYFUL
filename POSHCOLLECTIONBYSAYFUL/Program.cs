@@ -68,7 +68,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "admin",
     pattern: "Admin/{controller=Dashboard}/{action=Index}/{id?}",
-    constraints: new { controller = "Dashboard|AdminProduct|AdminOrder|AdminUser" });
+    constraints: new { controller = "Dashboard|AdminProduct|AdminOrder|AdminUser|AdminDiscount" });
 
 app.MapControllerRoute(
     name: "default",

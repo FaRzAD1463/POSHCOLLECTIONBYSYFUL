@@ -7,6 +7,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -24,6 +26,8 @@
         <a asp-area="" asp-controller="Home" asp-action="SizeGuide">Size Guide</a>
         <a asp-area="" asp-controller="Home" asp-action="ShippingReturns">Shipping & Returns</a>
         <a asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a>
+       
+
 
         @if (User.Identity!.IsAuthenticated)
         {
@@ -106,6 +110,15 @@
         </div>
     </nav>
 
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/880187465699"
+       target="_blank"
+       class="whatsapp-float"
+       title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <main>
         @RenderBody()
     </main>
@@ -124,6 +137,7 @@
                 <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="women">Women</a>
                 <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="footwear">Footwear</a>
                 <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="accessories">Accessories</a>
+                <a asp-area="" asp-controller="Home" asp-action="StoreLocator">Store Locator</a>
             </div>
             <div class="footer-col">
                 <h4>Help</h4>
