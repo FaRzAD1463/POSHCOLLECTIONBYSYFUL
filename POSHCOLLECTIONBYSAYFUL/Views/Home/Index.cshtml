@@ -12,7 +12,57 @@
     </div>
 </section>
 
+<!-- Gap between hero and slider -->
+<div style="height: 60px; background: var(--off-white);"></div>
 
+<!-- Image Slider — Men & Women only -->
+<!-- HERO SLIDER -->
+<section class="hero-slider">
+
+    <div class="slider-track" id="sliderTrack">
+
+        <!-- Slide 1 — Men -->
+        <div class="slide slide-clickable"
+             onclick="window.location.href='/Product?category=men'">
+
+            <img src="/images/hero/men.jpg"
+                 alt="Men Collection"
+                 class="slide-img" />
+        </div>
+
+        <!-- Slide 2 — Women -->
+        <div class="slide slide-clickable"
+             onclick="window.location.href='/Product?category=women'">
+
+            <img src="/images/hero/women-new.jpg"
+                 alt="Women Collection"
+                 class="slide-img" />
+        </div>
+
+    </div>
+
+    <!-- Arrows -->
+    <button class="slider-arrow prev" onclick="slideMove(-1)">
+        <i class="fa fa-chevron-left"></i>
+    </button>
+
+    <button class="slider-arrow next" onclick="slideMove(1)">
+        <i class="fa fa-chevron-right"></i>
+    </button>
+
+    <!-- Dots -->
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <!-- Category Labels -->
+    <div class="slide-labels" id="slideLabels">
+        <div class="slide-label active">MEN</div>
+        <div class="slide-label">WOMEN</div>
+    </div>
+
+</section>
+
+<!-- Gap between slider and featured products -->
+<div style="height: 60px; background: var(--white);"></div>
 
 <!-- Featured Products -->
 <section class="products-section">
@@ -76,7 +126,7 @@
 <!-- Banner Strip -->
 <section class="banner-strip">
     <div class="strip-item"><i class="fa fa-truck"></i><span>Free Shipping over ৳5,000</span></div>
-    <div class="strip-item"><i class="fa fa-rotate-left"></i><span>30-Day Returns</span></div>
+    <div class="strip-item"><i class="fa fa-rotate-left"></i><span>7-Day Returns</span></div>
     <div class="strip-item"><i class="fa fa-shield"></i><span>Authentic Products</span></div>
     <div class="strip-item"><i class="fa fa-headset"></i><span>24/7 Support</span></div>
 </section>

@@ -26,5 +26,7 @@ namespace POSHCOLLECTIONBYSYFUL.ViewModels.Admin
         public IFormFile? ImageFile3 { get; set; }
         public IFormFile? ImageFile4 { get; set; }
         public List<Category> Categories { get; set; } = new();
+
+        public string? SubCategory { get; set; }
     }
 }

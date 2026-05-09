@@ -1,6 +1,7 @@
 ﻿@model POSHCOLLECTIONBYSYFUL.ViewModels.Admin.AdminProductViewModel
 @{
-    ViewData["Title"] = "Add Product"; Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Product";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
 }
 
 <div class="admin-card" style="max-width:720px">
@@ -9,129 +10,258 @@
         <a asp-controller="AdminProduct" asp-action="Index">← Back</a>
     </div>
 
-    <form asp-controller="AdminProduct" asp-action="Create" method="post"
+    <form asp-controller="AdminProduct"
+          asp-action="Create"
+          method="post"
           enctype="multipart/form-data">
+
         @Html.AntiForgeryToken()
+
         <div asp-validation-summary="All" class="admin-error"></div>
 
         <div class="admin-form-row">
+
+            <!-- Product Name -->
             <div class="form-group">
                 <label asp-for="Name">Product Name</label>
                 <input asp-for="Name" placeholder="e.g. Classic Polo White" />
                 <span asp-validation-for="Name" class="field-error"></span>
             </div>
+
+            <!-- Category -->
             <div class="form-group">
                 <label asp-for="CategoryId">Category</label>
+
                 <select asp-for="CategoryId"
                         asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
                     <option value="">-- Select --</option>
                 </select>
+
                 <span asp-validation-for="CategoryId" class="field-error"></span>
             </div>
         </div>
 
+        <!-- ✅ Sub Category -->
+        <div class="form-group">
+            <label asp-for="SubCategory">Sub Category</label>
+
+            <select asp-for="SubCategory"
+                    style="width:100%;
+                           padding:10px 12px;
+                           border:1.5px solid #e0e0e0;
+                           border-radius:2px;">
+
+                <option value="">-- None --</option>
+
+                <!-- Men -->
+                <optgroup label="Men">
+                    <option value="panjabi">Panjabi</option>
+                    <option value="shirts">Shirts</option>
+                    <option value="trousers">Trousers</option>
+                </optgroup>
+
+                <!-- Women -->
+                <optgroup label="Women">
+                    <option value="dresses">Dresses</option>
+                    <option value="kameez">Salwar Kameez</option>
+                    <option value="tops">Tops</option>
+                </optgroup>
+
+                <!-- Footwear -->
+                <optgroup label="Footwear">
+                    <option value="sandals">Sandals</option>
+                    <option value="formal-shoes">Formal Shoes</option>
+                </optgroup>
+
+            </select>
+
+            <span asp-validation-for="SubCategory" class="field-error"></span>
+        </div>
+
+        <!-- Description -->
         <div class="form-group">
             <label asp-for="Description">Description</label>
-            <textarea asp-for="Description" rows="3" placeholder="Product description..."></textarea>
+
+            <textarea asp-for="Description"
+                      rows="3"
+                      placeholder="Product description..."></textarea>
+
             <span asp-validation-for="Description" class="field-error"></span>
         </div>
 
         <div class="admin-form-row">
+
+            <!-- Price -->
             <div class="form-group">
                 <label asp-for="Price">Price (৳)</label>
-                <input asp-for="Price" type="number" step="0.01" placeholder="2500" />
+
+                <input asp-for="Price"
+                       type="number"
+                       step="0.01"
+                       placeholder="2500" />
+
                 <span asp-validation-for="Price" class="field-error"></span>
             </div>
+
+            <!-- Stock -->
             <div class="form-group">
                 <label asp-for="Stock">Stock</label>
-                <input asp-for="Stock" type="number" placeholder="50" />
+
+                <input asp-for="Stock"
+                       type="number"
+                       placeholder="50" />
+
                 <span asp-validation-for="Stock" class="field-error"></span>
             </div>
+
+            <!-- Color -->
             <div class="form-group">
                 <label asp-for="Color">Color</label>
                 <input asp-for="Color" placeholder="White" />
             </div>
         </div>
 
+        <!-- Sizes -->
         <div class="form-group">
             <label asp-for="Sizes">Sizes (comma separated)</label>
             <input asp-for="Sizes" placeholder="S,M,L,XL" />
         </div>
 
+        <!-- Preview Image -->
         <div class="form-group">
-            <label asp-for="ImageFile">Product Image</label>
-            <input asp-for="ImageFile" type="file" accept="image/*" id="imageInput" />
-            <img id="imagePreview" src="#" alt="Preview"
-                 style="display:none; height:120px; margin-top:10px; object-fit:cover;" />
+            <label asp-for="ImageFile">Preview Image</label>
+
+            <input asp-for="ImageFile"
+                   type="file"
+                   accept="image/*"
+                   id="imageInput" />
+
+            <img id="imagePreview"
+                 src="#"
+                 alt="Preview"
+                 style="display:none;
+                        height:120px;
+                        margin-top:10px;
+                        object-fit:cover;" />
         </div>
+
         <!-- Main Image -->
         <div class="form-group">
             <label>Main Image</label>
-            <input type="file" asp-for="ImageFile" accept="image/*" />
+
+            <input type="file"
+                   asp-for="ImageFile"
+                   accept="image/*" />
+
             @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
             {
-                <img src="@Model.ExistingImageUrl" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImageUrl"
+                     style="height:80px;
+                                margin-top:8px;
+                                object-fit:contain;" />
             }
         </div>
 
         <!-- Image 2 -->
         <div class="form-group">
             <label>Image 2 (optional)</label>
-            <input type="file" asp-for="ImageFile2" accept="image/*" />
+
+            <input type="file"
+                   asp-for="ImageFile2"
+                   accept="image/*" />
+
             @if (!string.IsNullOrEmpty(Model.ExistingImage2Url))
             {
-                <img src="@Model.ExistingImage2Url" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImage2Url"
+                     style="height:80px;
+                                margin-top:8px;
+                                object-fit:contain;" />
             }
         </div>
 
         <!-- Image 3 -->
         <div class="form-group">
             <label>Image 3 (optional)</label>
-            <input type="file" asp-for="ImageFile3" accept="image/*" />
+
+            <input type="file"
+                   asp-for="ImageFile3"
+                   accept="image/*" />
+
             @if (!string.IsNullOrEmpty(Model.ExistingImage3Url))
             {
-                <img src="@Model.ExistingImage3Url" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImage3Url"
+                     style="height:80px;
+                                margin-top:8px;
+                                object-fit:contain;" />
             }
         </div>
 
         <!-- Image 4 -->
         <div class="form-group">
             <label>Image 4 (optional)</label>
-            <input type="file" asp-for="ImageFile4" accept="image/*" />
+
+            <input type="file"
+                   asp-for="ImageFile4"
+                   accept="image/*" />
+
             @if (!string.IsNullOrEmpty(Model.ExistingImage4Url))
             {
-                <img src="@Model.ExistingImage4Url" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImage4Url"
+                     style="height:80px;
+                                margin-top:8px;
+                                object-fit:contain;" />
             }
         </div>
 
+        <!-- Checkboxes -->
         <div class="admin-checkboxes">
+
             <label class="check-label">
-                <input asp-for="IsNew" type="checkbox" /> Mark as New
+                <input asp-for="IsNew" type="checkbox" />
+                Mark as New
             </label>
+
             <label class="check-label">
-                <input asp-for="IsFeatured" type="checkbox" /> Featured on Homepage
+                <input asp-for="IsFeatured" type="checkbox" />
+                Featured on Homepage
             </label>
+
         </div>
 
-        <button type="submit" class="btn-admin-primary" style="margin-top:24px;">
-            <i class="fa fa-plus"></i> Create Product
+        <!-- Submit -->
+        <button type="submit"
+                class="btn-admin-primary"
+                style="margin-top:24px;">
+
+            <i class="fa fa-plus"></i>
+            Create Product
         </button>
+
     </form>
 </div>
 
 @section Scripts {
     <script>
-        document.getElementById('imageInput').addEventListener('change', function () {
-            const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    const preview = document.getElementById('imagePreview');
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
-                };
-                reader.readAsDataURL(file);
-            }
-        });
+        document.getElementById('imageInput')
+            .addEventListener('change', function () {
+
+                const file = this.files[0];
+
+                if (file) {
+
+                    const reader = new FileReader();
+
+                    reader.onload = e => {
+
+                        const preview =
+                            document.getElementById('imagePreview');
+
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+
+                    reader.readAsDataURL(file);
+                }
+            });
     </script>
 }

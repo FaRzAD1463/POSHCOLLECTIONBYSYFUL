@@ -19,6 +19,8 @@
         public bool IsFeatured { get; set; }
         public int Stock { get; set; }
         public int CategoryId { get; set; }
+
+        public string? SubCategory { get; set; }
         public Category Category { get; set; } = null!;
     }
 }

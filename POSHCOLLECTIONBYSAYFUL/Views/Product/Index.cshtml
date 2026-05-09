@@ -11,33 +11,107 @@
             <h3>CATEGORIES</h3>
             <ul>
                 <li class="@(Model.CurrentCategory == null ? "active" : "")">
-                    <a asp-controller="Product" asp-action="Index">All Products</a>
+                    <a asp-area="" asp-controller="Product"
+                       asp-action="Index">All Products</a>
                 </li>
                 @foreach (var cat in Model.Categories)
                 {
-                    <li class="@(Model.CurrentCategory == cat.Slug ? "active" : "")">
-                        <a asp-controller="Product" asp-action="Index"
+                    <li class="@(Model.CurrentCategory == cat.Slug && Model.CurrentSubCategory == null ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
                            asp-route-category="@cat.Slug">@cat.Name</a>
                     </li>
                 }
             </ul>
         </div>
+
+        <!-- Subcategory filter — only shows when a category is selected -->
+        @if (Model.CurrentCategory == "men")
+        {
+            <div class="sidebar-section">
+                <h3>MEN'S</h3>
+                <ul>
+                    <li class="@(Model.CurrentSubCategory == null ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="men">All Men's</a>
+                    </li>
+                    <li class="@(Model.CurrentSubCategory == "panjabi" ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="men"
+                           asp-route-subcategory="panjabi">Panjabi</a>
+                    </li>
+                    <li class="@(Model.CurrentSubCategory == "shirts" ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="men"
+                           asp-route-subcategory="shirts">Shirts</a>
+                    </li>
+                    <li class="@(Model.CurrentSubCategory == "trousers" ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="men"
+                           asp-route-subcategory="trousers">Trousers</a>
+                    </li>
+                </ul>
+            </div>
+        }
+
+        @if (Model.CurrentCategory == "women")
+        {
+            <div class="sidebar-section">
+                <h3>WOMEN'S</h3>
+                <ul>
+                    <li class="@(Model.CurrentSubCategory == null ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="women">All Women's</a>
+                    </li>
+                    <li class="@(Model.CurrentSubCategory == "dresses" ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="women"
+                           asp-route-subcategory="dresses">Dresses</a>
+                    </li>
+                    <li class="@(Model.CurrentSubCategory == "kameez" ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="women"
+                           asp-route-subcategory="kameez">Salwar Kameez</a>
+                    </li>
+                    <li class="@(Model.CurrentSubCategory == "tops" ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="women"
+                           asp-route-subcategory="tops">Tops</a>
+                    </li>
+                </ul>
+            </div>
+        }
+
         <div class="sidebar-section">
             <h3>SORT BY</h3>
             <ul>
                 <li class="@(Model.SortBy == "newest" ? "active" : "")">
-                    <a asp-controller="Product" asp-action="Index"
+                    <a asp-area="" asp-controller="Product"
+                       asp-action="Index"
                        asp-route-category="@Model.CurrentCategory"
+                       asp-route-subcategory="@Model.CurrentSubCategory"
                        asp-route-sort="newest">Newest</a>
                 </li>
                 <li class="@(Model.SortBy == "price-asc" ? "active" : "")">
-                    <a asp-controller="Product" asp-action="Index"
+                    <a asp-area="" asp-controller="Product"
+                       asp-action="Index"
                        asp-route-category="@Model.CurrentCategory"
+                       asp-route-subcategory="@Model.CurrentSubCategory"
                        asp-route-sort="price-asc">Price: Low → High</a>
                 </li>
                 <li class="@(Model.SortBy == "price-desc" ? "active" : "")">
-                    <a asp-controller="Product" asp-action="Index"
+                    <a asp-area="" asp-controller="Product"
+                       asp-action="Index"
                        asp-route-category="@Model.CurrentCategory"
+                       asp-route-subcategory="@Model.CurrentSubCategory"
                        asp-route-sort="price-desc">Price: High → Low</a>
                 </li>
             </ul>
@@ -48,9 +122,18 @@
     <div class="shop-main">
         <div class="shop-header">
             <h2>
-                @(Model.CurrentCategory != null
-                                ? Model.CurrentCategory.ToUpper()
-                                : "ALL PRODUCTS")
+                @if (Model.CurrentSubCategory != null)
+                {
+                    @Model.CurrentSubCategory.ToUpper()
+                }
+                else if (Model.CurrentCategory != null)
+                {
+                    @Model.CurrentCategory.ToUpper()
+                }
+                else
+                {
+                    <text>ALL PRODUCTS</text>
+                }
             </h2>
             <p class="results-count">@Model.TotalCount items</p>
         </div>
@@ -60,7 +143,8 @@
             <div class="empty-state">
                 <i class="fa fa-shirt"></i>
                 <p>No products found.</p>
-                <a asp-controller="Product" asp-action="Index" class="btn-hero">
+                <a asp-area="" asp-controller="Product"
+                   asp-action="Index" class="btn-hero">
                     VIEW ALL
                 </a>
             </div>
@@ -71,10 +155,11 @@
                 @foreach (var p in Model.Products)
                 {
                     <div class="product-card">
-                        <a asp-controller="Product" asp-action="Detail"
-                           asp-route-id="@p.Id">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Detail" asp-route-id="@p.Id">
                             <div class="product-img-wrap">
-                                <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
+                                <img src="@p.ImageUrl"
+                                     alt="@p.Name" loading="lazy" />
                                 @if (p.IsNew)
                                 {
                                     <span class="badge-new">NEW</span>
@@ -85,9 +170,19 @@
                                 }
                             </div>
                             <div class="product-meta">
-                                <p class="product-category">@p.Category.Name</p>
+                                <p class="product-category">
+                                    @p.Category.Name
+                                    @if (!string.IsNullOrEmpty(p.SubCategory))
+                                    {
+                                        <span style="color:var(--gray);">
+                                            · @p.SubCategory
+                                        </span>
+                                    }
+                                </p>
                                 <p class="product-name">@p.Name</p>
-                                <p class="product-price">৳@p.Price.ToString("N0")</p>
+                                <p class="product-price">
+                                    ৳@p.Price.ToString("N0")
+                                </p>
                             </div>
                         </a>
                     </div>

@@ -113,7 +113,8 @@
 
 @section Scripts {
     <script>
-        let selectedSize = null;
+        let selectedSize  = null;
+        let addingToCart  = false;  // ← debounce flag
 
         // ── Size selector ──
         document.querySelectorAll('.size-btn').forEach(btn => {
@@ -129,8 +130,7 @@
         function switchImage(src, el) {
             const mainImg = document.getElementById('mainImage');
             const result  = document.getElementById('zoomResult');
-
-            mainImg.src = src;
+            mainImg.src   = src;
             document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
             el.classList.add('active');
             result.style.backgroundImage = `url('${src}')`;
@@ -195,12 +195,17 @@
             }
         }
 
-        // ── Add to Cart ──
+        // ── Add to Cart (with debounce to prevent double add) ──
         document.getElementById('addToCartBtn')?.addEventListener('click', function () {
+            if (addingToCart) return;  // ← block if already in progress
             if (!selectedSize) {
                 showToast('Please select a size first.', 'warn');
                 return;
             }
+
+            addingToCart = true;
+            const btn    = this;
+            btn.disabled = true;
 
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
@@ -221,7 +226,11 @@
                     pulseCartIcon();
                 }
             })
-            .catch(() => showToast('Something went wrong.', 'error'));
+            .catch(() => showToast('Something went wrong.', 'error'))
+            .finally(() => {
+                addingToCart = false;  // ← unlock
+                btn.disabled = false;
+            });
         });
 
         // ── Wishlist Toggle ──

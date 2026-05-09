@@ -10,13 +10,23 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         private readonly ApplicationDbContext _db;
         public ProductController(ApplicationDbContext db) => _db = db;
 
-        public async Task<IActionResult> Index(string? category, string sort = "newest")
+        public async Task<IActionResult> Index(
+            string? category,
+            string? subcategory,
+            string sort = "newest")
         {
             var query = _db.Products.Include(p => p.Category).AsQueryable();
 
+            // Filter by category
             if (!string.IsNullOrEmpty(category))
                 query = query.Where(p => p.Category.Slug == category);
 
+            // Filter by subcategory
+            if (!string.IsNullOrEmpty(subcategory))
+                query = query.Where(p => p.SubCategory != null &&
+                    p.SubCategory.ToLower() == subcategory.ToLower());
+
+            // Sort
             query = sort switch
             {
                 "price-asc" => query.OrderBy(p => p.Price),
@@ -29,9 +39,11 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 Products = await query.ToListAsync(),
                 Categories = await _db.Categories.ToListAsync(),
                 CurrentCategory = category,
+                CurrentSubCategory = subcategory,
                 SortBy = sort,
                 TotalCount = await query.CountAsync()
             };
+
             return View(vm);
         }
 

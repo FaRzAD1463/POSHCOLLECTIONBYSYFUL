@@ -2,45 +2,79 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using POSHCOLLECTIONBYSYFUL.Data;
 using POSHCOLLECTIONBYSYFUL.ViewModels;
+using POSHCOLLECTIONBYSYFUL.Services;
 
 namespace POSHCOLLECTIONBYSYFUL.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ApplicationDbContext _db;
-        public HomeController(ApplicationDbContext db) => _db = db;
+        private readonly EmailService _email;
+
+        public HomeController(ApplicationDbContext db, EmailService email)
+        {
+            _db = db;
+            _email = email;
+        }
 
         public async Task<IActionResult> Index()
         {
             var vm = new HomeViewModel
             {
-                FeaturedProducts = await _db.Products.Include(p => p.Category)
-                                        .Where(p => p.IsFeatured).Take(4).ToListAsync(),
-                NewArrivals = await _db.Products.Include(p => p.Category)
-                                        .Where(p => p.IsNew).Take(8).ToListAsync(),
+                FeaturedProducts = await _db.Products
+                    .Include(p => p.Category)
+                    .Where(p => p.IsFeatured)
+                    .Take(4)
+                    .ToListAsync(),
+                NewArrivals = await _db.Products
+                    .Include(p => p.Category)
+                    .Where(p => p.IsNew)
+                    .Take(8)
+                    .ToListAsync(),
                 Categories = await _db.Categories.ToListAsync()
             };
             return View(vm);
         }
 
         public IActionResult About() => View();
-
-        public IActionResult Contact() => View();
-
         public IActionResult SizeGuide() => View();
-
         public IActionResult ShippingReturns() => View();
-
         public IActionResult Faq() => View();
-
         public IActionResult StoreLocator() => View();
 
+        // GET: /Home/Contact
+        public IActionResult Contact()
+        {
+            return View(new ContactViewModel());
+        }
+
+        // POST: /Home/Contact
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Contact(string name, string email, string message)
+        public async Task<IActionResult> Contact(ContactViewModel vm)
         {
-            TempData["ContactSuccess"] = "Thank you! We'll be in touch soon.";
-            return RedirectToAction("Contact");
+            if (!ModelState.IsValid)
+                return View(vm);
+
+            try
+            {
+                await _email.SendContactEmailAsync(
+                    fromName: vm.Name,
+                    fromEmail: vm.Email,
+                    subject: vm.Subject,
+                    message: vm.Message
+                );
+
+                TempData["ContactSuccess"] = "Your message has been sent! We'll get back to you soon.";
+                return RedirectToAction("Contact");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Contact email failed: {ex.Message}");
+                ModelState.AddModelError("",
+                    "Failed to send message. Please try again or WhatsApp us directly.");
+                return View(vm);
+            }
         }
     }
 }

@@ -106,6 +106,121 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             await client.DisconnectAsync(true);
         }
 
+        public async Task SendContactEmailAsync(
+    string fromName,
+    string fromEmail,
+    string subject,
+    string message)
+        {
+            var settings = _config.GetSection("EmailSettings");
+            var smtpServer = settings["SmtpServer"]!;
+            var smtpPort = int.Parse(settings["SmtpPort"]!);
+            var senderEmail = settings["SenderEmail"]!;
+            var senderName = settings["SenderName"]!;
+            var password = settings["Password"]!;
+
+            var html = $"""
+    <!DOCTYPE html>
+    <html>
+    <body style="margin:0; padding:0; background:#f8f5f0;
+                 font-family:'Helvetica Neue',Arial,sans-serif;">
+        <div style="max-width:600px; margin:40px auto; background:#ffffff;">
+
+            <div style="background:#1a3a2a; padding:32px 40px; text-align:center;">
+                <h1 style="color:#ffffff; margin:0; font-size:22px;
+                           letter-spacing:0.2em; font-weight:400;">
+                    NEW CONTACT MESSAGE
+                </h1>
+                <p style="color:#e2c97e; margin:6px 0 0;
+                           font-size:12px; letter-spacing:0.14em;">
+                    POSH COLLECTION BY SYFUL
+                </p>
+            </div>
+
+            <div style="padding:40px;">
+
+                <table style="width:100%; border-collapse:collapse;
+                              margin-bottom:28px; background:#f8f5f0;
+                              border-left:4px solid #c9a84c;">
+                    <tr>
+                        <td style="padding:12px 16px; font-size:13px;
+                                   color:#6b6358; width:100px; font-weight:700;">
+                            From
+                        </td>
+                        <td style="padding:12px 16px; font-size:13px;
+                                   color:#2a2420; font-weight:600;">
+                            {fromName}
+                        </td>
+                    </tr>
+                    <tr style="background:#f2ede4;">
+                        <td style="padding:12px 16px; font-size:13px;
+                                   color:#6b6358; font-weight:700;">
+                            Email
+                        </td>
+                        <td style="padding:12px 16px; font-size:13px;
+                                   color:#2a2420;">
+                            <a href="mailto:{fromEmail}"
+                               style="color:#c9a84c;">{fromEmail}</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px 16px; font-size:13px;
+                                   color:#6b6358; font-weight:700;">
+                            Subject
+                        </td>
+                        <td style="padding:12px 16px; font-size:13px;
+                                   color:#2a2420;">
+                            {subject}
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="font-size:13px; font-weight:700; color:#6b6358;
+                            letter-spacing:0.12em; text-transform:uppercase;
+                            margin:0 0 12px;">
+                    Message
+                </h3>
+                <div style="background:#f8f5f0; border-left:4px solid #1a3a2a;
+                            padding:20px 24px; font-size:14px; color:#2a2420;
+                            line-height:1.8; white-space:pre-wrap;">
+                    {message}
+                </div>
+
+                <div style="margin-top:28px; padding:16px 20px;
+                            background:#fff8e6; border-left:4px solid #c9a84c;
+                            font-size:13px; color:#6b6358;">
+                    Reply directly to this email to respond to {fromName}.
+                </div>
+
+            </div>
+
+            <div style="background:#f2ede4; padding:20px 40px;
+                        text-align:center; border-top:1px solid #e8e4de;">
+                <p style="margin:0; font-size:12px; color:#b0a89a;
+                           letter-spacing:0.08em;">
+                    © {DateTime.Now.Year} Posh Collection By Syful · Dhaka, Bangladesh
+                </p>
+            </div>
+
+        </div>
+    </body>
+    </html>
+    """;
+
+            var email = new MimeMessage();
+            email.From.Add(new MailboxAddress(senderName, senderEmail));
+            email.To.Add(new MailboxAddress(senderName, senderEmail)); // sends to yourself
+            email.ReplyTo.Add(new MailboxAddress(fromName, fromEmail)); // reply goes to customer
+            email.Subject = $"[Contact] {subject} — from {fromName}";
+            email.Body = new TextPart("html") { Text = html };
+
+            using var client = new SmtpClient();
+            await client.ConnectAsync(smtpServer, smtpPort, SecureSocketOptions.StartTls);
+            await client.AuthenticateAsync(senderEmail, password);
+            await client.SendAsync(email);
+            await client.DisconnectAsync(true);
+        }
+
         // ============================================================
         // 2. ORDER STATUS UPDATE EMAIL
         // ============================================================

@@ -259,7 +259,7 @@
         }
           document.querySelector('.delivery-option').classList.add('selected');
 
-                  function applyDiscount() {
+                         function applyDiscount() {
             const code     = document.getElementById('discountInput').value.trim();
             const subtotal = parseFloat('@Model.Subtotal.ToString("F2")');
             const msgEl    = document.getElementById('discountMsg');
@@ -271,33 +271,70 @@
                 return;
             }
 
+            // Disable button while loading
+            const btn = document.querySelector('.btn-apply');
+            btn.textContent = '...';
+            btn.disabled    = true;
+
             fetch(`/Checkout/ApplyDiscount?code=${encodeURIComponent(code)}&subtotal=${subtotal}`)
                 .then(r => r.json())
                 .then(data => {
+                    btn.textContent = 'APPLY';
+                    btn.disabled    = false;
+
                     if (data.success) {
                         msgEl.style.color = '#27ae60';
                         msgEl.textContent = data.message;
                         amountEl.value    = data.discountAmount;
 
-                        // Update summary
-                        const discountRow = document.getElementById('discountRow');
-                        const totalEl     = document.getElementById('summaryTotal');
-                        const currentTotal = parseFloat(totalEl.textContent.replace(/[^\d.]/g, ''));
-                        totalEl.textContent = '৳' + (currentTotal - data.discountAmount).toLocaleString();
+                        // ── Update summary shipping value ──
+                        const shippingEl  = document.getElementById('summaryShipping');
+                        const shippingCost = shippingEl
+                            ? (shippingEl.textContent.includes('FREE') ? 0
+                                : parseFloat(shippingEl.textContent.replace(/[^\d.]/g, '')))
+                            : 0;
 
-                        if (!discountRow) {
-                            const row = document.createElement('div');
-                            row.id        = 'discountRow';
-                            row.className = 'summary-row';
-                            row.style.color = '#27ae60';
-                            row.innerHTML = `<span>Discount</span><span>-৳${data.discountAmount.toLocaleString()}</span>`;
-                            document.getElementById('summaryTotal').parentElement.before(row);
+                        // ── Recalculate total ──
+                        const newTotal = subtotal + shippingCost - data.discountAmount;
+                        const totalEl  = document.getElementById('summaryTotal');
+                        if (totalEl) {
+                            totalEl.textContent = '৳' + Math.max(0, newTotal).toLocaleString('en-IN');
                         }
+
+                        // ── Add or update discount row in summary ──
+                        let discountRow = document.getElementById('discountRow');
+                        if (!discountRow) {
+                            discountRow    = document.createElement('div');
+                            discountRow.id = 'discountRow';
+                            discountRow.className = 'summary-row';
+                            discountRow.style.color = '#27ae60';
+                            discountRow.style.fontWeight = '600';
+
+                            // Insert before the total row
+                            const totalRow = document.querySelector('.summary-row.total');
+                            if (totalRow) {
+                                totalRow.parentNode.insertBefore(discountRow, totalRow);
+                            }
+                        }
+                        discountRow.innerHTML =
+                            `<span>Discount (${code.toUpperCase()})</span>
+                             <span>-৳${data.discountAmount.toLocaleString('en-IN')}</span>`;
+
                     } else {
                         msgEl.style.color = '#c0392b';
                         msgEl.textContent = data.message;
                         amountEl.value    = 0;
+
+                        // Remove discount row if exists
+                        const discountRow = document.getElementById('discountRow');
+                        if (discountRow) discountRow.remove();
                     }
+                })
+                .catch(() => {
+                    btn.textContent = 'APPLY';
+                    btn.disabled    = false;
+                    msgEl.style.color = '#c0392b';
+                    msgEl.textContent = 'Something went wrong. Please try again.';
                 });
         }
 

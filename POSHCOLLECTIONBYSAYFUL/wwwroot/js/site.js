@@ -14,6 +14,50 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    /* ── HERO SLIDER ── */
+    const sliderTrack = document.getElementById('sliderTrack');
+    const sliderDots = document.getElementById('sliderDots');
+    const slideLabels = document.querySelectorAll('.slide-label');
+
+    if (sliderTrack) {
+        const slides = sliderTrack.querySelectorAll('.slide');
+        let current = 0;
+        let autoTimer;
+
+        // Build dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => { goTo(i); resetTimer(); });
+            sliderDots?.appendChild(dot);
+        });
+
+        function goTo(index) {
+            current = (index + slides.length) % slides.length;
+            sliderTrack.style.transform = `translateX(-${current * 100}%)`;
+
+            // Update dots
+            document.querySelectorAll('.dot').forEach((d, i) =>
+                d.classList.toggle('active', i === current));
+
+            // Update labels
+            slideLabels.forEach((l, i) =>
+                l.classList.toggle('active', i === current));
+        }
+
+        window.slideMove = function (dir) {
+            goTo(current + dir);
+            resetTimer();
+        };
+
+        function resetTimer() {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(() => goTo(current + 1), 5000);
+        }
+
+        resetTimer();
+    }
+
     /* ── TOUCHPAD SWIPE NAVIGATION ── */
     let touchStartX = 0;
     let touchStartY = 0;
@@ -27,10 +71,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
 
-        // Only trigger if horizontal swipe is dominant
         if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 80) {
             if (dx > 0) {
-                // Swipe right → go back
                 window.history.back();
             }
         }
@@ -39,12 +81,10 @@ document.addEventListener('DOMContentLoaded', function () {
     // Mouse wheel horizontal scroll (trackpad two-finger swipe)
     let wheelTimer;
     document.addEventListener('wheel', function (e) {
-        // Only trigger on strong horizontal scroll
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 60) {
             clearTimeout(wheelTimer);
             wheelTimer = setTimeout(() => {
                 if (e.deltaX < -60) {
-                    // Swipe right → go back
                     window.history.back();
                 }
             }, 50);
@@ -87,37 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    /* ── 4. ADD TO CART ── */
-    const addToCartBtn = document.getElementById('addToCartBtn');
-
-    addToCartBtn?.addEventListener('click', function () {
-        if (!selectedSize) {
-            showToast('Please select a size first.', 'warn');
-            return;
-        }
-
-        const productId = this.dataset.productId;
-        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
-
-        const formData = new FormData();
-        formData.append('productId', productId);
-        formData.append('size', selectedSize);
-        formData.append('quantity', '1');
-        formData.append('__RequestVerificationToken', token);
-
-        fetch('/Cart/AddToCart', {
-            method: 'POST',
-            body: formData
-        })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    showToast('Added to your bag!');
-                    pulseCartIcon();
-                }
-            })
-            .catch(() => showToast('Something went wrong.', 'error'));
-    });
+   
 
     /* ── 5. WISHLIST TOGGLE ── */
     document.querySelectorAll('.wishlist-toggle').forEach(btn => {
@@ -184,15 +194,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    /* ── 8. AUTO CLOSE ADMIN ALERT ── */
-    const adminAlert = document.querySelector('.admin-alert');
-    if (adminAlert) {
+    /* ── 8. AUTO CLOSE ADMIN ALERTS — closes ALL alerts not just first ── */
+    document.querySelectorAll('.admin-alert').forEach(alert => {
         setTimeout(() => {
-            adminAlert.style.transition = 'opacity 0.5s ease';
-            adminAlert.style.opacity = '0';
-            setTimeout(() => adminAlert.remove(), 500);
+            alert.style.transition = 'opacity 0.5s ease';
+            alert.style.opacity = '0';
+            setTimeout(() => alert.remove(), 500);
         }, 4000);
-    }
+    });
 
 });
 

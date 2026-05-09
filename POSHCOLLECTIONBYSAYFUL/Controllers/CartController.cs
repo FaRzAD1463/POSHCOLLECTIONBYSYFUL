@@ -47,26 +47,52 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddToCart(int productId, string size, int quantity = 1)
+        public async Task<IActionResult> AddToCart(
+      int productId, string size, int quantity = 1)
         {
+            var sessionId = GetOrCreateCartId();
+
+            // ── Check if item already exists with same product + size ──
             var existing = await _db.CartItems.FirstOrDefaultAsync(c =>
-                c.SessionId == SessionId &&
+                c.SessionId == sessionId &&
                 c.ProductId == productId &&
                 c.SelectedSize == size);
 
             if (existing != null)
-                existing.Quantity += quantity;
+            {
+                // Item exists — just increase quantity by requested amount
+                var product = await _db.Products.FindAsync(productId);
+                var maxStock = product?.Stock ?? 99;
+                existing.Quantity = Math.Min(existing.Quantity + quantity, maxStock);
+            }
             else
+            {
+                // New item — add it
                 await _db.CartItems.AddAsync(new CartItem
                 {
-                    SessionId = SessionId,
+                    SessionId = sessionId,
                     ProductId = productId,
                     SelectedSize = size,
                     Quantity = quantity
                 });
+            }
 
             await _db.SaveChangesAsync();
             return Json(new { success = true });
+        }
+
+        private string GetOrCreateCartId()
+        {
+            var session = _http.HttpContext!.Session;
+            var cartId = session.GetString("CartId");
+
+            if (string.IsNullOrEmpty(cartId))
+            {
+                cartId = Guid.NewGuid().ToString();
+                session.SetString("CartId", cartId);
+            }
+
+            return cartId;
         }
 
         [HttpPost]

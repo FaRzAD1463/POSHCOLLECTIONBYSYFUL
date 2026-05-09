@@ -1,41 +1,112 @@
-﻿@{
-    ViewData["Title"] = "Contact";
+﻿@model POSHCOLLECTIONBYSYFUL.ViewModels.ContactViewModel
+@{
+    ViewData["Title"] = "Contact Us";
 }
 
 <div class="page-hero">
     <h1>Contact Us</h1>
-    <p>We'd love to hear from you.</p>
+    <p>We'd love to hear from you</p>
 </div>
 
 <div class="contact-layout">
+
+    <!-- Contact Info -->
     <div class="contact-info">
         <h3>Get In Touch</h3>
-        <p><i class="fa fa-location-dot"></i> House-35, Road-04, Block-D, Banasree, Rampura, Dhaka, Bangladesh, 1219</p>
-        <p><i class="fa fa-envelope"></i> support@poshcollectionbysyful.com</p>
-        <p><i class="fa fa-phone"></i> 01874365699</p>
-        <p><i class="fa fa-clock"></i> Sun–Sat, 9am–10pm</p>
+
+        <p>
+            <i class="fa fa-location-dot"></i>
+            House-35, Road-04, Block-D<br />
+            Banasree, Rampura<br />
+            Dhaka, Bangladesh 1219
+        </p>
+
+        <p>
+            <i class="fa fa-phone"></i>
+            01874-365699
+        </p>
+
+        <p>
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/8801874365699"
+               target="_blank"
+               style="color:var(--gold);">
+                WhatsApp Us
+            </a>
+        </p>
+
+        <p>
+            <i class="fa fa-clock"></i>
+            Sat – Thu: 10am – 8pm<br />
+            Friday: Closed
+        </p>
+
+        <p>
+            <i class="fab fa-facebook"></i>
+            <a href="https://www.facebook.com/poshcollectionsbysyful"
+               target="_blank"
+               style="color:var(--gold);">
+                Facebook Page
+            </a>
+        </p>
     </div>
 
-    <form class="contact-form" asp-controller="Home" asp-action="Contact" method="post">
-        @Html.AntiForgeryToken()
+    <!-- Contact Form -->
+    <div class="contact-form">
+        <h2>Send a Message</h2>
 
         @if (TempData["ContactSuccess"] != null)
         {
-            <div class="success-msg">@TempData["ContactSuccess"]</div>
+            <div class="success-msg">
+                <i class="fa fa-circle-check"></i>
+                @TempData["ContactSuccess"]
+            </div>
         }
 
-        <div class="form-group">
-            <label>Your Name</label>
-            <input type="text" name="name" placeholder="Your Name" required />
-        </div>
-        <div class="form-group">
-            <label>Email</label>
-            <input type="email" name="email" placeholder="your@email.com" required />
-        </div>
-        <div class="form-group">
-            <label>Message</label>
-            <textarea name="message" rows="5" placeholder="How can we help?"></textarea>
-        </div>
-        <button type="submit" class="btn-auth">SEND MESSAGE</button>
-    </form>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="validation-error">
+                Please fill in all fields correctly.
+            </div>
+        }
+
+        <form asp-controller="Home" asp-action="Contact" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Name">Your Name</label>
+                    <input asp-for="Name" placeholder="John Doe" />
+                    <span asp-validation-for="Name" class="field-error"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email">Your Email</label>
+                    <input asp-for="Email" type="email"
+                           placeholder="john@example.com" />
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Subject">Subject</label>
+                <input asp-for="Subject"
+                       placeholder="e.g. Order inquiry, product question..." />
+                <span asp-validation-for="Subject" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Message">Message</label>
+                <textarea asp-for="Message"
+                          rows="6"
+                          placeholder="Write your message here..."></textarea>
+                <span asp-validation-for="Message" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn-auth"
+                    style="margin-top:8px; letter-spacing:0.14em;">
+                <i class="fa fa-paper-plane"></i> &nbsp; SEND MESSAGE
+            </button>
+        </form>
+    </div>
+
 </div>

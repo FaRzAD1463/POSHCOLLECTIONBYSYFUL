@@ -46,15 +46,15 @@
             <i class="fab fa-whatsapp"></i>
             <div>
                 <p class="store-info-label">WhatsApp</p>
-                <a href="https://wa.me/8801XXXXXXXXX"
+                <a href="https://wa.me/8801874365699"
                    class="store-info-value"
                    style="color:var(--gold);">
-                    +880 1XXX XXXXXX
+                    +880 1874365699
                 </a>
             </div>
         </div>
 
-        <a href="https://www.google.com/maps/dir/?api=1&destination=23.7461,90.4328"
+        <a href="https://www.google.com/maps/dir/?api=1&destination=23.7515,90.4387"
            target="_blank"
            class="btn-hero"
            style="display:block; text-align:center; margin-top:24px;">
@@ -67,7 +67,7 @@
 @section Scripts {
     <script>
         // Leaflet.js — free, no API key needed
-        const map = L.map('map').setView([23.7461, 90.4328], 16);
+        const map = L.map('map').setView([23.760403, 90.431686], 18);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap contributors'
@@ -80,8 +80,7 @@
             iconSize: [40, 40],
             iconAnchor: [20, 40]
         });
-
-        L.marker([23.7461, 90.4328], { icon })
+        L.marker([23.7515, 90.4387], { icon })
          .addTo(map)
          .bindPopup(`
             <strong>Posh Collection By Syful</strong><br/>
