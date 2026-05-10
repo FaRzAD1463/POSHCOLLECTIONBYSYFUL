@@ -1,6 +1,7 @@
 ﻿@model POSHCOLLECTIONBYSYFUL.ViewModels.Admin.AdminProductViewModel
 @{
-    ViewData["Title"] = "Edit Product"; Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Product";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
 }
 
 <div class="admin-card" style="max-width:720px">
@@ -9,8 +10,11 @@
         <a asp-controller="AdminProduct" asp-action="Index">← Back</a>
     </div>
 
-    <form asp-controller="AdminProduct" asp-action="Edit" asp-route-id="@Model.Id"
-          method="post" enctype="multipart/form-data">
+    <form asp-controller="AdminProduct"
+          asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post"
+          enctype="multipart/form-data">
         @Html.AntiForgeryToken()
         <div asp-validation-summary="All" class="admin-error"></div>
 
@@ -28,6 +32,82 @@
             </div>
         </div>
 
+        <!-- Sub Category -->
+        <div class="form-group">
+            <label>Sub Category</label>
+            <select name="SubCategory"
+                    style="width:100%; padding:10px 12px;
+                   border:1.5px solid #e0e0e0; border-radius:2px;">
+                <option value="">-- None --</option>
+                <optgroup label="Men">
+                    @if (Model.SubCategory == "panjabi")
+                    {
+                        <option value="panjabi" selected>Panjabi</option>
+                    }
+                    else
+                    {
+                        <option value="panjabi">Panjabi</option>
+                    }
+
+                    @if (Model.SubCategory == "shirts")
+                    {
+                        <option value="shirts" selected>Shirts</option>
+                    }
+                    else
+                    {
+                        <option value="shirts">Shirts</option>
+                    }
+
+                    @if (Model.SubCategory == "trousers")
+                    {
+                        <option value="trousers" selected>Trousers</option>
+                    }
+                    else
+                    {
+                        <option value="trousers">Trousers</option>
+                    }
+                </optgroup>
+                <optgroup label="Women">
+                    @if (Model.SubCategory == "dresses")
+                    {
+                        <option value="dresses" selected>Dresses</option>
+                    }
+                    else
+                    {
+                        <option value="dresses">Dresses</option>
+                    }
+
+                    @if (Model.SubCategory == "kameez")
+                    {
+                        <option value="kameez" selected>Salwar Kameez</option>
+                    }
+                    else
+                    {
+                        <option value="kameez">Salwar Kameez</option>
+                    }
+
+                    @if (Model.SubCategory == "tops")
+                    {
+                        <option value="tops" selected>Tops</option>
+                    }
+                    else
+                    {
+                        <option value="tops">Tops</option>
+                    }
+
+                    @if (Model.SubCategory == "handbags")
+                    {
+                        <option value="handbags" selected>Handbags</option>
+                    }
+                    else
+                    {
+                        <option value="handbags">Handbags</option>
+                    }
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- Description -->
         <div class="form-group">
             <label asp-for="Description">Description</label>
             <textarea asp-for="Description" rows="3"></textarea>
@@ -53,27 +133,22 @@
             <input asp-for="Sizes" />
         </div>
 
-        <div class="form-group">
-            <label>Current Image</label>
-            @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
-            {
-                <img src="@Model.ExistingImageUrl" alt="Current"
-                     style="height:100px; object-fit:cover; display:block; margin-bottom:8px;" />
-            }
-            <label asp-for="ImageFile">Replace Image (optional)</label>
-            <input asp-for="ImageFile" type="file" accept="image/*" id="imageInput" />
-            <img id="imagePreview" src="#" alt="Preview"
-                 style="display:none; height:100px; margin-top:8px; object-fit:cover;" />
-        </div>
-
         <!-- Main Image -->
         <div class="form-group">
             <label>Main Image</label>
-            <input type="file" asp-for="ImageFile" accept="image/*" />
             @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
             {
-                <img src="@Model.ExistingImageUrl" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImageUrl"
+                     style="height:100px; object-fit:contain;
+                            display:block; margin-bottom:8px;" />
             }
+            <input type="file"
+                   asp-for="ImageFile"
+                   accept="image/*"
+                   id="imageInput" />
+            <img id="imagePreview" src="#" alt="Preview"
+                 style="display:none; height:100px;
+                        margin-top:8px; object-fit:contain;" />
         </div>
 
         <!-- Image 2 -->
@@ -82,7 +157,8 @@
             <input type="file" asp-for="ImageFile2" accept="image/*" />
             @if (!string.IsNullOrEmpty(Model.ExistingImage2Url))
             {
-                <img src="@Model.ExistingImage2Url" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImage2Url"
+                     style="height:80px; margin-top:8px; object-fit:contain;" />
             }
         </div>
 
@@ -92,7 +168,8 @@
             <input type="file" asp-for="ImageFile3" accept="image/*" />
             @if (!string.IsNullOrEmpty(Model.ExistingImage3Url))
             {
-                <img src="@Model.ExistingImage3Url" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImage3Url"
+                     style="height:80px; margin-top:8px; object-fit:contain;" />
             }
         </div>
 
@@ -102,7 +179,8 @@
             <input type="file" asp-for="ImageFile4" accept="image/*" />
             @if (!string.IsNullOrEmpty(Model.ExistingImage4Url))
             {
-                <img src="@Model.ExistingImage4Url" style="height:80px; margin-top:8px; object-fit:contain;" />
+                <img src="@Model.ExistingImage4Url"
+                     style="height:80px; margin-top:8px; object-fit:contain;" />
             }
         </div>
 
@@ -115,25 +193,29 @@
             </label>
         </div>
 
-        <button type="submit" class="btn-admin-primary" style="margin-top:24px;">
+        <button type="submit"
+                class="btn-admin-primary"
+                style="margin-top:24px;">
             <i class="fa fa-floppy-disk"></i> Save Changes
         </button>
+
     </form>
 </div>
 
 @section Scripts {
-    <script>
-        document.getElementById('imageInput').addEventListener('change', function () {
+<script>
+    document.getElementById('imageInput')
+        ?.addEventListener('change', function () {
             const file = this.files[0];
             if (file) {
                 const reader = new FileReader();
                 reader.onload = e => {
                     const preview = document.getElementById('imagePreview');
-                    preview.src = e.target.result;
+                    preview.src           = e.target.result;
                     preview.style.display = 'block';
                 };
                 reader.readAsDataURL(file);
             }
         });
-    </script>
+</script>
 }

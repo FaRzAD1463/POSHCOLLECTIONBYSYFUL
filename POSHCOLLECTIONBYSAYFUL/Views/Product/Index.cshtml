@@ -14,16 +14,19 @@
                     <a asp-area="" asp-controller="Product"
                        asp-action="Index">All Products</a>
                 </li>
-                @foreach (var cat in Model.Categories)
-                {
-                    <li class="@(Model.CurrentCategory == cat.Slug && Model.CurrentSubCategory == null ? "active" : "")">
-                        <a asp-area="" asp-controller="Product"
-                           asp-action="Index"
-                           asp-route-category="@cat.Slug">@cat.Name</a>
-                    </li>
-                }
+                <li class="@(Model.CurrentCategory == "men" && Model.CurrentSubCategory == null ? "active" : "")">
+                    <a asp-area="" asp-controller="Product"
+                       asp-action="Index"
+                       asp-route-category="men">Men</a>
+                </li>
+                <li class="@(Model.CurrentCategory == "women" && Model.CurrentSubCategory == null ? "active" : "")">
+                    <a asp-area="" asp-controller="Product"
+                       asp-action="Index"
+                       asp-route-category="women">Women</a>
+                </li>
             </ul>
         </div>
+
 
         <!-- Subcategory filter — only shows when a category is selected -->
         @if (Model.CurrentCategory == "men")
@@ -58,6 +61,7 @@
             </div>
         }
 
+        <!-- Women subcategory sidebar -->
         @if (Model.CurrentCategory == "women")
         {
             <div class="sidebar-section">
@@ -85,6 +89,12 @@
                            asp-action="Index"
                            asp-route-category="women"
                            asp-route-subcategory="tops">Tops</a>
+                    </li>
+                    <li class="@(Model.CurrentSubCategory == "handbags" ? "active" : "")">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="women"
+                           asp-route-subcategory="handbags">Handbags</a>
                     </li>
                 </ul>
             </div>

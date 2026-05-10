@@ -13,56 +13,53 @@
 </section>
 
 <!-- Gap between hero and slider -->
-<div style="height: 60px; background: var(--off-white);"></div>
+<div style="height:60px; background:var(--off-white);"></div>
 
-<!-- Image Slider — Men & Women only -->
-<!-- HERO SLIDER -->
+<!-- Image Slider — Men & Women -->
 <section class="hero-slider">
-
     <div class="slider-track" id="sliderTrack">
 
         <!-- Slide 1 — Men -->
         <div class="slide slide-clickable"
              onclick="window.location.href='/Product?category=men'">
-
             <img src="/images/hero/men.jpg"
-                 alt="Men Collection"
+                 alt="Men's Collection"
                  class="slide-img" />
+            <div class="slide-label-overlay">
+                <span>MEN'S COLLECTION</span>
+                <p>Shop Now →</p>
+            </div>
         </div>
 
         <!-- Slide 2 — Women -->
         <div class="slide slide-clickable"
              onclick="window.location.href='/Product?category=women'">
-
-            <img src="/images/hero/women-new.jpg"
-                 alt="Women Collection"
+            <img src="/images/hero/women.jpg"
+                 alt="Women's Collection"
                  class="slide-img" />
+            <div class="slide-label-overlay">
+                <span>WOMEN'S COLLECTION</span>
+                <p>Shop Now →</p>
+            </div>
         </div>
 
     </div>
 
     <!-- Arrows -->
-    <button class="slider-arrow prev" onclick="slideMove(-1)">
+    <button class="slider-arrow prev" onclick="slideMove(-1); event.stopPropagation();">
         <i class="fa fa-chevron-left"></i>
     </button>
-
-    <button class="slider-arrow next" onclick="slideMove(1)">
+    <button class="slider-arrow next" onclick="slideMove(1); event.stopPropagation();">
         <i class="fa fa-chevron-right"></i>
     </button>
 
     <!-- Dots -->
     <div class="slider-dots" id="sliderDots"></div>
 
-    <!-- Category Labels -->
-    <div class="slide-labels" id="slideLabels">
-        <div class="slide-label active">MEN</div>
-        <div class="slide-label">WOMEN</div>
-    </div>
-
 </section>
 
 <!-- Gap between slider and featured products -->
-<div style="height: 60px; background: var(--white);"></div>
+<div style="height:60px; background:var(--white);"></div>
 
 <!-- Featured Products -->
 <section class="products-section">

@@ -568,98 +568,113 @@ main {
 }
 
 /* ============================================================
-   HERO IMAGE SLIDER (below main hero)
+   HERO IMAGE SLIDER
    ============================================================ */
-
 .hero-slider {
     position: relative;
     width: 100%;
-    height: clamp(350px, 75vh, 900px);
     overflow: hidden;
-    background: #fff;
+    background: var(--cream);
 }
 
-/* TRACK */
 .slider-track {
     display: flex;
-    height: 100%;
-    transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+    transition: transform 0.7s cubic-bezier(0.77,0,0.175,1);
 }
 
-/* SLIDE */
-.slide-img { 
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    display: block;
-    background: #fff;
-}
-
-/* CLICKABLE */
-.slide-clickable {
+.slide {
+    min-width: 100%;
+    position: relative;
     cursor: pointer;
+    overflow: hidden;
 }
 
-/* IMAGE */
+/* ── THE KEY FIX — image controls its own height ── */
 .slide-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto; /* natural height — no cropping */
+    max-height: 90vh; /* cap on very tall screens */
+    object-fit: contain; /* show full image */
     object-position: center;
-    transition: transform 0.8s ease;
     display: block;
+    background: var(--cream);
+    transition: transform 0.6s ease;
 }
 
-/* PREMIUM HOVER EFFECT */
-.slide:hover .slide-img {
-    transform: scale(1.03);
+.slide-clickable:hover .slide-img {
+    transform: scale(1.02);
 }
 
-/* ARROWS */
+/* Label overlay at bottom of slide */
+.slide-label-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(26,58,42,0.75) 0%, transparent 100%);
+    padding: 40px 48px 24px;
+    pointer-events: none;
+}
+
+    .slide-label-overlay span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        color: var(--white);
+        margin-bottom: 4px;
+    }
+
+    .slide-label-overlay p {
+        font-size: 0.78rem;
+        color: var(--gold-light);
+        letter-spacing: 0.1em;
+        font-weight: 500;
+    }
+
+/* Arrows */
 .slider-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.2);
     color: var(--white);
-    border: 1.5px solid rgba(255,255,255,0.3);
-    width: 52px;
-    height: 52px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     font-size: 1rem;
     cursor: pointer;
-    z-index: 20;
-    transition: all 0.3s ease;
+    z-index: 10;
+    transition: all var(--transition);
     display: flex;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(4px);
 }
 
     .slider-arrow:hover {
         background: var(--gold);
         border-color: var(--gold);
-        transform: translateY(-50%) scale(1.08);
     }
 
     .slider-arrow.prev {
-        left: 24px;
+        left: 20px;
     }
 
     .slider-arrow.next {
-        right: 24px;
+        right: 20px;
     }
 
-/* DOTS */
+/* Dots */
 .slider-dots {
     position: absolute;
-    bottom: 24px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     gap: 10px;
-    z-index: 20;
+    z-index: 10;
 }
 
 .dot {
@@ -668,24 +683,63 @@ main {
     border-radius: 50%;
     background: rgba(255,255,255,0.5);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transition);
     border: none;
 }
 
     .dot.active {
         background: var(--gold);
         width: 24px;
-        border-radius: 10px;
+        border-radius: 4px;
     }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
-
-    .hero-slider {
-        height: 60vh;
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .slide-img {
+        max-height: 70vh;
     }
+
+    .slide-label-overlay {
+        padding: 30px 24px 16px;
+    }
+
+        .slide-label-overlay span {
+            font-size: 0.65rem;
+        }
+
+    .slider-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 0.8rem;
+    }
+
+        .slider-arrow.prev {
+            left: 10px;
+        }
+
+        .slider-arrow.next {
+            right: 10px;
+        }
 }
 
+@media (max-width: 480px) {
+    .slide-img {
+        max-height: 60vh;
+        object-fit: cover;
+    }
+
+    .slide-label-overlay {
+        padding: 20px 16px 12px;
+    }
+
+    .slider-arrow {
+        display: none;
+    }
+
+    .dots {
+        bottom: 10px;
+    }
+}
 /* MOBILE */
 @media (max-width: 768px) {
 

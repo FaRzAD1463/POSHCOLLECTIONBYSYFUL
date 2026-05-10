@@ -303,20 +303,6 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                             ImageUrl = "/images/categories/women.jpg",
                             Name = "Women",
                             Slug = "women"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            ImageUrl = "/images/categories/footwear.jpg",
-                            Name = "Footwear",
-                            Slug = "footwear"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            ImageUrl = "/images/categories/accessories.jpg",
-                            Name = "Accessories",
-                            Slug = "accessories"
                         });
                 });
 
@@ -529,20 +515,6 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                             Price = 3200m,
                             Sizes = "XS,S,M,L",
                             Stock = 20
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CategoryId = 3,
-                            Color = "White",
-                            Description = "Clean leather court sneaker, built to last.",
-                            ImageUrl = "/images/products/sneaker-white.jpg",
-                            IsFeatured = false,
-                            IsNew = true,
-                            Name = "Court Sneaker White",
-                            Price = 5500m,
-                            Sizes = "39,40,41,42,43,44",
-                            Stock = 40
                         });
                 });
 

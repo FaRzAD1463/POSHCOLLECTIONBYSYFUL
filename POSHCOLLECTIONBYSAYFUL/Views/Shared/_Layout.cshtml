@@ -16,11 +16,47 @@
 
     <nav class="mobile-menu">
         <button class="close-btn"><i class="fa fa-xmark"></i></button>
-        <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="men">Men</a>
-        <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="women">Women</a>
-        <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="footwear">Footwear</a>
-        <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="accessories">Accessories</a>
-        <a asp-area="" asp-controller="Product" asp-action="Index">All Products</a>
+
+        <div class="mobile-section-title">MEN</div>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="men"
+           style="padding-left:24px;">All Men's</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="men"
+           asp-route-subcategory="panjabi"
+           style="padding-left:24px;">Panjabi</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="men"
+           asp-route-subcategory="shirts"
+           style="padding-left:24px;">Shirts</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="men"
+           asp-route-subcategory="trousers"
+           style="padding-left:24px;">Trousers</a>
+
+        <div class="mobile-section-title">WOMEN</div>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="women"
+           style="padding-left:24px;">All Women's</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="women"
+           asp-route-subcategory="dresses"
+           style="padding-left:24px;">Dresses</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="women"
+           asp-route-subcategory="kameez"
+           style="padding-left:24px;">Salwar Kameez</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="women"
+           asp-route-subcategory="handbags"
+           style="padding-left:24px;">Handbags</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="women"
+           asp-route-subcategory="tops"
+           style="padding-left:24px;">Tops</a>
+
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index">All Products</a>
         <a asp-area="" asp-controller="Home" asp-action="About">About</a>
         <a asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
         <a asp-area="" asp-controller="Home" asp-action="SizeGuide">Size Guide</a>
@@ -55,8 +91,6 @@
             <div class="nav-links">
                 <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="men">MEN</a>
                 <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="women">WOMEN</a>
-                <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="footwear">FOOTWEAR</a>
-                <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="accessories">ACCESSORIES</a>
                 <a asp-area="" asp-controller="Home" asp-action="About">ABOUT</a>
             </div>
             <div class="nav-brand">
@@ -132,8 +166,6 @@
                 <h4>Shop</h4>
                 <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="men">Men</a>
                 <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="women">Women</a>
-                <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="footwear">Footwear</a>
-                <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="accessories">Accessories</a>
                 <a asp-area="" asp-controller="Home" asp-action="StoreLocator">Store Locator</a>
             </div>
 

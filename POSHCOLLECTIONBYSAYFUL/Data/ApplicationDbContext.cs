@@ -33,9 +33,7 @@ namespace POSHCOLLECTIONBYSYFUL.Data
             // ── Seed Categories ──
             builder.Entity<Category>().HasData(
                 new Category { Id = 1, Name = "Men", Slug = "men", ImageUrl = "/images/categories/men.jpg" },
-                new Category { Id = 2, Name = "Women", Slug = "women", ImageUrl = "/images/categories/women.jpg" },
-                new Category { Id = 3, Name = "Footwear", Slug = "footwear", ImageUrl = "/images/categories/footwear.jpg" },
-                new Category { Id = 4, Name = "Accessories", Slug = "accessories", ImageUrl = "/images/categories/accessories.jpg" }
+                new Category { Id = 2, Name = "Women", Slug = "women", ImageUrl = "/images/categories/women.jpg" }
             );
 
             // ── Seed Products ──
@@ -81,21 +79,9 @@ namespace POSHCOLLECTIONBYSYFUL.Data
                     IsFeatured = true,
                     Stock = 20,
                     CategoryId = 2
-                },
-                new Product
-                {
-                    Id = 4,
-                    Name = "Court Sneaker White",
-                    Description = "Clean leather court sneaker, built to last.",
-                    Price = 5500,
-                    ImageUrl = "/images/products/sneaker-white.jpg",
-                    Color = "White",
-                    Sizes = "39,40,41,42,43,44",
-                    IsNew = true,
-                    IsFeatured = false,
-                    Stock = 40,
-                    CategoryId = 3
                 }
+                
+            
             );
         }
     }
