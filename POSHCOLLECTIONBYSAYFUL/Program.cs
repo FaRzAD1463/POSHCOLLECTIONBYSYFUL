@@ -59,7 +59,17 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+
+// ── Static files with cache control — replaces plain UseStaticFiles() ──
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        ctx.Context.Response.Headers["Cache-Control"] =
+            "public, max-age=86400, must-revalidate";
+    }
+});
+
 app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
@@ -68,7 +78,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "admin",
     pattern: "Admin/{controller=Dashboard}/{action=Index}/{id?}",
-    constraints: new { controller = "Dashboard|AdminProduct|AdminOrder|AdminUser|AdminDiscount" });
+    constraints: new { controller = "Dashboard|AdminProduct|AdminOrder|AdminUser|AdminDiscount|AdminSlider" });
 
 app.MapControllerRoute(
     name: "default",

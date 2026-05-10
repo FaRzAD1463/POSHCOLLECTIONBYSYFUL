@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -31,11 +32,17 @@
             <a asp-area="" asp-controller="AdminDiscount" asp-action="Index">
                 <i class="fa fa-tag"></i> Discounts
             </a>
+            <a asp-area="" asp-controller="AdminSlider" asp-action="Index">
+                <i class="fa fa-images"></i> Slider
+            </a>
         </nav>
         <div class="admin-sidebar-footer">
-            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+            <form asp-area="" asp-controller="Account"
+                  asp-action="Logout" method="post">
                 @Html.AntiForgeryToken()
-                <button type="submit"><i class="fa fa-right-from-bracket"></i> Sign Out</button>
+                <button type="submit">
+                    <i class="fa fa-right-from-bracket"></i> Sign Out
+                </button>
             </form>
         </div>
     </aside>
@@ -43,13 +50,25 @@
     <div class="admin-main">
         <header class="admin-topbar">
             <h1 class="admin-page-title">@ViewData["Title"]</h1>
-            <span class="admin-user"><i class="fa fa-user-shield"></i> @User.Identity!.Name</span>
+            <span class="admin-user">
+                <i class="fa fa-user-shield"></i> @User.Identity!.Name
+            </span>
         </header>
 
-        @if (TempData["Success"] != null)
+        @{
+            var successMsg = TempData["Success"]?.ToString();
+            var errorMsg = TempData["Error"]?.ToString();
+        }
+        @if (successMsg != null)
         {
             <div class="admin-alert success">
-                <i class="fa fa-circle-check"></i> @TempData["Success"]
+                <i class="fa fa-circle-check"></i> @successMsg
+            </div>
+        }
+        @if (errorMsg != null)
+        {
+            <div class="admin-alert error">
+                <i class="fa fa-circle-exclamation"></i> @errorMsg
             </div>
         }
 
@@ -59,5 +78,19 @@
     </div>
 
     @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // Auto close admin alerts after 2 seconds
+        document.querySelectorAll('.admin-alert').forEach(function(alert) {
+            setTimeout(function() {
+                alert.style.transition = 'opacity 0.5s ease';
+                alert.style.opacity    = '0';
+                setTimeout(function() {
+                    alert.remove();
+                }, 500);
+            }, 2000);
+        });
+    </script>
+
 </body>
 </html>

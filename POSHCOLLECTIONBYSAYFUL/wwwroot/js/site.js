@@ -194,13 +194,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    /* ── 8. AUTO CLOSE ADMIN ALERTS — closes ALL alerts not just first ── */
+    /* ── 8. AUTO CLOSE ADMIN ALERTS ── */
     document.querySelectorAll('.admin-alert').forEach(alert => {
         setTimeout(() => {
             alert.style.transition = 'opacity 0.5s ease';
             alert.style.opacity = '0';
             setTimeout(() => alert.remove(), 500);
-        }, 4000);
+        }, 2000);  // ← 2 seconds
     });
 
 });

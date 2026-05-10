@@ -173,7 +173,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                             : code.Value;
 
                         discount = Math.Min(discount, subtotal);
-
                         code.UsedCount++;
                     }
                 }
@@ -188,7 +187,8 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 Total = orderTotal,
                 Status = "Pending",
                 ShippingAddress = shippingAddress,
-
+                CustomerEmail = vm.Email,                        // ← ADDED
+                CustomerName = $"{vm.FirstName} {vm.LastName}", // ← ADDED
                 OrderItems = items.Select(i => new OrderItem
                 {
                     ProductId = i.ProductId,
@@ -205,16 +205,13 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             foreach (var item in items)
             {
                 var product = await _db.Products.FindAsync(item.ProductId);
-
                 if (product != null)
-                {
                     product.Stock = Math.Max(0, product.Stock - item.Quantity);
-                }
             }
 
             await _db.SaveChangesAsync();
 
-            // ── Email (safe) ──
+            // ── Confirmation email ──
             try
             {
                 var emailItems = items.Select(i => (

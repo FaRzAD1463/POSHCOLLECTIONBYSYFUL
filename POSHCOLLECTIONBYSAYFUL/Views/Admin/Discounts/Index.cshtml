@@ -2,22 +2,11 @@
 @{
     ViewData["Title"] = "Discount Codes";
     Layout = "~/Views/Admin/_AdminLayout.cshtml";
-    var successMsg = TempData["Success"]?.ToString();
-    var errorMsg = TempData["Error"]?.ToString();
+   
+    
 }
 
-@if (successMsg != null)
-{
-    <div class="admin-alert success">
-        <i class="fa fa-circle-check"></i> @successMsg
-    </div>
-}
-@if (errorMsg != null)
-{
-    <div class="admin-alert error">
-        <i class="fa fa-circle-exclamation"></i> @errorMsg
-    </div>
-}
+
 
 <div style="display:grid; grid-template-columns:1fr 360px; gap:24px; align-items:start;">
 

@@ -1,6 +1,10 @@
 ﻿@model HomeViewModel
 @{
     ViewData["Title"] = "Home";
+    var sliderImages = ViewBag.SliderImages as
+        List<POSHCOLLECTIONBYSYFUL.Models.SliderImage>
+        ?? new List<POSHCOLLECTIONBYSYFUL.Models.SliderImage>();
+    var ts = DateTime.Now.Ticks;
 }
 
 <!-- Hero -->
@@ -8,48 +12,61 @@
     <div class="hero-content">
         <p class="hero-sub">New Collection — 2026</p>
         <h1>POSH COLLECTIONS <br /><em>BY SYFUL</em></h1>
-        <a asp-controller="Product" asp-action="Index" class="btn-hero">SHOP NOW</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" class="btn-hero">SHOP NOW</a>
     </div>
 </section>
 
 <!-- Gap between hero and slider -->
 <div style="height:60px; background:var(--off-white);"></div>
 
-<!-- Image Slider — Men & Women -->
+<!-- Image Slider — loads from database -->
 <section class="hero-slider">
     <div class="slider-track" id="sliderTrack">
 
-        <!-- Slide 1 — Men -->
-        <div class="slide slide-clickable"
-             onclick="window.location.href='/Product?category=men'">
-            <img src="/images/hero/men.jpg"
-                 alt="Men's Collection"
-                 class="slide-img" />
-            <div class="slide-label-overlay">
-                <span>MEN'S COLLECTION</span>
-                <p>Shop Now →</p>
+        @foreach (var slide in sliderImages.Where(s => s.IsActive)
+                .OrderBy(s => s.Order))
+        {
+            <div class="slide slide-clickable"
+                 onclick="window.location.href='/Product?category=@slide.Category'">
+                <img src="@slide.ImageUrl?v=@ts"
+                     alt="@slide.Label"
+                     class="slide-img" />
+                @if (!string.IsNullOrEmpty(slide.Label))
+                {
+                    <div class="slide-label-overlay">
+                        <span>@slide.Label.ToUpper()</span>
+                        <p>Shop Now →</p>
+                    </div>
+                }
             </div>
-        </div>
+        }
 
-        <!-- Slide 2 — Women -->
-        <div class="slide slide-clickable"
-             onclick="window.location.href='/Product?category=women'">
-            <img src="/images/hero/women.jpg"
-                 alt="Women's Collection"
-                 class="slide-img" />
-            <div class="slide-label-overlay">
-                <span>WOMEN'S COLLECTION</span>
-                <p>Shop Now →</p>
+        @* Fallback if no slides in DB yet *@
+        @if (!sliderImages.Any(s => s.IsActive))
+        {
+            <div class="slide slide-clickable"
+                 onclick="window.location.href='/Product?category=men'">
+                <div style="width:100%; height:60vh; background:var(--green);
+                                display:flex; align-items:center;
+                                justify-content:center;">
+                    <p style="color:var(--gold-light); font-size:0.8rem;
+                                   letter-spacing:0.2em;">
+                        UPLOAD SLIDER IMAGES FROM ADMIN → SLIDER
+                    </p>
+                </div>
             </div>
-        </div>
+        }
 
     </div>
 
     <!-- Arrows -->
-    <button class="slider-arrow prev" onclick="slideMove(-1); event.stopPropagation();">
+    <button class="slider-arrow prev"
+            onclick="slideMove(-1); event.stopPropagation();">
         <i class="fa fa-chevron-left"></i>
     </button>
-    <button class="slider-arrow next" onclick="slideMove(1); event.stopPropagation();">
+    <button class="slider-arrow next"
+            onclick="slideMove(1); event.stopPropagation();">
         <i class="fa fa-chevron-right"></i>
     </button>
 
@@ -65,13 +82,15 @@
 <section class="products-section">
     <div class="section-header">
         <h2>Featured Pieces</h2>
-        <a asp-controller="Product" asp-action="Index" class="view-all">View All →</a>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" class="view-all">View All →</a>
     </div>
     <div class="products-grid">
         @foreach (var p in Model.FeaturedProducts)
         {
             <div class="product-card">
-                <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">
+                <a asp-area="" asp-controller="Product"
+                   asp-action="Detail" asp-route-id="@p.Id">
                     <div class="product-img-wrap">
                         <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
                         @if (p.IsNew)
@@ -94,14 +113,16 @@
 <section class="products-section alt-bg">
     <div class="section-header">
         <h2>New Arrivals</h2>
-        <a asp-controller="Product" asp-action="Index"
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index"
            asp-route-sort="newest" class="view-all">View All →</a>
     </div>
     <div class="products-grid">
         @foreach (var p in Model.NewArrivals)
         {
             <div class="product-card">
-                <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">
+                <a asp-area="" asp-controller="Product"
+                   asp-action="Detail" asp-route-id="@p.Id">
                     <div class="product-img-wrap">
                         <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
                         @if (p.IsNew)
@@ -122,8 +143,20 @@
 
 <!-- Banner Strip -->
 <section class="banner-strip">
-    <div class="strip-item"><i class="fa fa-truck"></i><span>Free Shipping over ৳5,000</span></div>
-    <div class="strip-item"><i class="fa fa-rotate-left"></i><span>7-Day Returns</span></div>
-    <div class="strip-item"><i class="fa fa-shield"></i><span>Authentic Products</span></div>
-    <div class="strip-item"><i class="fa fa-headset"></i><span>24/7 Support</span></div>
+    <div class="strip-item">
+        <i class="fa fa-truck"></i>
+        <span>Free Shipping over ৳5,000</span>
+    </div>
+    <div class="strip-item">
+        <i class="fa fa-rotate-left"></i>
+        <span>7-Day Returns</span>
+    </div>
+    <div class="strip-item">
+        <i class="fa fa-shield"></i>
+        <span>Authentic Products</span>
+    </div>
+    <div class="strip-item">
+        <i class="fa fa-headset"></i>
+        <span>24/7 Support</span>
+    </div>
 </section>

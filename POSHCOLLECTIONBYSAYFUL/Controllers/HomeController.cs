@@ -33,6 +33,12 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                     .ToListAsync(),
                 Categories = await _db.Categories.ToListAsync()
             };
+
+            // Pass slider images to view
+            ViewBag.SliderImages = await _db.SliderImages
+                .OrderBy(s => s.Order)
+                .ToListAsync();
+
             return View(vm);
         }
 

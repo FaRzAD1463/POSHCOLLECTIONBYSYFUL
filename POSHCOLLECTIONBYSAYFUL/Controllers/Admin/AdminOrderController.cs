@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using POSHCOLLECTIONBYSYFUL.Data;
 using POSHCOLLECTIONBYSYFUL.Models;
@@ -28,7 +27,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             });
         }
 
-        // ── NEW: Order detail ──
         public async Task<IActionResult> Detail(int id)
         {
             var order = await _db.Orders
@@ -44,39 +42,64 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateStatus(int id, string status,
-    [FromServices] EmailService emailService,
-    [FromServices] UserManager<ApplicationUser> userManager)
+        public async Task<IActionResult> UpdateStatus(
+            int id,
+            string status,
+            [FromServices] EmailService emailService)
         {
-            var order = await _db.Orders.FindAsync(id);
+            var order = await _db.Orders
+                .Include(o => o.OrderItems)
+                    .ThenInclude(i => i.Product)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
             if (order != null)
             {
                 order.Status = status;
                 await _db.SaveChangesAsync();
 
-                // ── Send status update email ──
-                try
+                // ── Send email only if CustomerEmail was saved at checkout ──
+                if (!string.IsNullOrEmpty(order.CustomerEmail))
                 {
-                    // Find customer email
-                    var user = await userManager.FindByIdAsync(order.UserId);
-                    if (user != null && !string.IsNullOrEmpty(user.Email))
+                    try
                     {
-                        await emailService.SendOrderStatusUpdateAsync(
-                            toEmail: user.Email,
-                            toName: $"{user.FirstName} {user.LastName}",
-                            orderId: order.Id,
-                            newStatus: status,
-                            total: order.Total
-                        );
+                        if (status == "Shipped")
+                        {
+                            await emailService.SendShippedEmailAsync(
+                                toEmail: order.CustomerEmail,
+                                toName: order.CustomerName ?? "Customer",
+                                orderId: order.Id,
+                                total: order.Total,
+                                shippingAddress: order.ShippingAddress
+                            );
+                        }
+                        else if (status == "Delivered")
+                        {
+                            var emailItems = order.OrderItems.Select(i => (
+                                ProductName: i.Product.Name,
+                                Size: i.SelectedSize,
+                                Qty: i.Quantity,
+                                Price: i.UnitPrice
+                            )).ToList();
+
+                            await emailService.SendDeliveredEmailAsync(
+                                toEmail: order.CustomerEmail,
+                                toName: order.CustomerName ?? "Customer",
+                                orderId: order.Id,
+                                total: order.Total,
+                                shippingAddress: order.ShippingAddress,
+                                items: emailItems
+                            );
+                        }
                     }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Status email failed: {ex.Message}");
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"Status email failed: {ex.Message}");
+                    }
                 }
 
                 TempData["Success"] = $"Order #{id} updated to {status}.";
             }
+
             return RedirectToAction("Index");
         }
     }
