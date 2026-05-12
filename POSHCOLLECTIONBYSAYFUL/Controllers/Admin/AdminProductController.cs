@@ -47,7 +47,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                 return View("~/Views/Admin/Products/Create.cshtml", vm);
             }
 
-            // Save images
             var image1 = await SaveImage(vm.ImageFile);
             var image2 = await SaveImage(vm.ImageFile2);
             var image3 = await SaveImage(vm.ImageFile3);
@@ -62,13 +61,10 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                 Sizes = vm.Sizes,
                 Stock = vm.Stock,
                 CategoryId = vm.CategoryId,
+                SubCategory = vm.SubCategory,  // ← ADDED
                 IsNew = vm.IsNew,
                 IsFeatured = vm.IsFeatured,
-
-                // Main image (fallback)
                 ImageUrl = image1 ?? "/images/products/placeholder.jpg",
-
-                // Extra images
                 Image2Url = image2,
                 Image3Url = image3,
                 Image4Url = image4
@@ -97,6 +93,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                 Sizes = product.Sizes,
                 Stock = product.Stock,
                 CategoryId = product.CategoryId,
+                SubCategory = product.SubCategory,  // ← ADDED
                 IsNew = product.IsNew,
                 IsFeatured = product.IsFeatured,
 
@@ -123,7 +120,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             var product = await _db.Products.FindAsync(id);
             if (product == null) return NotFound();
 
-            // Update basic fields
             product.Name = vm.Name;
             product.Description = vm.Description;
             product.Price = vm.Price;
@@ -131,10 +127,10 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             product.Sizes = vm.Sizes;
             product.Stock = vm.Stock;
             product.CategoryId = vm.CategoryId;
+            product.SubCategory = vm.SubCategory;  // ← ADDED
             product.IsNew = vm.IsNew;
             product.IsFeatured = vm.IsFeatured;
 
-            // Update images only if new ones uploaded
             if (vm.ImageFile != null)
             {
                 var img1 = await SaveImage(vm.ImageFile);

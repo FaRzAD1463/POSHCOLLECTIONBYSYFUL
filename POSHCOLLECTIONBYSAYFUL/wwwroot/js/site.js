@@ -5,7 +5,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     /* ── 1. NAVBAR SCROLL SHRINK ── */
-    const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', function () {
         if (window.scrollY > 60) {
             navbar?.classList.add('scrolled');
@@ -127,7 +126,37 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-   
+    /* ── 4. ADD TO CART ── */
+    const addToCartBtn = document.getElementById('addToCartBtn');
+
+    addToCartBtn?.addEventListener('click', function () {
+        if (!selectedSize) {
+            showToast('Please select a size first.', 'warn');
+            return;
+        }
+
+        const productId = this.dataset.productId;
+        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+
+        const formData = new FormData();
+        formData.append('productId', productId);
+        formData.append('size', selectedSize);
+        formData.append('quantity', '1');
+        formData.append('__RequestVerificationToken', token);
+
+        fetch('/Cart/AddToCart', {
+            method: 'POST',
+            body: formData
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Added to your bag!');
+                    pulseCartIcon();
+                }
+            })
+            .catch(() => showToast('Something went wrong.', 'error'));
+    });
 
     /* ── 5. WISHLIST TOGGLE ── */
     document.querySelectorAll('.wishlist-toggle').forEach(btn => {
@@ -188,19 +217,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
         cards.forEach(card => {
             card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            card.style.transform = 'translateY(12px)';
+            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
             observer.observe(card);
         });
     }
 
-    /* ── 8. AUTO CLOSE ADMIN ALERTS ── */
+    /* ── 8. AUTO CLOSE ADMIN ALERTS — closes ALL alerts not just first ── */
     document.querySelectorAll('.admin-alert').forEach(alert => {
         setTimeout(() => {
             alert.style.transition = 'opacity 0.5s ease';
             alert.style.opacity = '0';
             setTimeout(() => alert.remove(), 500);
-        }, 2000);  // ← 2 seconds
+        }, 4000);
     });
 
 });
