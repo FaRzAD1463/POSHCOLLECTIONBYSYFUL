@@ -85,42 +85,140 @@
 
     <nav class="navbar">
         <div class="nav-top">
-            <span>Free shipping on orders over ৳5,000 &nbsp;&middot;&nbsp; New Collection Now Live</span>
+            <span>
+                Free shipping on orders over ৳5,000 &nbsp;&middot;&nbsp;
+                New Collection Now Live
+            </span>
         </div>
+
         <div class="nav-main">
-            <div class="nav-links">
-                <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="men">MEN</a>
-                <a asp-area="" asp-controller="Product" asp-action="Index" asp-route-category="women">WOMEN</a>
-                <a asp-area="" asp-controller="Home" asp-action="About">ABOUT</a>
+
+            <!-- LEFT SIDE -->
+            <div class="nav-left">
+
+                <div class="nav-brand">
+                    <a asp-area="" asp-controller="Home" asp-action="Index">
+                        POSH COLLECTIONS
+                    </a>
+                </div>
+
+                <div class="nav-links">
+
+                    <!-- MEN dropdown -->
+                    <div class="nav-dropdown-wrap">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index" asp-route-category="men"
+                           class="nav-dropdown-trigger">
+                            MEN <i class="fa fa-chevron-down nav-chevron"></i>
+                        </a>
+                        <div class="nav-dropdown">
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="men">
+                                All Men's
+                            </a>
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="men"
+                               asp-route-subcategory="panjabi">
+                                Panjabi
+                            </a>
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="men"
+                               asp-route-subcategory="shirts">
+                                Shirts
+                            </a>
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="men"
+                               asp-route-subcategory="trousers">
+                                Trousers
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- WOMEN dropdown -->
+                    <div class="nav-dropdown-wrap">
+                        <a asp-area="" asp-controller="Product"
+                           asp-action="Index" asp-route-category="women"
+                           class="nav-dropdown-trigger">
+                            WOMEN <i class="fa fa-chevron-down nav-chevron"></i>
+                        </a>
+                        <div class="nav-dropdown">
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="women">
+                                All Women's
+                            </a>
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="women"
+                               asp-route-subcategory="dresses">
+                                Dresses
+                            </a>
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="women"
+                               asp-route-subcategory="kameez">
+                                Salwar Kameez
+                            </a>
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="women"
+                               asp-route-subcategory="tops">
+                                Tops
+                            </a>
+                            <a asp-area="" asp-controller="Product"
+                               asp-action="Index" asp-route-category="women"
+                               asp-route-subcategory="handbags">
+                                Handbags
+                            </a>
+                        </div>
+                    </div>
+
+                    <a asp-area="" asp-controller="Home" asp-action="About">ABOUT</a>
+
+                </div>
+
             </div>
-            <div class="nav-brand">
-                <a asp-area="" asp-controller="Home" asp-action="Index">POSH COLLECTIONS</a>
-            </div>
+
+            <!-- RIGHT SIDE -->
             <div class="nav-icons">
+
                 <a asp-area="" asp-controller="Search" asp-action="Index">
                     <i class="fa fa-magnifying-glass"></i>
                 </a>
+
                 @if (User.Identity!.IsAuthenticated)
                 {
                     @if (User.IsInRole("Admin"))
                     {
-                        <a asp-area="" asp-controller="Dashboard" asp-action="Index"
-                           style="font-size:0.65rem; letter-spacing:0.1em; font-weight:700;
-                                          color:var(--gold); border:1px solid var(--gold);
-                                          padding:4px 10px;">
+                        <a asp-area=""
+                           asp-controller="Dashboard"
+                           asp-action="Index"
+                           style="font-size:0.65rem;
+                                      letter-spacing:0.1em;
+                                      font-weight:700;
+                                      color:var(--gold);
+                                      border:1px solid var(--gold);
+                                      padding:4px 10px;">
                             ADMIN
                         </a>
                     }
-                    <span class="nav-user">@User.Identity.Name?.Split('@')[0]</span>
+
+                    <span class="nav-user">
+                        @User.Identity.Name?.Split('@')[0]
+                    </span>
+
                     <a asp-area="" asp-controller="Order" asp-action="Index">
                         <i class="fa fa-box"></i>
                     </a>
+
                     <a asp-area="" asp-controller="Wishlist" asp-action="Index">
                         <i class="fa fa-heart"></i>
                     </a>
-                    <form asp-area="" asp-controller="Account" asp-action="Logout"
-                          method="post" style="display:inline">
+
+                    <form asp-area=""
+                          asp-controller="Account"
+                          asp-action="Logout"
+                          method="post"
+                          style="display:inline">
+
                         @Html.AntiForgeryToken()
+
                         <button type="submit" class="icon-btn">
                             <i class="fa fa-right-from-bracket"></i>
                         </button>
@@ -132,12 +230,17 @@
                         <i class="fa fa-user"></i>
                     </a>
                 }
+
                 <a asp-area="" asp-controller="Cart" asp-action="Index">
                     <i class="fa fa-bag-shopping"></i>
                 </a>
+
                 <div class="hamburger">
-                    <span></span><span></span><span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </div>
+
             </div>
         </div>
     </nav>

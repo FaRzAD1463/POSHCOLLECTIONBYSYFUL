@@ -2,6 +2,9 @@
    POSH COLLECTION BY SYFUL — site.js
    ============================================================ */
 
+
+const navbar = document.querySelector('.navbar');
+
 document.addEventListener('DOMContentLoaded', function () {
 
     /* ── 1. NAVBAR SCROLL SHRINK ── */
