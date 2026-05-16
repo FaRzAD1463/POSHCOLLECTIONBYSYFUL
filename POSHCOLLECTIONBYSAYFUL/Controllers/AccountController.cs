@@ -30,11 +30,22 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         {
             if (!ModelState.IsValid) return View(model);
 
+            // CRITICAL FIX #6 — lockoutOnFailure: true activates the lockout
+            // policy defined in Program.cs (5 attempts → 10 min lock).
+            // Was previously false, meaning brute-force had no limit at all.
             var result = await _signInManager.PasswordSignInAsync(
-                model.Email, model.Password, model.RememberMe, false);
+                model.Email, model.Password, model.RememberMe, lockoutOnFailure: true);
 
             if (result.Succeeded)
                 return LocalRedirect(returnUrl ?? "/");
+
+            // Show a specific message when the account is locked out
+            if (result.IsLockedOut)
+            {
+                ModelState.AddModelError(string.Empty,
+                    "Account locked due to too many failed attempts. Please try again in 10 minutes.");
+                return View(model);
+            }
 
             ModelState.AddModelError(string.Empty, "Invalid email or password.");
             return View(model);

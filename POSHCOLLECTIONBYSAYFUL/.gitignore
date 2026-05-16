@@ -1,0 +1,17 @@
+﻿## ── Secrets & environment config — NEVER commit these ──
+appsettings.json
+appsettings.Production.json
+appsettings.Development.json
+
+## ── .NET build output ──
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+
+## ── User Secrets ──
+secrets.json
+
+## ── Publish output ──
+publish/

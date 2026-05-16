@@ -11,6 +11,15 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
         private readonly ApplicationDbContext _db;
         private readonly IWebHostEnvironment _env;
 
+        // CRITICAL FIX #8 — allowed file types for product images
+        private static readonly string[] AllowedExtensions =
+            { ".jpg", ".jpeg", ".png", ".webp" };
+
+        private static readonly string[] AllowedMimeTypes =
+            { "image/jpeg", "image/png", "image/webp" };
+
+        private const long MaxFileSizeBytes = 5 * 1024 * 1024; // 5 MB per image
+
         public AdminProductController(ApplicationDbContext db, IWebHostEnvironment env)
         {
             _db = db;
@@ -47,10 +56,17 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                 return View("~/Views/Admin/Products/Create.cshtml", vm);
             }
 
-            var image1 = await SaveImage(vm.ImageFile);
-            var image2 = await SaveImage(vm.ImageFile2);
-            var image3 = await SaveImage(vm.ImageFile3);
-            var image4 = await SaveImage(vm.ImageFile4);
+            // Save images — validation errors surface as ModelState errors
+            var image1 = await SaveImage(vm.ImageFile, ModelState, nameof(vm.ImageFile));
+            var image2 = await SaveImage(vm.ImageFile2, ModelState, nameof(vm.ImageFile2));
+            var image3 = await SaveImage(vm.ImageFile3, ModelState, nameof(vm.ImageFile3));
+            var image4 = await SaveImage(vm.ImageFile4, ModelState, nameof(vm.ImageFile4));
+
+            if (!ModelState.IsValid)
+            {
+                vm.Categories = await _db.Categories.ToListAsync();
+                return View("~/Views/Admin/Products/Create.cshtml", vm);
+            }
 
             var product = new Product
             {
@@ -61,7 +77,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                 Sizes = vm.Sizes,
                 Stock = vm.Stock,
                 CategoryId = vm.CategoryId,
-                SubCategory = vm.SubCategory,  // ← ADDED
+                SubCategory = vm.SubCategory,
                 IsNew = vm.IsNew,
                 IsFeatured = vm.IsFeatured,
                 ImageUrl = image1 ?? "/images/products/placeholder.jpg",
@@ -93,7 +109,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                 Sizes = product.Sizes,
                 Stock = product.Stock,
                 CategoryId = product.CategoryId,
-                SubCategory = product.SubCategory,  // ← ADDED
+                SubCategory = product.SubCategory,
                 IsNew = product.IsNew,
                 IsFeatured = product.IsFeatured,
 
@@ -127,32 +143,35 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             product.Sizes = vm.Sizes;
             product.Stock = vm.Stock;
             product.CategoryId = vm.CategoryId;
-            product.SubCategory = vm.SubCategory;  // ← ADDED
+            product.SubCategory = vm.SubCategory;
             product.IsNew = vm.IsNew;
             product.IsFeatured = vm.IsFeatured;
 
             if (vm.ImageFile != null)
             {
-                var img1 = await SaveImage(vm.ImageFile);
+                var img1 = await SaveImage(vm.ImageFile, ModelState, nameof(vm.ImageFile));
                 if (img1 != null) product.ImageUrl = img1;
             }
-
             if (vm.ImageFile2 != null)
             {
-                var img2 = await SaveImage(vm.ImageFile2);
+                var img2 = await SaveImage(vm.ImageFile2, ModelState, nameof(vm.ImageFile2));
                 if (img2 != null) product.Image2Url = img2;
             }
-
             if (vm.ImageFile3 != null)
             {
-                var img3 = await SaveImage(vm.ImageFile3);
+                var img3 = await SaveImage(vm.ImageFile3, ModelState, nameof(vm.ImageFile3));
                 if (img3 != null) product.Image3Url = img3;
             }
-
             if (vm.ImageFile4 != null)
             {
-                var img4 = await SaveImage(vm.ImageFile4);
+                var img4 = await SaveImage(vm.ImageFile4, ModelState, nameof(vm.ImageFile4));
                 if (img4 != null) product.Image4Url = img4;
+            }
+
+            if (!ModelState.IsValid)
+            {
+                vm.Categories = await _db.Categories.ToListAsync();
+                return View("~/Views/Admin/Products/Edit.cshtml", vm);
             }
 
             await _db.SaveChangesAsync();
@@ -177,15 +196,46 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             return RedirectToAction("Index");
         }
 
-        // ===================== IMAGE SAVE =====================
-        private async Task<string?> SaveImage(IFormFile? file)
+        // ===================== IMAGE SAVE (with full validation) =====================
+        // CRITICAL FIX #8 — was saving ANY file type with no checks before
+        private async Task<string?> SaveImage(
+            IFormFile? file,
+            Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary modelState,
+            string fieldName)
         {
             if (file == null || file.Length == 0) return null;
+
+            // 1. File size limit — 5 MB per image
+            if (file.Length > MaxFileSizeBytes)
+            {
+                modelState.AddModelError(fieldName,
+                    $"Image must be under 5 MB. '{file.FileName}' is too large.");
+                return null;
+            }
+
+            // 2. Extension whitelist — no .exe, .php, .aspx etc.
+            var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (!AllowedExtensions.Contains(ext))
+            {
+                modelState.AddModelError(fieldName,
+                    $"Only JPG, PNG, and WebP images are allowed. '{file.FileName}' is not permitted.");
+                return null;
+            }
+
+            // 3. MIME type whitelist — prevents disguising a .exe as a .jpg
+            var mime = file.ContentType.ToLowerInvariant();
+            if (!AllowedMimeTypes.Contains(mime))
+            {
+                modelState.AddModelError(fieldName,
+                    $"Invalid file type detected for '{file.FileName}'.");
+                return null;
+            }
 
             var folder = Path.Combine(_env.WebRootPath, "images", "products");
             Directory.CreateDirectory(folder);
 
-            var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+            // 4. Always Guid filename — prevents overwriting and path traversal
+            var fileName = Guid.NewGuid().ToString() + ext;
             var path = Path.Combine(folder, fileName);
 
             using var stream = new FileStream(path, FileMode.Create);

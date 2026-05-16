@@ -2,6 +2,7 @@
 using MailKit.Security;
 using MimeKit;
 using Microsoft.Extensions.Configuration;
+using System.Net; // CRITICAL FIX #7 — for WebUtility.HtmlEncode
 
 namespace POSHCOLLECTIONBYSYFUL.Services
 {
@@ -15,7 +16,7 @@ namespace POSHCOLLECTIONBYSYFUL.Services
         }
 
         // ============================================================
-        // SHARED — get SMTP settings
+        // SHARED — get SMTP settings (called once, stored in variable)
         // ============================================================
         private (string server, int port, string email, string name, string password)
             GetSettings()
@@ -51,16 +52,24 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             string shippingAddress,
             List<(string ProductName, string Size, int Qty, decimal Price)> items)
         {
-            var (_, _, _, senderName, _) = GetSettings();
-            var senderEmail = GetSettings().email;
+            // CRITICAL FIX #7 — encode all user-supplied values before HTML insertion
+            var safeToName = WebUtility.HtmlEncode(toName);
+            var safeShippingAddress = WebUtility.HtmlEncode(shippingAddress);
 
-            var itemRows = string.Join("", items.Select(i => $"""
+            // Call GetSettings once and reuse (fixes the double-call bug too)
+            var settings = GetSettings();
+
+            var itemRows = string.Join("", items.Select(i =>
+            {
+                var safeName = WebUtility.HtmlEncode(i.ProductName);
+                var safeSize = WebUtility.HtmlEncode(i.Size);
+                return $"""
                 <tr>
                     <td style="padding:10px 16px; border-bottom:1px solid #f0ede8;">
-                        {i.ProductName}
+                        {safeName}
                     </td>
                     <td style="padding:10px 16px; text-align:center;">
-                        {i.Size}
+                        {safeSize}
                     </td>
                     <td style="padding:10px 16px; text-align:center;">
                         {i.Qty}
@@ -69,7 +78,8 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                         ৳{(i.Price * i.Qty).ToString("N0")}
                     </td>
                 </tr>
-            """));
+            """;
+            }));
 
             var html = $"""
             <!DOCTYPE html>
@@ -83,11 +93,11 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                     </div>
                     <div style="padding:40px;">
                         <h2 style="color:#1a3a2a;">Order Confirmed!</h2>
-                        <p>Hi {toName}, thank you for your order.</p>
+                        <p>Hi {safeToName}, thank you for your order.</p>
                         <div style="margin:20px 0;">
                             <strong>Order ID:</strong> #{orderId}<br/>
                             <strong>Total:</strong> ৳{total:N0}<br/>
-                            <strong>Address:</strong> {shippingAddress}
+                            <strong>Address:</strong> {safeShippingAddress}
                         </div>
                         <table style="width:100%; border-collapse:collapse;">
                             <thead>
@@ -107,8 +117,8 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             """;
 
             var msg = new MimeMessage();
-            msg.From.Add(new MailboxAddress(senderName, senderEmail));
-            msg.To.Add(new MailboxAddress(toName, toEmail));
+            msg.From.Add(new MailboxAddress(settings.name, settings.email));
+            msg.To.Add(new MailboxAddress(safeToName, toEmail));
             msg.Subject = $"Order Confirmed — #{orderId}";
             msg.Body = new TextPart("html") { Text = html };
             await SendAsync(msg);
@@ -123,7 +133,13 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             string subject,
             string message)
         {
-            var (_, _, senderEmail, senderName, _) = GetSettings();
+            // CRITICAL FIX #7 — encode ALL four user-supplied contact fields
+            var safeName = WebUtility.HtmlEncode(fromName);
+            var safeEmail = WebUtility.HtmlEncode(fromEmail);
+            var safeSubject = WebUtility.HtmlEncode(subject);
+            var safeMessage = WebUtility.HtmlEncode(message);
+
+            var settings = GetSettings();
 
             var html = $"""
             <!DOCTYPE html>
@@ -152,7 +168,7 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                                 </td>
                                 <td style="padding:12px 16px; font-size:13px;
                                            color:#2a2420; font-weight:600;">
-                                    {fromName}
+                                    {safeName}
                                 </td>
                             </tr>
                             <tr style="background:#f2ede4;">
@@ -161,8 +177,8 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                                     Email
                                 </td>
                                 <td style="padding:12px 16px; font-size:13px;">
-                                    <a href="mailto:{fromEmail}"
-                                       style="color:#c9a84c;">{fromEmail}</a>
+                                    <a href="mailto:{safeEmail}"
+                                       style="color:#c9a84c;">{safeEmail}</a>
                                 </td>
                             </tr>
                             <tr>
@@ -171,7 +187,7 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                                     Subject
                                 </td>
                                 <td style="padding:12px 16px; font-size:13px;
-                                           color:#2a2420;">{subject}</td>
+                                           color:#2a2420;">{safeSubject}</td>
                             </tr>
                         </table>
                         <h3 style="font-size:13px; font-weight:700; color:#6b6358;
@@ -180,12 +196,12 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                         <div style="background:#f8f5f0; border-left:4px solid #1a3a2a;
                                     padding:20px 24px; font-size:14px; color:#2a2420;
                                     line-height:1.8; white-space:pre-wrap;">
-                            {message}
+                            {safeMessage}
                         </div>
                         <div style="margin-top:28px; padding:16px 20px;
                                     background:#fff8e6; border-left:4px solid #c9a84c;
                                     font-size:13px; color:#6b6358;">
-                            Reply directly to this email to respond to {fromName}.
+                            Reply directly to this email to respond to {safeName}.
                         </div>
                     </div>
                     <div style="background:#f2ede4; padding:20px 40px;
@@ -200,10 +216,10 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             """;
 
             var email = new MimeMessage();
-            email.From.Add(new MailboxAddress(senderName, senderEmail));
-            email.To.Add(new MailboxAddress(senderName, senderEmail));
-            email.ReplyTo.Add(new MailboxAddress(fromName, fromEmail));
-            email.Subject = $"[Contact] {subject} — from {fromName}";
+            email.From.Add(new MailboxAddress(settings.name, settings.email));
+            email.To.Add(new MailboxAddress(settings.name, settings.email));
+            email.ReplyTo.Add(new MailboxAddress(safeName, fromEmail)); // raw email for mailto
+            email.Subject = $"[Contact] {safeSubject} — from {safeName}";
             email.Body = new TextPart("html") { Text = html };
             await SendAsync(email);
         }
@@ -218,7 +234,11 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             string newStatus,
             decimal total)
         {
-            var (_, _, senderEmail, senderName, _) = GetSettings();
+            // CRITICAL FIX #7 — encode user-supplied name and status
+            var safeToName = WebUtility.HtmlEncode(toName);
+            var safeNewStatus = WebUtility.HtmlEncode(newStatus);
+
+            var settings = GetSettings();
 
             var statusColor = newStatus switch
             {
@@ -251,9 +271,9 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                         <div style="display:inline-block; padding:12px 30px;
                                     background:{statusColor}; color:#fff;
                                     font-weight:700; margin:20px 0;">
-                            {newStatus.ToUpper()}
+                            {safeNewStatus.ToUpper()}
                         </div>
-                        <p>{statusMessage}</p>
+                        <p>{WebUtility.HtmlEncode(statusMessage)}</p>
                         <p><strong>Order ID:</strong> #{orderId}</p>
                         <p><strong>Total:</strong> ৳{total:N0}</p>
                     </div>
@@ -263,9 +283,9 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             """;
 
             var msg = new MimeMessage();
-            msg.From.Add(new MailboxAddress(senderName, senderEmail));
-            msg.To.Add(new MailboxAddress(toName, toEmail));
-            msg.Subject = $"Order #{orderId} — {newStatus}";
+            msg.From.Add(new MailboxAddress(settings.name, settings.email));
+            msg.To.Add(new MailboxAddress(safeToName, toEmail));
+            msg.Subject = $"Order #{orderId} — {safeNewStatus}";
             msg.Body = new TextPart("html") { Text = html };
             await SendAsync(msg);
         }
@@ -280,7 +300,11 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             decimal total,
             string shippingAddress)
         {
-            var (_, _, senderEmail, senderName, _) = GetSettings();
+            // CRITICAL FIX #7 — encode user-supplied values
+            var safeToName = WebUtility.HtmlEncode(toName);
+            var safeShippingAddress = WebUtility.HtmlEncode(shippingAddress);
+
+            var settings = GetSettings();
 
             var html = $"""
             <!DOCTYPE html>
@@ -309,7 +333,7 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                         </h2>
                         <p style="color:#6b6358; font-size:14px; line-height:1.7;
                                    margin:0 0 32px; text-align:center;">
-                            Hi {toName}, great news — your order has been shipped
+                            Hi {safeToName}, great news — your order has been shipped
                             and is heading to you.
                         </p>
                         <div style="background:#f8f5f0; border-left:4px solid #c9a84c;
@@ -329,7 +353,7 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                                         Delivering To
                                     </td>
                                     <td style="font-size:13px; color:#1a3a2a; text-align:right;">
-                                        {shippingAddress}
+                                        {safeShippingAddress}
                                     </td>
                                 </tr>
                                 <tr>
@@ -381,8 +405,8 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             """;
 
             var msg = new MimeMessage();
-            msg.From.Add(new MailboxAddress(senderName, senderEmail));
-            msg.To.Add(new MailboxAddress(toName, toEmail));
+            msg.From.Add(new MailboxAddress(settings.name, settings.email));
+            msg.To.Add(new MailboxAddress(safeToName, toEmail));
             msg.Subject = $"Your Order #{orderId} Has Been Shipped! 🚚";
             msg.Body = new TextPart("html") { Text = html };
             await SendAsync(msg);
@@ -399,15 +423,23 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             string shippingAddress,
             List<(string ProductName, string Size, int Qty, decimal Price)> items)
         {
-            var (_, _, senderEmail, senderName, _) = GetSettings();
+            // CRITICAL FIX #7 — encode all user-supplied values
+            var safeToName = WebUtility.HtmlEncode(toName);
+            var safeShippingAddress = WebUtility.HtmlEncode(shippingAddress);
 
-            var itemRows = string.Join("", items.Select(i => $"""
+            var settings = GetSettings();
+
+            var itemRows = string.Join("", items.Select(i =>
+            {
+                var safeName = WebUtility.HtmlEncode(i.ProductName);
+                var safeSize = WebUtility.HtmlEncode(i.Size);
+                return $"""
                 <tr>
                     <td style="padding:10px 16px; border-bottom:1px solid #f0ede8;
-                               font-size:14px; color:#2a2420;">{i.ProductName}</td>
+                               font-size:14px; color:#2a2420;">{safeName}</td>
                     <td style="padding:10px 16px; border-bottom:1px solid #f0ede8;
                                font-size:14px; color:#6b6358; text-align:center;">
-                               {i.Size}</td>
+                               {safeSize}</td>
                     <td style="padding:10px 16px; border-bottom:1px solid #f0ede8;
                                font-size:14px; color:#6b6358; text-align:center;">
                                {i.Qty}</td>
@@ -415,7 +447,8 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                                font-size:14px; color:#1a3a2a; text-align:right;
                                font-weight:600;">৳{(i.Price * i.Qty):N0}</td>
                 </tr>
-            """));
+            """;
+            }));
 
             var html = $"""
             <!DOCTYPE html>
@@ -444,7 +477,7 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                         </h2>
                         <p style="color:#6b6358; font-size:14px; line-height:1.7;
                                    margin:0 0 32px; text-align:center;">
-                            Hi {toName}, your order has been delivered.
+                            Hi {safeToName}, your order has been delivered.
                             Thank you for shopping with Posh Collection By Syful!
                         </p>
                         <h3 style="font-size:13px; font-weight:700; color:#6b6358;
@@ -470,7 +503,7 @@ namespace POSHCOLLECTIONBYSYFUL.Services
                                 <tr>
                                     <td style="padding:4px 0;">Delivered To</td>
                                     <td style="text-align:right; color:#1a3a2a;">
-                                        {shippingAddress}
+                                        {safeShippingAddress}
                                     </td>
                                 </tr>
                                 <tr>
@@ -534,8 +567,8 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             """;
 
             var msg = new MimeMessage();
-            msg.From.Add(new MailboxAddress(senderName, senderEmail));
-            msg.To.Add(new MailboxAddress(toName, toEmail));
+            msg.From.Add(new MailboxAddress(settings.name, settings.email));
+            msg.To.Add(new MailboxAddress(safeToName, toEmail));
             msg.Subject = $"Order #{orderId} Delivered — Your Receipt 🧾";
             msg.Body = new TextPart("html") { Text = html };
             await SendAsync(msg);
