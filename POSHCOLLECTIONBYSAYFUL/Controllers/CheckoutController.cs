@@ -13,17 +13,21 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         private readonly ApplicationDbContext _db;
         private readonly IHttpContextAccessor _http;
         private readonly EmailService _email;
+        private readonly ILogger<CheckoutController> _logger;
 
         public CheckoutController(
             ApplicationDbContext db,
             IHttpContextAccessor http,
-            EmailService email)
+            EmailService email,
+            ILogger<CheckoutController> logger)
         {
             _db = db;
             _http = http;
             _email = email;
+            _logger = logger;
         }
 
+        // ── Session cart ID (single source of truth — shared with CartController via session key) ──
         private string SessionId
         {
             get
@@ -52,8 +56,10 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 return RedirectToAction("Index", "Cart");
 
             var subtotal = items.Sum(i => i.Product.Price * i.Quantity);
-            var shipping = subtotal >= 5000 ? 0 : 150;
+            var shipping = subtotal >= 5000 ? 0m : 150m;
 
+            // These are server-calculated and set here for the view.
+            // [BindNever] on the ViewModel ensures they cannot be overwritten by POST.
             return View(new CheckoutViewModel
             {
                 Subtotal = subtotal,
@@ -63,7 +69,9 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             });
         }
 
-        [HttpGet]
+        // ── ApplyDiscount changed from GET to POST (was a GET before — financial logic on GET is wrong) ──
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ApplyDiscount(string code, decimal subtotal)
         {
             if (string.IsNullOrEmpty(code))
@@ -107,7 +115,11 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         public async Task<IActionResult> PlaceOrder(CheckoutViewModel vm)
         {
             if (!ModelState.IsValid)
+            {
+                // Repopulate server-side fields before returning the view
+                await RepopulateCheckoutTotals(vm);
                 return View("Index", vm);
+            }
 
             var items = await _db.CartItems
                 .Include(c => c.Product)
@@ -117,14 +129,15 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             if (!items.Any())
                 return RedirectToAction("Index", "Cart");
 
+            // ── Always recalculate server-side — never trust vm.Subtotal / vm.Total ──
             var subtotal = items.Sum(i => i.Product.Price * i.Quantity);
 
             // ── Shipping ──
             decimal shipping = vm.DeliveryOption switch
             {
-                "express" => subtotal >= 5000 ? 100 : 300,
-                "pickup" => 0,
-                _ => subtotal >= 5000 ? 0 : 150
+                "express" => subtotal >= 5000 ? 100m : 300m,
+                "pickup" => 0m,
+                _ => subtotal >= 5000 ? 0m : 150m
             };
 
             // ── Shipping address ──
@@ -162,19 +175,17 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                         d.Code.ToLower() == vm.DiscountCode.ToLower()
                         && d.IsActive);
 
-                if (code != null)
+                if (code != null &&
+                    (!code.ExpiryDate.HasValue || code.ExpiryDate >= DateTime.UtcNow) &&
+                    (code.UsageLimit == 0 || code.UsedCount < code.UsageLimit) &&
+                    subtotal >= code.MinOrder)
                 {
-                    if ((!code.ExpiryDate.HasValue || code.ExpiryDate >= DateTime.UtcNow) &&
-                        (code.UsageLimit == 0 || code.UsedCount < code.UsageLimit) &&
-                        subtotal >= code.MinOrder)
-                    {
-                        discount = code.Type == "percentage"
-                            ? Math.Round(subtotal * code.Value / 100, 0)
-                            : code.Value;
+                    discount = code.Type == "percentage"
+                        ? Math.Round(subtotal * code.Value / 100, 0)
+                        : code.Value;
 
-                        discount = Math.Min(discount, subtotal);
-                        code.UsedCount++;
-                    }
+                    discount = Math.Min(discount, subtotal);
+                    code.UsedCount++;
                 }
             }
 
@@ -187,8 +198,8 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 Total = orderTotal,
                 Status = "Pending",
                 ShippingAddress = shippingAddress,
-                CustomerEmail = vm.Email,                        // ← ADDED
-                CustomerName = $"{vm.FirstName} {vm.LastName}", // ← ADDED
+                CustomerEmail = vm.Email,
+                CustomerName = $"{vm.FirstName} {vm.LastName}",
                 OrderItems = items.Select(i => new OrderItem
                 {
                     ProductId = i.ProductId,
@@ -201,11 +212,16 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             await _db.Orders.AddAsync(order);
             _db.CartItems.RemoveRange(items);
 
-            // ── Stock update ──
+            // ── Stock update — batch load all products in ONE query (not N+1) ──
+            var productIds = items.Select(i => i.ProductId).ToList();
+            var products = await _db.Products
+                .Where(p => productIds.Contains(p.Id))
+                .ToListAsync();
+            var productMap = products.ToDictionary(p => p.Id);
+
             foreach (var item in items)
             {
-                var product = await _db.Products.FindAsync(item.ProductId);
-                if (product != null)
+                if (productMap.TryGetValue(item.ProductId, out var product))
                     product.Stock = Math.Max(0, product.Stock - item.Quantity);
             }
 
@@ -232,7 +248,8 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Email failed: {ex.Message}");
+                // ILogger captures this in production — Console.WriteLine did not
+                _logger.LogError(ex, "Order confirmation email failed for order {OrderId}", order.Id);
             }
 
             TempData["OrderId"] = order.Id;
@@ -255,6 +272,20 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 return NotFound();
 
             return View(order);
+        }
+
+        // ── Helper: repopulate server-side totals when returning the view on error ──
+        private async Task RepopulateCheckoutTotals(CheckoutViewModel vm)
+        {
+            var items = await _db.CartItems
+                .Include(c => c.Product)
+                .Where(c => c.SessionId == SessionId)
+                .ToListAsync();
+
+            var subtotal = items.Sum(i => i.Product.Price * i.Quantity);
+            vm.Subtotal = subtotal;
+            vm.Shipping = subtotal >= 5000 ? 0m : 150m;
+            vm.Total = vm.Subtotal + vm.Shipping;
         }
     }
 }

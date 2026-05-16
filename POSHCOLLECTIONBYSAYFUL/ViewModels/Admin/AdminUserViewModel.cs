@@ -8,10 +8,8 @@ namespace POSHCOLLECTIONBYSYFUL.ViewModels.Admin
         public string Email { get; set; } = string.Empty;
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
-
         public string Designation { get; set; } = string.Empty;
         public string PhoneNumber { get; set; } = string.Empty;
-
         public bool IsAdmin { get; set; }
     }
 
@@ -25,22 +23,30 @@ namespace POSHCOLLECTIONBYSYFUL.ViewModels.Admin
     {
         [Required]
         [EmailAddress]
+        [MaxLength(256)]
         public string Email { get; set; } = string.Empty;
 
+        // Admin accounts use a stronger minimum than regular customers (10 vs 6).
         [Required]
-        [MinLength(6)]
+        [MinLength(10)]
+        [MaxLength(128)]
         public string Password { get; set; } = string.Empty;
 
         [Required]
+        [MaxLength(100)]
         public string FirstName { get; set; } = string.Empty;
 
         [Required]
-        public string LastName { get; set; } = string.Empty; // FIXED (capital L)
+        [MaxLength(100)]
+        public string LastName { get; set; } = string.Empty;
 
         [Required]
+        [MaxLength(100)]
         public string Designation { get; set; } = string.Empty;
 
         [Required]
+        [Phone]
+        [MaxLength(20)]
         public string PhoneNumber { get; set; } = string.Empty;
 
         public bool IsAdmin { get; set; } = true;

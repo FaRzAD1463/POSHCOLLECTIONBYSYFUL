@@ -17,20 +17,35 @@ namespace POSHCOLLECTIONBYSYFUL.Data
         public DbSet<OrderItem> OrderItems { get; set; }
         public DbSet<Wishlist> Wishlists { get; set; }
         public DbSet<WishlistItem> WishlistItems { get; set; }
-
         public DbSet<DiscountCode> DiscountCodes { get; set; }
-
         public DbSet<SliderImage> SliderImages { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
-            // ── Fix decimal precision warnings ──
+            // ── Decimal precision ──
             builder.Entity<Product>().Property(p => p.Price).HasPrecision(18, 2);
             builder.Entity<Order>().Property(o => o.Total).HasPrecision(18, 2);
             builder.Entity<OrderItem>().Property(o => o.UnitPrice).HasPrecision(18, 2);
 
-           
+            // ── Performance indexes ──
+            // CartItems queried by SessionId on every page load.
+            builder.Entity<CartItem>()
+                .HasIndex(c => c.SessionId)
+                .HasDatabaseName("IX_CartItems_SessionId");
+
+            // Orders queried by UserId on every order history / detail page.
+            builder.Entity<Order>()
+                .HasIndex(o => o.UserId)
+                .HasDatabaseName("IX_Orders_UserId");
+
+            // DiscountCodes queried by Code on every checkout.
+            // Unique constraint also prevents duplicate codes.
+            builder.Entity<DiscountCode>()
+                .HasIndex(d => d.Code)
+                .IsUnique()
+                .HasDatabaseName("IX_DiscountCodes_Code");
 
             // ── Seed Categories ──
             builder.Entity<Category>().HasData(
@@ -82,8 +97,6 @@ namespace POSHCOLLECTIONBYSYFUL.Data
                     Stock = 20,
                     CategoryId = 2
                 }
-                
-            
             );
         }
     }

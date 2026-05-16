@@ -10,11 +10,27 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
     public class AdminOrderController : AdminBaseController
     {
         private readonly ApplicationDbContext _db;
+        private readonly ILogger<AdminOrderController> _logger;
 
-        public AdminOrderController(ApplicationDbContext db) => _db = db;
+        // ── Whitelist of valid order statuses ──
+        // UpdateStatus only accepts these values — any other string is rejected.
+        private static readonly string[] AllowedStatuses =
+            { "Pending", "Processing", "Shipped", "Delivered", "Cancelled" };
+
+        public AdminOrderController(
+            ApplicationDbContext db,
+            ILogger<AdminOrderController> logger)
+        {
+            _db = db;
+            _logger = logger;
+        }
 
         public async Task<IActionResult> Index(string? status)
         {
+            // ── Only filter by status if it's a known valid value ──
+            if (status != null && !AllowedStatuses.Contains(status))
+                status = null;
+
             var query = _db.Orders.AsQueryable();
 
             if (!string.IsNullOrEmpty(status))
@@ -47,6 +63,13 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             string status,
             [FromServices] EmailService emailService)
         {
+            // ── Validate status against whitelist before saving to DB ──
+            if (!AllowedStatuses.Contains(status))
+            {
+                TempData["Error"] = "Invalid order status.";
+                return RedirectToAction("Index");
+            }
+
             var order = await _db.Orders
                 .Include(o => o.OrderItems)
                     .ThenInclude(i => i.Product)
@@ -93,7 +116,9 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine($"Status email failed: {ex.Message}");
+                        // ILogger captures in production — Console.WriteLine did not
+                        _logger.LogError(ex,
+                            "Status email failed for order {OrderId} → {Status}", id, status);
                     }
                 }
 

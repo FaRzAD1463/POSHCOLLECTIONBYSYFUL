@@ -1,17 +1,13 @@
 ﻿@{
     ViewData["Title"] = "Track Your Order";
 }
-
 <div class="track-layout">
-
     <div class="track-hero">
         <i class="fa fa-box-open"></i>
         <h1>Track Your Order</h1>
-        <p>Enter your order ID to check the status of your delivery.</p>
+        <p>Enter your order ID and email to check the status of your delivery.</p>
     </div>
-
     <div class="track-form-box">
-
         @if (ViewBag.Error != null)
         {
             <div class="validation-error">
@@ -19,7 +15,6 @@
                 @ViewBag.Error
             </div>
         }
-
         <form asp-controller="Track" asp-action="Index" method="post">
             @Html.AntiForgeryToken()
             <div class="track-input-row">
@@ -32,22 +27,27 @@
                            class="track-input"
                            required />
                 </div>
+                <div class="track-input-wrap">
+                    <span class="track-hash"><i class="fa fa-envelope"></i></span>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your Email Address"
+                           class="track-input"
+                           required />
+                </div>
                 <button type="submit" class="btn-track">
                     <i class="fa fa-magnifying-glass"></i>
                     TRACK ORDER
                 </button>
             </div>
         </form>
-
         <div class="track-hint">
             <i class="fa fa-circle-info"></i>
             <p>
-                Your order ID was sent to you after placing your order.
-               
+                Your order ID and confirmation email were sent to you after placing your order.
             </p>
         </div>
     </div>
-
     <!-- How it works -->
     <div class="track-steps">
         <h2>How Delivery Works</h2>
@@ -85,5 +85,4 @@
             </div>
         </div>
     </div>
-
 </div>

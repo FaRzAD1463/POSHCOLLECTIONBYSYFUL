@@ -17,7 +17,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             _http = http;
         }
 
-        // ── Use a stable cart ID stored in session ──
+        // ── Stable cart ID stored in session ──
         private string SessionId
         {
             get
@@ -47,10 +47,20 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddToCart(
-      int productId, string size, int quantity = 1)
+        public async Task<IActionResult> AddToCart(int productId, string size, int quantity = 1)
         {
-            var sessionId = GetOrCreateCartId();
+            var sessionId = SessionId; // reuse the same property — no more duplicate method
+
+            var product = await _db.Products.FindAsync(productId);
+            if (product == null)
+                return Json(new { success = false, message = "Product not found." });
+
+            // ── Validate size against the product's actual available sizes ──
+            var validSizes = product.Sizes.Split(',', StringSplitOptions.TrimEntries);
+            if (!validSizes.Contains(size))
+                return Json(new { success = false, message = "Invalid size selected." });
+
+            var maxStock = product.Stock;
 
             // ── Check if item already exists with same product + size ──
             var existing = await _db.CartItems.FirstOrDefaultAsync(c =>
@@ -60,39 +70,21 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
             if (existing != null)
             {
-                // Item exists — just increase quantity by requested amount
-                var product = await _db.Products.FindAsync(productId);
-                var maxStock = product?.Stock ?? 99;
                 existing.Quantity = Math.Min(existing.Quantity + quantity, maxStock);
             }
             else
             {
-                // New item — add it
                 await _db.CartItems.AddAsync(new CartItem
                 {
                     SessionId = sessionId,
                     ProductId = productId,
                     SelectedSize = size,
-                    Quantity = quantity
+                    Quantity = Math.Min(quantity, maxStock)
                 });
             }
 
             await _db.SaveChangesAsync();
             return Json(new { success = true });
-        }
-
-        private string GetOrCreateCartId()
-        {
-            var session = _http.HttpContext!.Session;
-            var cartId = session.GetString("CartId");
-
-            if (string.IsNullOrEmpty(cartId))
-            {
-                cartId = Guid.NewGuid().ToString();
-                session.SetString("CartId", cartId);
-            }
-
-            return cartId;
         }
 
         [HttpPost]
@@ -112,11 +104,22 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateQuantity(int id, int quantity)
         {
-            var item = await _db.CartItems.FindAsync(id);
+            var item = await _db.CartItems
+                .Include(c => c.Product)
+                .FirstOrDefaultAsync(c => c.Id == id);
+
             if (item != null && item.SessionId == SessionId)
             {
-                if (quantity <= 0) _db.CartItems.Remove(item);
-                else item.Quantity = quantity;
+                if (quantity <= 0)
+                {
+                    _db.CartItems.Remove(item);
+                }
+                else
+                {
+                    // ── Stock check — cap quantity at current stock level ──
+                    var maxStock = item.Product?.Stock ?? 1;
+                    item.Quantity = Math.Min(quantity, maxStock);
+                }
                 await _db.SaveChangesAsync();
             }
             return RedirectToAction("Index");

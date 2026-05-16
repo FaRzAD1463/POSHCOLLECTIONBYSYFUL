@@ -2,7 +2,6 @@
 @{
     ViewData["Title"] = "Dashboard"; Layout = "~/Views/Admin/_AdminLayout.cshtml";
 }
-
 <div class="stat-grid">
     <div class="stat-card green">
         <i class="fa fa-shirt"></i>
@@ -33,7 +32,6 @@
         </div>
     </div>
 </div>
-
 <div class="admin-card">
     <div class="admin-card-header">
         <h3>Recent Orders</h3>
@@ -54,7 +52,7 @@
             {
                 <tr>
                     <td>#@o.Id</td>
-                    <td>@o.UserId</td>
+                    <td>@o.CustomerName</td>
                     <td>@o.OrderDate.ToString("dd MMM yyyy")</td>
                     <td>৳@o.Total.ToString("N0")</td>
                     <td><span class="badge-status @o.Status.ToLower()">@o.Status</span></td>
