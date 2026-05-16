@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using POSHCOLLECTIONBYSYFUL.Models;
 using POSHCOLLECTIONBYSYFUL.ViewModels;
 
@@ -26,20 +27,19 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [EnableRateLimiting("login")] // LOW FIX #1 — max 10 login attempts per minute per IP
         public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
         {
             if (!ModelState.IsValid) return View(model);
 
-            // CRITICAL FIX #6 — lockoutOnFailure: true activates the lockout
-            // policy defined in Program.cs (5 attempts → 10 min lock).
-            // Was previously false, meaning brute-force had no limit at all.
+            // lockoutOnFailure: true — activates the 5-attempt lockout from Program.cs
             var result = await _signInManager.PasswordSignInAsync(
                 model.Email, model.Password, model.RememberMe, lockoutOnFailure: true);
 
             if (result.Succeeded)
                 return LocalRedirect(returnUrl ?? "/");
 
-            // Show a specific message when the account is locked out
+            // Specific message when account is locked out
             if (result.IsLockedOut)
             {
                 ModelState.AddModelError(string.Empty,

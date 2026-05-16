@@ -17,11 +17,10 @@ namespace POSHCOLLECTIONBYSYFUL.ViewModels
         [MaxLength(256)]
         public string Email { get; set; } = string.Empty;
 
-        // MinLength kept at 6 to match current server Identity policy.
-        // When you raise RequiredLength in Program.cs, update this too.
+        // LOW FIX #2 — MinLength raised from 6 to 8 to match server policy in Program.cs
         [Required]
         [DataType(DataType.Password)]
-        [MinLength(6)]
+        [MinLength(8)]
         [MaxLength(128)]
         public string Password { get; set; } = string.Empty;
 

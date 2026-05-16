@@ -20,10 +20,21 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             }
 
             // ── Seed Admin from config / environment ──
-            var adminEmail = config["AdminSettings:Email"] ?? "admin@poshcollection.com";
-            var adminPassword = config["AdminSettings:Password"] ?? "Admin@123";
-            var adminFirst = config["AdminSettings:FirstName"] ?? "Syful";
-            var adminLast = config["AdminSettings:LastName"] ?? "Admin";
+            // CRITICAL FIX: No fallback defaults. If these are missing the app
+            // will throw at startup — forcing you to configure them properly
+            // in User Secrets (dev) or Azure App Config / env vars (production).
+            var adminEmail = config["AdminSettings:Email"]
+                ?? throw new InvalidOperationException(
+                    "AdminSettings:Email is not configured. " +
+                    "Set it in User Secrets (dev) or environment variables (production).");
+
+            var adminPassword = config["AdminSettings:Password"]
+                ?? throw new InvalidOperationException(
+                    "AdminSettings:Password is not configured. " +
+                    "Set it in User Secrets (dev) or environment variables (production).");
+
+            var adminFirst = config["AdminSettings:FirstName"] ?? "Admin";
+            var adminLast = config["AdminSettings:LastName"] ?? "User";
 
             var existing = await userManager.FindByEmailAsync(adminEmail);
             if (existing == null)

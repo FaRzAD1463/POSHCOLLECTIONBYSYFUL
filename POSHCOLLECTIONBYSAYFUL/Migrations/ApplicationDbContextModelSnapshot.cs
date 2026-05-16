@@ -256,11 +256,14 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
 
                     b.Property<string>("SessionId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("SessionId")
+                        .HasDatabaseName("IX_CartItems_SessionId");
 
                     b.ToTable("CartItems");
                 });
@@ -316,7 +319,7 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime?>("ExpiryDate")
                         .HasColumnType("datetime2");
@@ -341,6 +344,10 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("IX_DiscountCodes_Code");
 
                     b.ToTable("DiscountCodes");
                 });
@@ -376,9 +383,12 @@ namespace POSHCOLLECTIONBYSYFUL.Migrations
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("IX_Orders_UserId");
 
                     b.ToTable("Orders");
                 });

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using POSHCOLLECTIONBYSYFUL.Data;
 using POSHCOLLECTIONBYSYFUL.Models;
@@ -112,6 +113,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [EnableRateLimiting("checkout")] // LOW FIX #1 — max 5 orders per 5 minutes per IP
         public async Task<IActionResult> PlaceOrder(CheckoutViewModel vm)
         {
             if (!ModelState.IsValid)
