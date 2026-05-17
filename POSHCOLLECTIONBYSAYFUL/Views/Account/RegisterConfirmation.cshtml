@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Check Your Email";
+}
+
+<div class="auth-layout">
+    <div class="auth-box" style="text-align:center; max-width:520px;">
+
+        <i class="fa fa-envelope"
+           style="font-size:3rem; color:var(--gold);
+                  margin-bottom:20px; display:block;"></i>
+
+        <h2 style="margin-bottom:10px;">Check Your Email</h2>
+
+        <p class="auth-sub" style="margin-bottom:24px; line-height:1.8;">
+            We've sent a confirmation link to your email address.<br />
+            Please click the link to activate your account.
+        </p>
+
+        <div style="background:var(--off-white); padding:16px 20px;
+                    border-left:3px solid var(--gold); text-align:left;
+                    font-size:0.82rem; color:var(--text-light); margin-bottom:28px;
+                    line-height:1.7;">
+            <strong style="color:var(--text);">Didn't receive it?</strong><br />
+            Check your spam or junk folder. The email comes from
+            <strong>Posh Collection By Syful</strong>.
+        </div>
+
+        <a asp-action="Login" asp-controller="Account"
+           class="btn-auth"
+           style="display:inline-block; width:auto; padding:12px 32px;
+                  text-decoration:none;">
+            GO TO LOGIN
+        </a>
+
+    </div>
+</div>

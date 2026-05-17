@@ -411,9 +411,93 @@ namespace POSHCOLLECTIONBYSYFUL.Services
             msg.Body = new TextPart("html") { Text = html };
             await SendAsync(msg);
         }
+        // ============================================================
+        // 5. EMAIL CONFIRMATION
+        // ============================================================
+        public async Task SendEmailConfirmationAsync(
+            string toEmail,
+            string customerName,
+            string confirmationLink)
+        {
+            var safeName = WebUtility.HtmlEncode(customerName);
+            var settings = GetSettings();
+
+            var html = $"""
+    <!DOCTYPE html>
+    <html>
+    <body style="margin:0; padding:0; background:#f8f5f0;
+                 font-family:'Helvetica Neue',Arial,sans-serif;">
+        <div style="max-width:600px; margin:40px auto; background:#ffffff;">
+            <div style="background:#1a3a2a; padding:32px 40px; text-align:center;">
+                <h1 style="color:#ffffff; margin:0; font-size:22px;
+                           letter-spacing:0.2em; font-weight:400;">
+                    POSH COLLECTION
+                </h1>
+                <p style="color:#e2c97e; margin:6px 0 0;
+                           font-size:12px; letter-spacing:0.14em;">BY SYFUL</p>
+            </div>
+            <div style="padding:40px;">
+                <div style="text-align:center; margin-bottom:28px;">
+                    <div style="width:72px; height:72px; background:#fff8e6;
+                                border-radius:50%; display:inline-flex;
+                                align-items:center; justify-content:center;
+                                font-size:2rem;">✉️</div>
+                </div>
+                <h2 style="color:#1a3a2a; font-size:22px; margin:0 0 8px;
+                           font-weight:400; text-align:center;">
+                    Confirm Your Email
+                </h2>
+                <p style="color:#6b6358; font-size:14px; line-height:1.8;
+                           text-align:center; margin:0 0 8px;">
+                    Hi {safeName},
+                </p>
+                <p style="color:#6b6358; font-size:14px; line-height:1.8;
+                           text-align:center; margin:0 0 32px;">
+                    Thank you for creating an account at Posh Collection By Syful.
+                    Please confirm your email address by clicking the button below.
+                </p>
+                <div style="text-align:center; margin:32px 0;">
+                    <a href="{confirmationLink}"
+                       style="background:#c9a84c; color:#ffffff; padding:14px 40px;
+                              font-size:12px; font-weight:700; letter-spacing:0.2em;
+                              text-decoration:none; display:inline-block;">
+                        CONFIRM MY EMAIL
+                    </a>
+                </div>
+                <p style="color:#b0a89a; font-size:12px; line-height:1.8;
+                           margin-top:28px; text-align:center;">
+                    If the button doesn't work, copy and paste this link:
+                </p>
+                <p style="color:#c9a84c; font-size:11px; word-break:break-all;
+                           text-align:center;">
+                    {confirmationLink}
+                </p>
+                <p style="color:#b0a89a; font-size:12px; line-height:1.8;
+                           margin-top:24px; text-align:center;">
+                    If you did not create an account, please ignore this email.
+                </p>
+            </div>
+            <div style="background:#f2ede4; padding:24px 40px;
+                        text-align:center; border-top:1px solid #e8e4de;">
+                <p style="margin:0; font-size:12px; color:#b0a89a;">
+                    © {DateTime.Now.Year} Posh Collection By Syful · Dhaka, Bangladesh
+                </p>
+            </div>
+        </div>
+    </body>
+    </html>
+    """;
+
+            var msg = new MimeMessage();
+            msg.From.Add(new MailboxAddress(settings.name, settings.email));
+            msg.To.Add(new MailboxAddress(safeName, toEmail));
+            msg.Subject = "Confirm Your Email — Posh Collection By Syful";
+            msg.Body = new TextPart("html") { Text = html };
+            await SendAsync(msg);
+        }
 
         // ============================================================
-        // 5. DELIVERED EMAIL WITH RECEIPT
+        // 6. DELIVERED EMAIL WITH RECEIPT
         // ============================================================
         public async Task SendDeliveredEmailAsync(
             string toEmail,

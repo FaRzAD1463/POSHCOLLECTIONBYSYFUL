@@ -117,50 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
     closeBtn?.addEventListener('click', closeMenu);
     overlayBg?.addEventListener('click', closeMenu);
 
-    /* ── 3. SIZE SELECTOR ── */
-    const sizeBtns = document.querySelectorAll('.size-btn');
-    let selectedSize = null;
-
-    sizeBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-            sizeBtns.forEach(b => b.classList.remove('selected'));
-            this.classList.add('selected');
-            selectedSize = this.dataset.size;
-        });
-    });
-
-    /* ── 4. ADD TO CART ── */
-    const addToCartBtn = document.getElementById('addToCartBtn');
-
-    addToCartBtn?.addEventListener('click', function () {
-        if (!selectedSize) {
-            showToast('Please select a size first.', 'warn');
-            return;
-        }
-
-        const productId = this.dataset.productId;
-        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
-
-        const formData = new FormData();
-        formData.append('productId', productId);
-        formData.append('size', selectedSize);
-        formData.append('quantity', '1');
-        formData.append('__RequestVerificationToken', token);
-
-        fetch('/Cart/AddToCart', {
-            method: 'POST',
-            body: formData
-        })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    showToast('Added to your bag!');
-                    pulseCartIcon();
-                }
-            })
-            .catch(() => showToast('Something went wrong.', 'error'));
-    });
-
+    
     /* ── 5. WISHLIST TOGGLE ── */
     document.querySelectorAll('.wishlist-toggle').forEach(btn => {
         btn.addEventListener('click', function () {
