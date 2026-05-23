@@ -1,162 +1,109 @@
-﻿@model HomeViewModel
-@{
+﻿@{
     ViewData["Title"] = "Home";
-    var sliderImages = ViewBag.SliderImages as
-        List<POSHCOLLECTIONBYSYFUL.Models.SliderImage>
-        ?? new List<POSHCOLLECTIONBYSYFUL.Models.SliderImage>();
-    var ts = DateTime.Now.Ticks;
 }
 
-<!-- Hero -->
-<section class="hero">
-    <div class="hero-content">
-        <p class="hero-sub">New Collection — 2026</p>
-        <h1>POSH COLLECTIONS <br /><em>BY SYFUL</em></h1>
+!-- ══════════════════════════════════════
+     SCREEN 1 — WELCOME (full viewport)
+     ══════════════════════════════════════ -->
+
+<div class="home-screen home-screen-welcome">
+
+    <!-- Decorative bg letters -->
+    <div class="landing-bg-letters">
+        <span>PC</span>
+    </div>
+
+    <!-- Brand name -->
+    <div class="landing-brand-top">
+        <h1>POSH <span>COLLECTIONS</span></h1>
+        <div class="landing-brand-sub">Luxury Fashion &nbsp;&middot;&nbsp; Est. 2024</div>
+        <div class="landing-gold-line"></div>
+    </div>
+
+    <!-- Welcome tagline — takes centre stage -->
+    <div class="landing-welcome">
+        <h2 class="landing-welcome-h">
+            WHERE ELEGANCE
+            <em>MEETS STYLE</em>
+        </h2>
+        <p class="landing-welcome-sub">
+            Premium clothing crafted for those who value refinement.
+        </p>
+    </div>
+
+    <!-- Explore arrow — scrolls to screen 2 -->
+    <a class="home-explore-arrow" href="#boutique-card-section" onclick="document.getElementById('boutique-card-section').scrollIntoView({behavior:'smooth'}); return false;">
+        <span>EXPLORE</span>
+        <div class="home-explore-line"></div>
+        <i class="fa fa-chevron-down"></i>
+    </a>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 2 — BOUTIQUE CARD (full viewport)
+     ══════════════════════════════════════ -->
+<div class="home-screen home-screen-card" id="boutique-card-section">
+
+    <!-- Boutique card -->
+    <div class="boutique-card">
+
+        <div class="card-eyebrow">The Boutique</div>
+        <div class="card-city">BANASREE, DHAKA</div>
+        <div class="card-country">Bangladesh</div>
+        <div class="card-sep"></div>
+
+        <div class="card-details">
+            <div class="card-detail-row">
+                <span class="card-detail-label">Address</span>
+                <span class="card-detail-value">
+                    House 35, Road 04, Block D<br />
+                    Banasree, Rampura, Dhaka 1219
+                </span>
+            </div>
+            <div class="card-detail-row">
+                <span class="card-detail-label">Phone</span>
+                <span class="card-detail-value">
+                    <a href="tel:+8801874365699">+880 1874 365699</a>
+                </span>
+            </div>
+            <div class="card-detail-row">
+                <span class="card-detail-label">Hours</span>
+                <span class="card-detail-value">Daily &nbsp;&middot;&nbsp; 10 AM to 10 PM</span>
+            </div>
+            <div class="card-detail-row">
+                <span class="card-detail-label">Delivery</span>
+                <span class="card-detail-value">Cash on Delivery &nbsp;&middot;&nbsp; All Dhaka</span>
+            </div>
+        </div>
+
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Boutique"
+           class="btn-enter-boutique">
+            <span>Enter Boutique</span>
+            <i class="fa fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <!-- Bottom nav hints -->
+    <div class="landing-nav-hints">
         <a asp-area="" asp-controller="Product"
-           asp-action="Index" class="btn-hero">SHOP NOW</a>
-    </div>
-</section>
-
-<!-- Gap between hero and slider -->
-<div style="height:60px; background:var(--off-white);"></div>
-
-<!-- Image Slider — loads from database -->
-<section class="hero-slider">
-    <div class="slider-track" id="sliderTrack">
-
-        @foreach (var slide in sliderImages.Where(s => s.IsActive)
-                .OrderBy(s => s.Order))
-        {
-            <div class="slide slide-clickable"
-                 onclick="window.location.href='/Product?category=@slide.Category'">
-                <img src="@slide.ImageUrl?v=@ts"
-                     alt="@slide.Label"
-                     class="slide-img" />
-                @if (!string.IsNullOrEmpty(slide.Label))
-                {
-                    <div class="slide-label-overlay">
-                        <span>@slide.Label.ToUpper()</span>
-                        <p>Shop Now →</p>
-                    </div>
-                }
-            </div>
-        }
-
-        @* Fallback if no slides in DB yet *@
-        @if (!sliderImages.Any(s => s.IsActive))
-        {
-            <div class="slide slide-clickable"
-                 onclick="window.location.href='/Product?category=men'">
-                <div style="width:100%; height:60vh; background:var(--green);
-                                display:flex; align-items:center;
-                                justify-content:center;">
-                    <p style="color:var(--gold-light); font-size:0.8rem;
-                                   letter-spacing:0.2em;">
-                        UPLOAD SLIDER IMAGES FROM ADMIN → SLIDER
-                    </p>
-                </div>
-            </div>
-        }
-
-    </div>
-
-    <!-- Arrows -->
-    <button class="slider-arrow prev"
-            onclick="slideMove(-1); event.stopPropagation();">
-        <i class="fa fa-chevron-left"></i>
-    </button>
-    <button class="slider-arrow next"
-            onclick="slideMove(1); event.stopPropagation();">
-        <i class="fa fa-chevron-right"></i>
-    </button>
-
-    <!-- Dots -->
-    <div class="slider-dots" id="sliderDots"></div>
-
-</section>
-
-<!-- Gap between slider and featured products -->
-<div style="height:60px; background:var(--white);"></div>
-
-<!-- Featured Products -->
-<section class="products-section">
-    <div class="section-header">
-        <h2>Featured Pieces</h2>
+           asp-action="Index" asp-route-category="men"
+           class="landing-nav-hint">Men</a>
+        <div class="landing-nav-sep"></div>
         <a asp-area="" asp-controller="Product"
-           asp-action="Index" class="view-all">View All →</a>
+           asp-action="Index" asp-route-category="women"
+           class="landing-nav-hint">Women</a>
+        <div class="landing-nav-sep"></div>
+        <a asp-area="" asp-controller="Home"
+           asp-action="About"
+           class="landing-nav-hint">About</a>
+        <div class="landing-nav-sep"></div>
+        <a asp-area="" asp-controller="Home"
+           asp-action="Contact"
+           class="landing-nav-hint">Contact</a>
     </div>
-    <div class="products-grid">
-        @foreach (var p in Model.FeaturedProducts)
-        {
-            <div class="product-card">
-                <a asp-area="" asp-controller="Product"
-                   asp-action="Detail" asp-route-id="@p.Id">
-                    <div class="product-img-wrap">
-                        <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
-                        @if (p.IsNew)
-                        {
-                            <span class="badge-new">NEW</span>
-                        }
-                    </div>
-                    <div class="product-meta">
-                        <p class="product-category">@p.Category.Name</p>
-                        <p class="product-name">@p.Name</p>
-                        <p class="product-price">৳@p.Price.ToString("N0")</p>
-                    </div>
-                </a>
-            </div>
-        }
-    </div>
-</section>
 
-<!-- New Arrivals -->
-<section class="products-section alt-bg">
-    <div class="section-header">
-        <h2>New Arrivals</h2>
-        <a asp-area="" asp-controller="Product"
-           asp-action="Index"
-           asp-route-sort="newest" class="view-all">View All →</a>
-    </div>
-    <div class="products-grid">
-        @foreach (var p in Model.NewArrivals)
-        {
-            <div class="product-card">
-                <a asp-area="" asp-controller="Product"
-                   asp-action="Detail" asp-route-id="@p.Id">
-                    <div class="product-img-wrap">
-                        <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
-                        @if (p.IsNew)
-                        {
-                            <span class="badge-new">NEW</span>
-                        }
-                    </div>
-                    <div class="product-meta">
-                        <p class="product-category">@p.Category.Name</p>
-                        <p class="product-name">@p.Name</p>
-                        <p class="product-price">৳@p.Price.ToString("N0")</p>
-                    </div>
-                </a>
-            </div>
-        }
-    </div>
-</section>
-
-<!-- Banner Strip -->
-<section class="banner-strip">
-    <div class="strip-item">
-        <i class="fa fa-truck"></i>
-        <span>Free Shipping over ৳5,000</span>
-    </div>
-    <div class="strip-item">
-        <i class="fa fa-rotate-left"></i>
-        <span>7-Day Returns</span>
-    </div>
-    <div class="strip-item">
-        <i class="fa fa-shield"></i>
-        <span>Authentic Products</span>
-    </div>
-    <div class="strip-item">
-        <i class="fa fa-headset"></i>
-        <span>24/7 Support</span>
-    </div>
-</section>
+</div>

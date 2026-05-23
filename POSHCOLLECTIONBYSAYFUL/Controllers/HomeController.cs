@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using POSHCOLLECTIONBYSYFUL.Data;
 using POSHCOLLECTIONBYSYFUL.ViewModels;
@@ -15,6 +15,25 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         {
             _db = db;
             _email = email;
+        }
+
+        public async Task<IActionResult> Boutique()
+        {
+            var vm = new HomeViewModel
+            {
+                FeaturedProducts = await _db.Products
+                    .Include(p => p.Category)
+                    .Where(p => p.IsFeatured)
+                    .Take(6)
+                    .ToListAsync(),
+                NewArrivals = await _db.Products
+                    .Include(p => p.Category)
+                    .Where(p => p.IsNew)
+                    .Take(4)
+                    .ToListAsync(),
+                Categories = await _db.Categories.ToListAsync()
+            };
+            return View(vm);
         }
 
         public async Task<IActionResult> Index()

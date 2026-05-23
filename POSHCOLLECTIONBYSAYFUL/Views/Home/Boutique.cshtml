@@ -1,0 +1,186 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Boutique";
+}
+
+<!-- ══ VIDEO HERO ══ -->
+<section class="boutique-video-hero">
+
+    <!-- VIDEO — replace src with your actual video file -->
+    <!-- Recommended size: 1920x1080px (16:9), MP4 format, under 15MB -->
+    <video class="boutique-video"
+           autoplay muted loop playsinline
+           poster="/images/hero/video-poster.jpg">
+        <!-- Upload your video to wwwroot/videos/ and update the src below -->
+        <source src="/videos/hero.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Fallback dark overlay if no video -->
+    <div class="boutique-video-overlay"></div>
+
+    <!-- Hero text over video -->
+    <div class="boutique-video-content">
+        <div class="boutique-video-eyebrow">Premium Collection · 2026</div>
+        <h1 class="boutique-video-h1">
+            PREMIUM CLOTHING,
+            <em>IN THE HEART OF DHAKA</em>
+        </h1>
+        <div class="boutique-video-line"></div>
+        <p class="boutique-video-sub">
+            Handcrafted fashion for the modern Bangladeshi.
+        </p>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index"
+           class="boutique-video-cta">
+            <span>Shop Now</span>
+            <i class="fa fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="boutique-video-scroll">
+        <span>Scroll</span>
+        <div class="boutique-scroll-line"></div>
+    </div>
+
+</section>
+
+<!-- ══ MARQUEE STRIP ══ -->
+<div class="boutique-marquee-wrap">
+    <div class="boutique-marquee">
+        <span>POSH COLLECTIONS</span>
+        <span class="marquee-dot">·</span>
+        <span>PREMIUM FASHION</span>
+        <span class="marquee-dot">·</span>
+        <span>BANASREE, DHAKA</span>
+        <span class="marquee-dot">·</span>
+        <span>BANGLADESH</span>
+        <span class="marquee-dot">·</span>
+        <span>CASH ON DELIVERY</span>
+        <span class="marquee-dot">·</span>
+        <span>POSH COLLECTIONS</span>
+        <span class="marquee-dot">·</span>
+        <span>PREMIUM FASHION</span>
+        <span class="marquee-dot">·</span>
+        <span>BANASREE, DHAKA</span>
+        <span class="marquee-dot">·</span>
+        <span>BANGLADESH</span>
+        <span class="marquee-dot">·</span>
+        <span>CASH ON DELIVERY</span>
+        <span class="marquee-dot">·</span>
+    </div>
+</div>
+
+<!-- ══ STORY SECTION ══ -->
+<section class="boutique-story">
+    <p class="boutique-story-text">
+        From Eid to wedding season &mdash; Posh Collection By Syful brings
+        premium clothing to Banasree, Dhaka. Curated for every celebration
+        that matters.
+    </p>
+    <div class="boutique-story-address">
+        POSH COLLECTION BY SYFUL &nbsp;&middot;&nbsp; BANASREE, DHAKA 1219
+    </div>
+</section>
+
+<!-- ══ MEN SECTION ══ -->
+<section class="boutique-collection-section">
+    <div class="bcs-content bcs-left">
+        <div class="bcs-tag">Heritage Collection</div>
+        <div class="bcs-num">01</div>
+        <h2 class="bcs-title">
+            MEN'S
+            <em>COLLECTION</em>
+        </h2>
+        <p class="bcs-desc">
+            Panjabi, shirts and trousers crafted for the modern
+            Bangladeshi man. Premium fabrics, refined silhouettes
+            for every occasion.
+        </p>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="men"
+           class="bcs-cta">
+            EXPLORE MENSWEAR &nbsp;→
+        </a>
+    </div>
+    <div class="bcs-image bcs-right">
+        <!-- Add a men's collection image here -->
+        <div class="bcs-img-placeholder">
+            <span>Men's Collection</span>
+        </div>
+    </div>
+</section>
+
+<!-- ══ WOMEN SECTION ══ -->
+<section class="boutique-collection-section bcs-reverse">
+    <div class="bcs-image bcs-left">
+        <!-- Add a women's collection image here -->
+        <div class="bcs-img-placeholder">
+            <span>Women's Collection</span>
+        </div>
+    </div>
+    <div class="bcs-content bcs-right">
+        <div class="bcs-tag">2026 Season</div>
+        <div class="bcs-num">02</div>
+        <h2 class="bcs-title">
+            WOMEN'S
+            <em>COLLECTION</em>
+        </h2>
+        <p class="bcs-desc">
+            Dresses, kameez, tops and handbags &mdash; each piece
+            tells a story of elegance, colour and craftsmanship
+            for the modern Bangladeshi woman.
+        </p>
+        <a asp-area="" asp-controller="Product"
+           asp-action="Index" asp-route-category="women"
+           class="bcs-cta">
+            EXPLORE WOMENSWEAR &nbsp;→
+        </a>
+    </div>
+</section>
+
+<!-- ══ THE COLLECTIONS GRID ══ -->
+@if (Model.FeaturedProducts.Any() || Model.NewArrivals.Any())
+{
+    <section class="boutique-collections-grid-section">
+        <div class="bcg-header">
+            <div class="bcg-eyebrow">Explore</div>
+            <h2 class="bcg-title">The <em>Collections</em></h2>
+            <p class="bcg-sub">CURATED PIECES ACROSS TWO WORLDS OF STYLE</p>
+        </div>
+
+        <div class="products-grid" style="max-width:1400px; margin:0 auto; padding:0 48px;">
+            @foreach (var p in Model.FeaturedProducts)
+            {
+                <div class="product-card">
+                    <a asp-area="" asp-controller="Product"
+                       asp-action="Detail" asp-route-id="@p.Id">
+                        <div class="product-img-wrap">
+                            <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
+                            @if (p.IsNew)
+                            {
+                                <span class="badge-new">NEW</span>
+                            }
+                        </div>
+                        <div class="product-meta">
+                            <p class="product-category">@p.Category.Name</p>
+                            <p class="product-name">@p.Name</p>
+                            <p class="product-price">৳@p.Price.ToString("N0")</p>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div style="text-align:center; margin-top:48px;">
+            <a asp-area="" asp-controller="Product"
+               asp-action="Index"
+               class="btn-enter-boutique"
+               style="display:inline-flex; width:auto; padding:14px 48px;">
+                <span>View All Products</span>
+                <i class="fa fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+}
+

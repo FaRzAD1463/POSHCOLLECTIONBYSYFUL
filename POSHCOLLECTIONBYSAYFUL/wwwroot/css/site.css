@@ -309,6 +309,21 @@ main {
     padding-top: calc(var(--nav-height) + 40px);
 }
 
+/* Homepage — no padding needed, full screen */
+body.page-home main {
+    padding-top: 0;
+}
+
+body.page-home.footer.footer-grid { display: none; }
+body.page-home.footer{
+    margin-top:0;
+    padding: 0;
+}
+
+body.page-home.footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.00);
+}
+
 /* ============================================================
    BUTTONS
    ============================================================ */
@@ -451,133 +466,7 @@ main {
     .view-all:hover {
         color: var(--gold-dark);
     }
-/* ============================================================
-   HERO - FINAL FIXED VERSION
-   ============================================================ */
 
-
-.hero {
-    position: relative;
-    min-height: 100vh;
-    height: auto;
-    background: linear-gradient( 115deg, #061811 0%, #0b2417 18%, #123826 38%, #1c5a38 52%, #7a6520 72%, #c9a84c 88%, #f0d67a 100% );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin-top: 0;
-    padding-top: var(--nav-height);
-}
-
-    /* 🌟 TOP LIGHT GLOW */
-    .hero::before {
-        content: '';
-        position: absolute;
-        top: -10%;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 140%;
-        height: 70%;
-        background: radial-gradient( circle, rgba(255,215,120,0.35) 0%, rgba(255,215,120,0.12) 30%, transparent 70% );
-        filter: blur(18px);
-        pointer-events: none;
-    }
-
-    /* 🟡 RIGHT SIDE GOLD BLEND */
-    .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient( to right, transparent 0%, transparent 55%, rgba(201,168,76,0.10) 68%, rgba(212,175,55,0.25) 82%, rgba(240,214,122,0.45) 100% );
-        pointer-events: none;
-    }
-
-    /* ✨ LIGHT RAYS */
-    .hero .rays {
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        height: 60%;
-        background: repeating-linear-gradient( to bottom, rgba(255,215,120,0.08), rgba(255,215,120,0.08) 2px, transparent 2px, transparent 6px );
-        opacity: 0.12;
-        pointer-events: none;
-    }
-
-    /* ✨ GOLD PARTICLES */
-    .hero .particles {
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(rgba(201,168,76,0.28) 1px, transparent 1px);
-        background-size: 3px 3px;
-        opacity: 0.08;
-        pointer-events: none;
-    }
-
-/* CONTENT */
-.hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 900px;
-    padding: 0 40px;
-    animation: fadeUp 1s ease both;
-}
-
-/* SUBTEXT */
-.hero-sub {
-    font-size: 0.75rem;
-    letter-spacing: 0.35em;
-    color: rgba(255, 220, 140, 0.8);
-    margin-bottom: 25px;
-    text-transform: uppercase;
-}
-
-/* TITLE */
-.hero-content h1 {
-    color: #f4d77a;
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    text-transform: uppercase;
-    line-height: 1.2;
-    text-shadow: 0 4px 25px rgba(0,0,0,0.35);
-}
-
-/* BUTTON */
-.hero-content .btn {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 14px 40px;
-    background: linear-gradient( 135deg, #c9a84c 0%, #d4af37 50%, #f0d67a 100% );
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-weight: 600;
-    border: none;
-    box-shadow: 0 10px 30px rgba(212,175,55,0.25);
-    transition: all 0.35s ease;
-}
-
-    .hero-content .btn:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 40px rgba(212,175,55,0.35);
-        background: linear-gradient( 135deg, #f0d67a 0%, #d4af37 50%, #c9a84c 100% );
-    }
-
-/* ANIMATION */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 /* ============================================================
    HERO IMAGE SLIDER
@@ -4214,3 +4103,1190 @@ main {
         padding: 20px 12px 48px;
     }
 }
+/* ============================================================
+   HOMEPAGE — PADDING & NAVBAR FIXES
+   ============================================================ */
+/* Homepage - no padding needed, full screen  */
+body.page-home main{
+    padding-top: 0!important;
+}
+
+/* Hide navbar completely on homepage */
+body.page-home.navbar,
+body.page-home.nav-top,
+body.page-home.mobile-menu,
+body.page-home.overlay-bg {
+    display: none !important;
+}
+
+/* Footer on homepage - only copyright bar */
+body.page-home.footer.footer-grid{
+    display: none;
+}
+
+body.page-home.footer{
+    margin-top:0;
+    padding:0;
+}
+
+body.page-home.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ============================================================
+   HOMEPAGE — TWO SCREEN LAYOUT
+   ============================================================ */
+.home-screen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+}
+
+/* gold glow on welocme screen */
+.home-screen-welcome::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 70%;
+    background: radial-gradient(ellipse at centre, rgba(201,168,76,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index:0;
+}
+
+/* Welcome content centred */
+.home-screen-welcome.landing-welcome {
+    margin-bottom: 0;
+    margin-top:0;
+}
+
+.home-screen-welcome.landing-welcome-h {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+
+}
+
+/* Explore arrow - absolute at bottom, independent of content */
+.home-explore-arrow {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    animation: landingFadeUp 1s ease 0.8s both;
+    transition: opacity 0.3s ease;
+}
+
+.home-explore-arrow:hover {
+            opacity: 0.7;
+    }
+
+.home-explore-arrow span {
+        font-family: var(--font-body);
+        font-size: 0.55rem;
+        letter-spacing: 0.28em;
+        color: rgba(255,255,255,0.35);
+        text-transform: uppercase;
+    }
+
+.home-explore-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.5),transparent);
+}
+
+.home-expore-arrow i {
+    color: var(--gold);
+    font-size: 0.75rem;
+    animation: bounceDown 1.8s ease-in-out infinite;
+}
+
+@keyframes bounceDown{
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+/* Card Screen */
+.home-screen-card {
+    justify-content: center;
+    gap: 48px;
+    padding: 80px 24px 40px;
+}
+
+    .home-screen-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10,25,16,0.6), transparent 50%);
+        pointer-events: none;
+    }
+
+    /* Keep all home-screen children above pseudo elements */
+.home-screen.landing-bg-letters,
+.home-screen.landing-brand-top,
+.home-screen.landing-welcome,
+.home-screen.landing-nav-honts,
+.home-screen.boutique-card {
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================================
+   HOMEPAGE — DECORATIVE ELEMENTS
+   ============================================================ */
+
+.landing-bg-letters {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+    .landing-bg-letters span {
+        font-family: var(--font-display);
+        font-size: clamp(18rem,40vw,42rem);
+        font-weight: 600;
+        color: rgba(201,168,76,0.03);
+        letter-spacing: -0.08em;
+        line-height:1;
+    }
+
+/* ============================================================
+   HOMEPAGE — BRAND TOP
+   ============================================================ */
+.landing-brand-top {
+    position: relative;
+    z-index:2;
+    text-align: center;
+    margin-bottom: 24px;
+    animation: landingFadeDown 1s ease both;
+}
+
+    .landing-brand-top h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.3rem, 3.5vw, 2.2 rem);
+        font-weight: 400;
+        color: var(--white);
+        letter-spacing:0.38em;
+        text-transform: uppercase;
+        line-height:1;
+        margin:0;
+    }
+
+    .landing-brand-top h1 span{
+        color: var(--gold-light);
+    }
+
+.landing-brand-sub {
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.28);
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.landing-gold-line{
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold),transparent);
+    margin:14px auto 0;
+
+}
+
+/* ============================================================
+   HOMEPAGE — WELCOME TAGLINE
+   ============================================================ */
+.landing-welcome{
+    position: relative;
+    z-index:2;
+    text-align:center;
+    margin-bottom:0;
+    animation:landingFadeUp 1s eae 0.1s both;
+    padding:0.24px;
+}
+
+.landing-welcome-h {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem,5.5vw,5rem);
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+    .landing-welcome-h em {
+        color: var(--gold-light);
+        font-style: italic;
+        font-weight:400;
+        display:block;
+        font-size:0.85em;
+    }
+
+
+
+.landing-welcome-sub {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 0.12em;
+    font-style: italic;
+    margin-bottom:0;
+}
+
+.landing-welcome-line{
+    display: none;
+}
+
+/* ============================================================
+   HOMEPAGE — BOUTIQUE CARD
+   ============================================================ */
+.boutique-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    padding: 44px 40px;
+    background: rgba(15,35,22,0.72);
+    border: 1px solid rgba(201,168,76,0.28);
+    box-shadow: 0 0 0 1px rgba(201,168,76,0.05), 0 32px 80px rgba(0,0,0,0.4), inset 0.1px 0 rgba(201,168,76,0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-align: center;
+    animation: landingFadeUp 1s ease 0.2s both;
+}
+
+    .boutique-card::before,
+    .boutique-card::after {
+        content: '';
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-color: rgba(201,168,76,0.45);
+        border-style: solid;
+    }
+
+    .boutique-card::before {
+        top: -1px;
+        left: -1px;
+        border-width: 1px 0 0 1px;
+    }
+
+
+    .boutique-card::after {
+        bottom: -1px;
+        right: -1px;
+        border-width: 0 1px 1px 0;
+    }
+
+
+.card-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.56rem;
+    letter-spacing: 0.36em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+    .card-eyebrow::before,
+    .card-eyebrow::after {
+        content: '';
+        display: block;
+        width: 22px;
+        height: 1px;
+        background: var(--gold);
+        opacity:0.45;
+    }
+
+.card-city {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 600;
+    color:var(--white);
+    letter-spacing: 0.06em;
+    text-transform:uppercase;
+    line-height: 1.15;
+    margin-bottom: 4px;
+}
+
+
+.card-country {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 400;
+    color:var(--gold-light);
+    letter-spacing:0.12em;
+    margin-bottom:24px;
+}
+
+.card-sep{
+    width:36px;
+    height:1px;
+    background:rgba(201,168,76,0.25);
+    margin:0 auto 24px;
+}
+
+.card-details{
+    display: flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:32px;
+}
+
+
+.card-detail-row{
+    display:grid;
+    grid-template-columns: 76px 1fr;
+    gap:10px;
+    align-items: start;
+    text-align: left;
+
+}
+
+
+.card-detail-label{
+    font-family:var(--font-body);
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.55);
+    text-transform:uppercase;
+    padding-top: 2px;
+    white-space:nowrap;
+}
+
+
+.card-detail-value{
+    font-family:var(--font-body);
+    font-size:0.78rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing:0.03em;
+    line-height:1.65;
+}
+
+
+.card-detail-value a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color var(--transition);
+
+}
+
+
+.card-detail-value a:hover{
+    color:var(--gold-light);
+}
+
+/* ============================================================
+   HOMEPAGE — ENTER BOUTIQUE BUTTON
+   ============================================================ */
+.btn-enter-boutique {
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 15px 32px;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    position:relative;
+    overflow:hidden;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+    .btn-enter-boutique::before {
+    content:'';
+    position: absolute;
+    inset:0;
+    background:var(--gold);
+    transform:scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
+    z-index:0;
+    }
+
+    .btn-enter-boutique span,
+    .btn-enter-boutique i {
+        position: relative;
+        z-index: 1;
+        transition: color 0.4s ease, transform 0.3s ease;
+    }
+
+
+    .btn-enter-boutique:hover::before {
+        transform: scaleX(1);
+    }
+
+    .btn-enter-boutique:hover {
+        color: var(--white);
+        border-color: var(--gold);
+    }
+
+        .btn-enter-boutique:hover i {
+            transform: translateX(5px);
+        }
+
+/* ============================================================
+   HOMEPAGE — NAV HINTS
+   ============================================================ */
+
+.landing-nav-hints {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-top: 44px;
+    animation: landingFadeUp 1s ease 0.5s both;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.landing-nav-hint {
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    color: rgba(255,255,255,0.22);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+    .landing-nav-hint:hover {
+        color: var(--gold-light);
+    }
+
+.landing-nav-sep {
+    width: 1px;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   HOMEPAGE — ANIMATIONS
+   ============================================================ */
+
+@keyframes scrollDrop {
+    0% {
+        opacity: 0;
+        transform: scaleY(0);
+        transform-origin: top;
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes landingFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes landingFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   MOBILE MENU — SECTION TITLES
+   ============================================================ */
+
+
+.mobile-section-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+    font-weight: 700;
+    padding: 20px 0 6px;
+    text-transform: uppercase;
+    border-bottom: none;
+}
+
+/* ============================================================
+   BOUTIQUE PAGE — VIDEO HERO
+   ============================================================ */
+
+.boutique-video-hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow:hidden;
+    display: flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--green);
+}
+
+
+.boutique-video {
+    position: absolute;
+    inset: 0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0.45;
+
+}
+
+.boutique-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( to bottom, rgba(10,25,16,0.3) 0%, rgba(10,25,16,0.5) 60%, rgba(10,25,16,0.85) 100% );
+}
+
+
+/* Fallback when no video — shows placeholder */
+
+.boutique-video-placeholder {
+    position: absolute;
+    inset: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:12px;
+    background:var(--green);
+    z-index:0;
+}
+
+.boutique-video-placeholder i{
+    font-size: 3rem;
+    color: rgba(201,168,76,0.3);
+}
+
+.boutique-video-placeholder span{
+    font-family: var(--font-body);
+    font-size:0.65rem;
+    letter-spacing:0.22em;
+    color:rgba(201,168,76,0.4);
+    text-transform:uppercase;
+
+}
+
+
+.boutique-video-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:0 32px;
+    max-width: 1000px;
+
+}
+
+
+.boutique-video-eyebrow{
+    font-family:var(--font-body);
+    font-size:0.62rem;
+    letter-spacing:0.32em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:24px;
+}
+
+.boutique-video-h1{
+    font-family:var(--font-display);
+    font-size:clamp(2.8rem,7vw,6.5rem);
+    font-weight:600;
+    color:var(--white);
+    letter-spacing:0.04em;
+    line-height:1.05;
+    text-transform:uppercase;
+    margin:0 0 8px;
+}
+
+
+.boutique-video-h1 em{
+    display:block;
+    color:var(--gold-light);
+    font-style:italic;
+    font-weight:400;
+    font-size:0.75em;
+    letter-spacing:0.06em;
+
+}
+
+.boutique-video-line{
+    width:40px;
+    height:1px;
+    background: var(--gold);
+    margin:20px auto;
+    opacity:0.5;
+}
+
+.boutique-video-sub {
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    font-style: italic;
+    margin-bottom:36px;
+}
+
+
+.boutique-video-cta {
+    display: inline-block;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-family: var(--font-body);
+    font-size: 0.60rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+    .boutique-video-cta::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+        z-index: 0;
+    }
+
+    .boutique-video-cta span,
+    .boutique-video-cta i {
+        position: relative;
+        z-index: 1;
+    }
+
+    .boutique-video-cta:hover::before {
+        transform: scaleX(1);
+    }
+
+    .boutique-video-cta:hover {
+        color: var(--white);
+        border-color: var(--gold);
+    }
+
+
+    /* Scroll hint on video here */
+.boutique-video-scroll {
+    position: absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+}
+
+
+
+.boutique-video-scroll span {
+    font-size: 0.5rem;
+    letter-spacing: 0.24em;
+    color:rgba(255.255,255,0.25);
+    text-transform:uppercase;
+}
+
+
+.boutique-scroll-line {
+    width:1px;
+    height:38px;
+    background:linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+    animation:scrollDrop 2.2s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   BOUTIQUE PAGE — MARQUEE STRIP
+   ============================================================ */
+.boutique-marquee-wrap {
+    background: var(--gold);
+    overflow:hidden;
+    padding:14px 0;
+    white-space:nowrap;
+
+}
+
+.boutique-marquee {
+    display: inline-flex;
+    gap: 32px;
+    animation: marqueeScroll 20s linear infinite;
+    white-space: nowrap;
+}
+
+    .boutique-marquee span {
+        font-family: var(--font-body);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--green);
+        text-transform: uppercase;
+        flex-shrink: 0;
+    }
+
+.marquee-dot {
+    opacity: 0.5;
+}
+
+@keyframes marqueeScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ============================================================
+   BOUTIQUE PAGE — STORY SECTION
+   ============================================================ */
+.boutique-story {
+    background: var(--green);
+    padding: 100px 48px;
+    text-align: center;
+}
+
+.boutique-story-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto 32px;
+    letter-spacing: 0.02em;
+}
+
+.boutique-story-address {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   BOUTIQUE PAGE — COLLECTION SECTIONS (Men/Women)
+   ============================================================ */
+.boutique-collection-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+    background: var(--green);
+    border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+.bcs-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 72px;
+}
+
+.bcs-image {
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+}
+
+.bcs-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: rgba(201,168,76,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed rgba(201,168,76,0.2);
+}
+
+    .bcs-img-placeholder span {
+        font-family: var(--font-body);
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        color: rgba(201,168,76,0.4);
+        text-transform: uppercase;
+    }
+
+.bcs-tag {
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.bcs-num {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 600;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    margin-bottom: -20px;
+}
+
+.bcs-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+    .bcs-title em {
+        display: block;
+        color: var(--gold-light);
+        font-style: italic;
+        font-weight: 400;
+    }
+
+.bcs-desc {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+    max-width: 360px;
+}
+
+.bcs-cta {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 4px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+    .bcs-cta:hover {
+        color: var(--gold-light);
+        border-bottom-color: var(--gold-light);
+        letter-spacing: 0.28em;
+    }
+
+
+/* ============================================================
+   BOUTIQUE PAGE — COLLECTIONS GRID
+   ============================================================ */
+.boutique-collections-grid-section {
+    background: var(--off-white);
+    padding: 100px 0;
+    border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+.bcg-header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 0 48px;
+}
+
+.bcg-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.bcg-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    color: var(--green);
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+}
+
+    .bcg-title em {
+        color: var(--gold);
+        font-style: italic;
+    }
+
+.bcg-sub {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    color: var(--gray);
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   RESPONSIVE — HOMEPAGE & BOUTIQUE
+   ============================================================ */
+
+@media(max-width:1023px){
+    .boutique-collection-section {
+        grid-template-columns:1fr;
+        min-height:auto;
+    }
+    .bcs-content {
+        padding: 60px 32px;
+    }
+
+    .bcs-image {
+        min-height: 350px;
+    }
+
+    .bcs-reverse .bcs-left {
+        order: 2;
+    }
+
+    .bcs-reverse .bcs-right {
+        order: 1;
+    }
+
+    .boutique-story {
+        padding: 60px 24px;
+    }
+
+    .bcg-header {
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .home-screen-welcome .landing-welcome-h {
+        font-size: clamp(2.4rem, 10vw, 4rem);
+    }
+
+    .home-screen-card {
+        padding: 60px 16px 32px;
+        gap: 32px;
+    }
+
+    .boutique-video-h1 {
+        font-size: clamp(2rem, 10vw, 3.5rem);
+    }
+
+    .bcs-content {
+        padding: 48px 20px;
+    }
+
+    .bcs-num {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 599px) {
+    .home-screen-welcome .landing-welcome-h {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .card-city {
+        font-size: clamp(1.4rem, 8vw, 2.2rem);
+    }
+
+    .boutique-card {
+        padding: 32px 20px;
+        margin: 0 12px;
+        max-width: 100%;
+    }
+
+    .landing-brand-top h1 {
+        font-size: clamp(1rem, 5.5vw, 1.5rem);
+        letter-spacing: 0.2em;
+    }
+
+    .landing-bg-letters span {
+        font-size: 12rem;
+    }
+
+    .landing-nav-hints {
+        gap: 16px;
+        margin-top: 28px;
+    }
+
+    .card-detail-row {
+        grid-template-columns: 66px 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .boutique-card {
+        padding: 28px 16px;
+        margin: 0 10px;
+    }
+}
+
+@media (min-width: 768px) {
+    body.page-home main {
+        padding-top: 0 !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    body.page-home main {
+        padding-top: 0 !important;
+    }
+}
+
+
+/* ============================================================
+   BOUTIQUE PAGE — VIDEO SLIDER
+   ============================================================ */
+.bv-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.77,0,0.175,1);
+    z-index: 0;
+}
+
+.bv-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.bv-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    display: block;
+}
+
+.bv-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    backdrop-filter: blur(4px);
+}
+
+    .bv-arrow:hover {
+        background: var(--gold);
+        border-color: var(--gold);
+    }
+
+.bv-prev {
+    left: 24px;
+}
+
+.bv-next {
+    right: 24px;
+}
+
+.bv-dots {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 10px;
+}
+
+.bv-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+    .bv-dot.active {
+        background: var(--gold);
+        width: 24px;
+        border-radius: 4px;
+    }
+
+@media (max-width: 767px) {
+    .bv-arrow {
+        display: none;
+    }
+
+    .bv-dots {
+        bottom: 60px;
+    }
+}
+ 
+
+
+       
