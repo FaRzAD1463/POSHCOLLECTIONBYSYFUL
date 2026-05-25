@@ -17,25 +17,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             _email = email;
         }
 
-        public async Task<IActionResult> Boutique()
-        {
-            var vm = new HomeViewModel
-            {
-                FeaturedProducts = await _db.Products
-                    .Include(p => p.Category)
-                    .Where(p => p.IsFeatured)
-                    .Take(6)
-                    .ToListAsync(),
-                NewArrivals = await _db.Products
-                    .Include(p => p.Category)
-                    .Where(p => p.IsNew)
-                    .Take(4)
-                    .ToListAsync(),
-                Categories = await _db.Categories.ToListAsync()
-            };
-            return View(vm);
-        }
-
         public async Task<IActionResult> Index()
         {
             var vm = new HomeViewModel
@@ -52,11 +33,42 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                     .ToListAsync(),
                 Categories = await _db.Categories.ToListAsync()
             };
-
-            // Pass slider images to view
             ViewBag.SliderImages = await _db.SliderImages
                 .OrderBy(s => s.Order)
                 .ToListAsync();
+            return View(vm);
+        }
+
+        public async Task<IActionResult> Boutique()
+        {
+            var vm = new HomeViewModel
+            {
+                FeaturedProducts = await _db.Products
+                    .Include(p => p.Category)
+                    .Where(p => p.IsFeatured)
+                    .Take(6)
+                    .ToListAsync(),
+                NewArrivals = await _db.Products
+                    .Include(p => p.Category)
+                    .Where(p => p.IsNew)
+                    .Take(4)
+                    .ToListAsync(),
+                Categories = await _db.Categories.ToListAsync()
+            };
+
+            // Pass boutique media to view
+            ViewBag.BoutiqueVideos = await _db.BoutiqueMedia
+                .Where(m => m.Type == "video" && m.IsActive)
+                .OrderBy(m => m.Order)
+                .ToListAsync();
+
+            ViewBag.MenImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "men" && m.IsActive)
+                .FirstOrDefaultAsync();
+
+            ViewBag.WomenImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "women" && m.IsActive)
+                .FirstOrDefaultAsync();
 
             return View(vm);
         }
@@ -67,20 +79,17 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         public IActionResult Faq() => View();
         public IActionResult StoreLocator() => View();
 
-        // GET: /Home/Contact
         public IActionResult Contact()
         {
             return View(new ContactViewModel());
         }
 
-        // POST: /Home/Contact
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Contact(ContactViewModel vm)
         {
             if (!ModelState.IsValid)
                 return View(vm);
-
             try
             {
                 await _email.SendContactEmailAsync(
@@ -89,7 +98,6 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                     subject: vm.Subject,
                     message: vm.Message
                 );
-
                 TempData["ContactSuccess"] = "Your message has been sent! We'll get back to you soon.";
                 return RedirectToAction("Contact");
             }

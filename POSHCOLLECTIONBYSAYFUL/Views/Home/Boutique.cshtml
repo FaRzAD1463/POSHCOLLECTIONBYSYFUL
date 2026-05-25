@@ -1,24 +1,45 @@
 ﻿@model HomeViewModel
 @{
     ViewData["Title"] = "Boutique";
+    var boutiqueVideos = ViewBag.BoutiqueVideos as List<POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia>
+                         ?? new List<POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia>();
+    var menImage = ViewBag.MenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
+    var womenImage = ViewBag.WomenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
 }
 
-<!-- ══ VIDEO HERO ══ -->
+<!-- ══ VIDEO SLIDER HERO ══ -->
 <section class="boutique-video-hero">
 
-    <!-- VIDEO — replace src with your actual video file -->
-    <!-- Recommended size: 1920x1080px (16:9), MP4 format, under 15MB -->
-    <video class="boutique-video"
-           autoplay muted loop playsinline
-           poster="/images/hero/video-poster.jpg">
-        <!-- Upload your video to wwwroot/videos/ and update the src below -->
-        <source src="/videos/hero.mp4" type="video/mp4" />
-    </video>
+    <div class="bv-track" id="bvTrack">
+        @if (boutiqueVideos.Any())
+        {
+            @foreach (var v in boutiqueVideos)
+            {
+                <div class="bv-slide">
+                    <video class="bv-media" muted loop playsinline preload="metadata">
+                        <source src="@v.Url" type="video/mp4" />
+                    </video>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="bv-slide">
+                <div class="boutique-video-placeholder">
+                    <i class="fa fa-video"></i>
+                    <span>Upload videos from Admin → Boutique Media</span>
+                    <span style="font-size:0.52rem; opacity:0.5;">
+                        Recommended: 1920×1080px MP4, under 50MB
+                    </span>
+                </div>
+            </div>
+        }
+    </div>
 
-    <!-- Fallback dark overlay if no video -->
+    <!-- Dark overlay -->
     <div class="boutique-video-overlay"></div>
 
-    <!-- Hero text over video -->
+    <!-- Hero text -->
     <div class="boutique-video-content">
         <div class="boutique-video-eyebrow">Premium Collection · 2026</div>
         <h1 class="boutique-video-h1">
@@ -36,6 +57,18 @@
             <i class="fa fa-arrow-right"></i>
         </a>
     </div>
+
+    <!-- Arrows + dots only if multiple videos -->
+    @if (boutiqueVideos.Count > 1)
+    {
+        <button class="bv-arrow bv-prev" onclick="bvMove(-1)">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+        <button class="bv-arrow bv-next" onclick="bvMove(1)">
+            <i class="fa fa-chevron-right"></i>
+        </button>
+        <div class="bv-dots" id="bvDots"></div>
+    }
 
     <!-- Scroll hint -->
     <div class="boutique-video-scroll">
@@ -104,20 +137,34 @@
         </a>
     </div>
     <div class="bcs-image bcs-right">
-        <!-- Add a men's collection image here -->
-        <div class="bcs-img-placeholder">
-            <span>Men's Collection</span>
-        </div>
+        @if (menImage != null)
+        {
+            <img src="@menImage.Url" alt="Men's Collection"
+                 style="width:100%; height:100%; object-fit:cover;" />
+        }
+        else
+        {
+            <div class="bcs-img-placeholder">
+                <span>Upload from Admin → Boutique Media</span>
+            </div>
+        }
     </div>
 </section>
 
 <!-- ══ WOMEN SECTION ══ -->
 <section class="boutique-collection-section bcs-reverse">
     <div class="bcs-image bcs-left">
-        <!-- Add a women's collection image here -->
-        <div class="bcs-img-placeholder">
-            <span>Women's Collection</span>
-        </div>
+        @if (womenImage != null)
+        {
+            <img src="@womenImage.Url" alt="Women's Collection"
+                 style="width:100%; height:100%; object-fit:cover;" />
+        }
+        else
+        {
+            <div class="bcs-img-placeholder">
+                <span>Upload from Admin → Boutique Media</span>
+            </div>
+        }
     </div>
     <div class="bcs-content bcs-right">
         <div class="bcs-tag">2026 Season</div>
@@ -183,4 +230,3 @@
         </div>
     </section>
 }
-

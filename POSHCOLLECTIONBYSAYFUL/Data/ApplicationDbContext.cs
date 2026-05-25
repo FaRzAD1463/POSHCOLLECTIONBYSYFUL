@@ -20,6 +20,7 @@ namespace POSHCOLLECTIONBYSYFUL.Data
         public DbSet<DiscountCode> DiscountCodes { get; set; }
         public DbSet<SliderImage> SliderImages { get; set; }
 
+        public DbSet<BoutiqueMedia> BoutiqueMedia { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

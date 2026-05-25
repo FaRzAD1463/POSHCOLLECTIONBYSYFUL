@@ -1,0 +1,194 @@
+﻿@{
+    ViewData["Title"] = "Boutique Media";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    var videos = ViewBag.Videos as List<POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia>
+                 ?? new List<POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia>();
+    var menImg = ViewBag.MenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
+    var womenImg = ViewBag.WomenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
+}
+
+<p style="font-size:0.82rem; color:var(--gray); margin-bottom:32px;">
+    Manage hero videos and Men/Women section images for the Boutique page.
+</p>
+
+<!-- ══ SECTION IMAGES ══ -->
+<div class="admin-card" style="margin-bottom:32px;">
+    <h2 class="admin-card-title">Section Images</h2>
+    <p style="font-size:0.8rem; color:var(--gray); margin-bottom:24px;">
+        One image per section. Uploading a new image replaces the old one.
+        Recommended: 1200×800px JPG or WebP.
+    </p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+
+        <!-- MEN IMAGE -->
+        <div>
+            <h3 style="font-size:0.85rem; font-weight:700; margin-bottom:12px; color:var(--green);">
+                Men's Section Image
+            </h3>
+            @if (menImg != null)
+            {
+                <img src="@menImg.Url" alt="Men"
+                     style="width:100%; height:200px; object-fit:cover;
+                                    border:1px solid var(--gray-light); margin-bottom:12px;" />
+            }
+            else
+            {
+                <div style="width:100%; height:200px; background:var(--cream);
+                                    display:flex; align-items:center; justify-content:center;
+                                    border:1px dashed var(--gray-light); margin-bottom:12px;
+                                    font-size:0.75rem; color:var(--gray);">
+                    No image uploaded yet
+                </div>
+            }
+            <form asp-controller="AdminBoutique" asp-action="UploadImage"
+                  method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="type" value="men" />
+                <input type="file" name="file" accept="image/*"
+                       style="margin-bottom:8px; font-size:0.8rem;" required />
+                <button type="submit" class="btn-admin-primary" style="width:100%;">
+                    Upload Men's Image
+                </button>
+            </form>
+        </div>
+
+        <!-- WOMEN IMAGE -->
+        <div>
+            <h3 style="font-size:0.85rem; font-weight:700; margin-bottom:12px; color:var(--green);">
+                Women's Section Image
+            </h3>
+            @if (womenImg != null)
+            {
+                <img src="@womenImg.Url" alt="Women"
+                     style="width:100%; height:200px; object-fit:cover;
+                                    border:1px solid var(--gray-light); margin-bottom:12px;" />
+            }
+            else
+            {
+                <div style="width:100%; height:200px; background:var(--cream);
+                                    display:flex; align-items:center; justify-content:center;
+                                    border:1px dashed var(--gray-light); margin-bottom:12px;
+                                    font-size:0.75rem; color:var(--gray);">
+                    No image uploaded yet
+                </div>
+            }
+            <form asp-controller="AdminBoutique" asp-action="UploadImage"
+                  method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="type" value="women" />
+                <input type="file" name="file" accept="image/*"
+                       style="margin-bottom:8px; font-size:0.8rem;" required />
+                <button type="submit" class="btn-admin-primary" style="width:100%;">
+                    Upload Women's Image
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<!-- ══ VIDEOS ══ -->
+<div class="admin-card">
+    <h2 class="admin-card-title">Hero Videos</h2>
+    <p style="font-size:0.8rem; color:var(--gray); margin-bottom:24px;">
+        Videos appear as a slider on the Boutique page hero.
+        Recommended: MP4, 1920×1080px, under 50MB.
+    </p>
+
+    <!-- Upload new video -->
+    <form asp-controller="AdminBoutique" asp-action="UploadVideo"
+          method="post" enctype="multipart/form-data"
+          style="display:flex; gap:12px; align-items:flex-end; margin-bottom:32px;
+                 padding-bottom:24px; border-bottom:1px solid var(--gray-light);">
+        @Html.AntiForgeryToken()
+        <div style="flex:1;">
+            <label style="font-size:0.65rem; letter-spacing:0.12em; font-weight:700;
+                          color:var(--gray-dark); display:block; margin-bottom:6px;">
+                SELECT VIDEO FILE
+            </label>
+            <input type="file" name="file" accept="video/mp4,video/webm,.mov"
+                   style="font-size:0.82rem;" required />
+        </div>
+        <button type="submit" class="btn-admin-primary">
+            <i class="fa fa-upload"></i> Upload Video
+        </button>
+    </form>
+
+    <!-- Video list -->
+    @if (!videos.Any())
+    {
+        <div style="text-align:center; padding:40px; color:var(--gray);
+                            font-size:0.82rem; border:1px dashed var(--gray-light);">
+            <i class="fa fa-video" style="font-size:2rem; margin-bottom:12px; display:block;"></i>
+            No videos uploaded yet. Upload your first video above.
+        </div>
+    }
+    else
+    {
+        <div style="display:flex; flex-direction:column; gap:16px;">
+            @foreach (var v in videos)
+            {
+                <div style="display:grid; grid-template-columns:200px 1fr auto;
+                                            gap:16px; align-items:center; padding:16px;
+                                            border:1px solid var(--gray-light); background:var(--off-white);">
+
+                    <!-- Video preview -->
+                    <video src="@v.Url"
+                           style="width:100%; height:110px; object-fit:cover; background:#000;"
+                           muted preload="metadata">
+                    </video>
+
+                    <!-- Info -->
+                    <div>
+                        <p style="font-size:0.75rem; font-weight:700; color:var(--green); margin-bottom:4px;">
+                            Video #@v.Order
+                        </p>
+                        <p style="font-size:0.7rem; color:var(--gray); word-break:break-all;">
+                            @v.Url
+                        </p>
+                        <p style="font-size:0.68rem; color:var(--gray); margin-top:4px;">
+                            Uploaded: @v.UploadedAt.ToString("dd MMM yyyy")
+                        </p>
+                        <span style="display:inline-block; margin-top:6px;
+                                                     padding:3px 10px; font-size:0.6rem; font-weight:700;
+                                                     letter-spacing:0.1em; border-radius:20px;
+                                                     background:@(v.IsActive ? "#d4edda" : "#f8d7da");
+                                                     color:@(v.IsActive ? "#155724" : "#721c24");">
+                            @(v.IsActive ? "ACTIVE" : "HIDDEN")
+                        </span>
+                    </div>
+
+                    <!-- Actions -->
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <form asp-controller="AdminBoutique" asp-action="ToggleVideo"
+                              method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@v.Id" />
+                            <button type="submit"
+                                    style="width:100%; padding:8px 16px; font-size:0.68rem;
+                                                           font-weight:700; letter-spacing:0.1em;
+                                                           border:1px solid var(--green); background:transparent;
+                                                           color:var(--green); cursor:pointer;">
+                                @(v.IsActive ? "HIDE" : "SHOW")
+                            </button>
+                        </form>
+                        <form asp-controller="AdminBoutique" asp-action="DeleteVideo"
+                              method="post"
+                              onsubmit="return confirm('Delete this video permanently?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@v.Id" />
+                            <button type="submit"
+                                    style="width:100%; padding:8px 16px; font-size:0.68rem;
+                                                           font-weight:700; letter-spacing:0.1em;
+                                                           border:1px solid #c0392b; background:transparent;
+                                                           color:#c0392b; cursor:pointer;">
+                                DELETE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
