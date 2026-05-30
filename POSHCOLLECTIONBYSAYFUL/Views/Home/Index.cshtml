@@ -2,25 +2,20 @@
     ViewData["Title"] = "Home";
 }
 
-!-- ══════════════════════════════════════
-     SCREEN 1 — WELCOME (full viewport)
-     ══════════════════════════════════════ -->
-
 <div class="home-screen home-screen-welcome">
 
-    <!-- Decorative bg letters -->
-    <div class="landing-bg-letters">
-        <span>PC</span>
+    <!-- Logo Badge — like Prem's Collections -->
+    <!-- Logo Badge -->
+    <div class="home-badge">
+        <span class="home-badge-top">POSH COLLECTION</span>
+        <span class="home-badge-divider">·</span>
+        <span class="home-badge-by">by</span>
+        <span class="home-badge-divider">·</span>
+        <span class="home-badge-name">SYFUL</span>
     </div>
+    
 
-    <!-- Brand name -->
-    <div class="landing-brand-top">
-        <h1>POSH <span>COLLECTIONS</span></h1>
-        <div class="landing-brand-sub">Luxury Fashion &nbsp;&middot;&nbsp; Est. 2024</div>
-        <div class="landing-gold-line"></div>
-    </div>
-
-    <!-- Welcome tagline — takes centre stage -->
+    <!-- Welcome tagline -->
     <div class="landing-welcome">
         <h2 class="landing-welcome-h">
             WHERE ELEGANCE
@@ -31,8 +26,9 @@
         </p>
     </div>
 
-    <!-- Explore arrow — scrolls to screen 2 -->
-    <a class="home-explore-arrow" href="#boutique-card-section" onclick="document.getElementById('boutique-card-section').scrollIntoView({behavior:'smooth'}); return false;">
+    <!-- Explore arrow -->
+    <a class="home-explore-arrow" href="#boutique-card-section"
+       onclick="document.getElementById('boutique-card-section').scrollIntoView({behavior:'smooth'}); return false;">
         <span>EXPLORE</span>
         <div class="home-explore-line"></div>
         <i class="fa fa-chevron-down"></i>
@@ -40,19 +36,13 @@
 
 </div>
 
-<!-- ══════════════════════════════════════
-     SCREEN 2 — BOUTIQUE CARD (full viewport)
-     ══════════════════════════════════════ -->
+<!-- SCREEN 2 — BOUTIQUE CARD -->
 <div class="home-screen home-screen-card" id="boutique-card-section">
-
-    <!-- Boutique card -->
     <div class="boutique-card">
-
         <div class="card-eyebrow">The Boutique</div>
         <div class="card-city">BANASREE, DHAKA</div>
         <div class="card-country">Bangladesh</div>
         <div class="card-sep"></div>
-
         <div class="card-details">
             <div class="card-detail-row">
                 <span class="card-detail-label">Address</span>
@@ -76,7 +66,6 @@
                 <span class="card-detail-value">Cash on Delivery &nbsp;&middot;&nbsp; All Dhaka</span>
             </div>
         </div>
-
         <a asp-area=""
            asp-controller="Home"
            asp-action="Boutique"
@@ -84,9 +73,5 @@
             <span>Enter Boutique</span>
             <i class="fa fa-arrow-right"></i>
         </a>
-
     </div>
-
-    
-
 </div>

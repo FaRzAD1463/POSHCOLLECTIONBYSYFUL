@@ -309,20 +309,7 @@ main {
     padding-top: calc(var(--nav-height) + 40px);
 }
 
-/* Homepage — no padding needed, full screen */
-body.page-home main {
-    padding-top: 0;
-}
 
-body.page-home.footer.footer-grid { display: none; }
-body.page-home.footer{
-    margin-top:0;
-    padding: 0;
-}
-
-body.page-home.footer-bottom{
-    border-top:1px solid rgba(255,255,255,0.00);
-}
 
 /* ============================================================
    BUTTONS
@@ -4109,32 +4096,37 @@ body.page-home.footer-bottom{
 /* ============================================================
    HOMEPAGE — PADDING & NAVBAR FIXES
    ============================================================ */
-/* Homepage - no padding needed, full screen  */
-body.page-home main{
-    padding-top: 0!important;
+
+body.page-home main {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    background: var(--green);
 }
 
-/* Hide navbar completely on homepage */
-body.page-home.navbar,
-body.page-home.nav-top,
-body.page-home.mobile-menu,
-body.page-home.overlay-bg {
-    display: none !important;
+body.page-home {
+    background: var(--green);
 }
 
-/* Footer on homepage - only copyright bar */
-body.page-home.footer.footer-grid{
-    display: none;
-}
+    body.page-home .navbar,
+    body.page-home .nav-top,
+    body.page-home .mobile-menu,
+    body.page-home .overlay-bg {
+        display: none !important;
+    }
 
-body.page-home.footer{
-    margin-top:0;
-    padding:0;
-}
+    body.page-home .footer .footer-grid {
+        display: none;
+    }
 
-body.page-home.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
-}
+    body.page-home .footer {
+        margin-top: 0;
+        padding: 0;
+    }
+
+    body.page-home .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
 
 /* ============================================================
    HOMEPAGE — TWO SCREEN LAYOUT
@@ -4149,35 +4141,40 @@ body.page-home.footer-bottom {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-
 }
 
-/* gold glow on welocme screen */
-.home-screen-welcome::before {
-    content: '';
-    position: absolute;
-    top: -10%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120%;
-    height: 70%;
-    background: radial-gradient(ellipse at centre, rgba(201,168,76,0.18) 0%, transparent 70%);
-    pointer-events: none;
-    z-index:0;
+.home-screen-welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    
 }
 
-/* Welcome content centred */
-.home-screen-welcome.landing-welcome {
-    margin-bottom: 0;
-    margin-top:0;
-}
+    .home-screen-welcome::before {
+        content: '';
+        position: absolute;
+        top: -10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120%;
+        height: 70%;
+        background: radial-gradient(ellipse at center, rgba(201,168,76,0.10) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+    }
 
-.home-screen-welcome.landing-welcome-h {
-    font-size: clamp(3.5rem, 8vw, 7rem);
+    .home-screen-welcome .landing-welcome {
+        margin-bottom: 0;
+        margin-top: 0;
+    }
 
-}
+    .home-screen-welcome .landing-welcome-h {
+        font-size: clamp(4rem, 10vw, 8rem);
+    }
 
-/* Explore arrow - absolute at bottom, independent of content */
 .home-explore-arrow {
     position: absolute;
     bottom: 36px;
@@ -4194,11 +4191,11 @@ body.page-home.footer-bottom {
     transition: opacity 0.3s ease;
 }
 
-.home-explore-arrow:hover {
-            opacity: 0.7;
+    .home-explore-arrow:hover {
+        opacity: 0.7;
     }
 
-.home-explore-arrow span {
+    .home-explore-arrow span {
         font-family: var(--font-body);
         font-size: 0.55rem;
         letter-spacing: 0.28em;
@@ -4209,29 +4206,29 @@ body.page-home.footer-bottom {
 .home-explore-line {
     width: 1px;
     height: 32px;
-    background: linear-gradient(to bottom, rgba(201,168,76,0.5),transparent);
+    background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
 }
 
-.home-expore-arrow i {
+.home-explore-arrow i {
     color: var(--gold);
     font-size: 0.75rem;
     animation: bounceDown 1.8s ease-in-out infinite;
 }
 
-@keyframes bounceDown{
+@keyframes bounceDown {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(5px);
     }
 }
 
-/* Card Screen */
 .home-screen-card {
     justify-content: center;
     gap: 48px;
-    padding: 80px 24px 40px;
+    padding: 0px 24px 40px;
 }
 
     .home-screen-card::before {
@@ -4242,97 +4239,106 @@ body.page-home.footer-bottom {
         pointer-events: none;
     }
 
-    /* Keep all home-screen children above pseudo elements */
-.home-screen.landing-bg-letters,
-.home-screen.landing-brand-top,
-.home-screen.landing-welcome,
-.home-screen.landing-nav-honts,
-.home-screen.boutique-card {
+.home-screen .landing-bg-letters,
+.home-screen .landing-brand-top,
+.home-screen .landing-welcome,
+.home-screen .landing-nav-hints,
+.home-screen .boutique-card {
     position: relative;
     z-index: 2;
+    flex-shrink: 0;
 }
-
 /* ============================================================
-   HOMEPAGE — DECORATIVE ELEMENTS
+   HOMEPAGE — LOGO BADGE
    ============================================================ */
-
-.landing-bg-letters {
-    position: absolute;
-    inset: 0;
+.home-badge {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 28px;
+    animation: landingFadeDown 1s ease both;
     display: flex;
     align-items: center;
     justify-content: center;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-}
-    .landing-bg-letters span {
-        font-family: var(--font-display);
-        font-size: clamp(18rem,40vw,42rem);
-        font-weight: 600;
-        color: rgba(201,168,76,0.03);
-        letter-spacing: -0.08em;
-        line-height:1;
-    }
-
-/* ============================================================
-   HOMEPAGE — BRAND TOP
-   ============================================================ */
-.landing-brand-top {
-    position: relative;
-    z-index:2;
-    text-align: center;
-    margin-bottom: 24px;
-    animation: landingFadeDown 1s ease both;
+    gap: 12px;
 }
 
-    .landing-brand-top h1 {
-        font-family: var(--font-display);
-        font-size: clamp(1.3rem, 3.5vw, 2.2 rem);
-        font-weight: 400;
-        color: var(--white);
-        letter-spacing:0.38em;
-        text-transform: uppercase;
-        line-height:1;
-        margin:0;
-    }
-
-    .landing-brand-top h1 span{
-        color: var(--gold-light);
-    }
-
-.landing-brand-sub {
-    font-family: var(--font-body);
-    font-size: 0.58rem;
-    letter-spacing: 0.3em;
-    color: rgba(255,255,255,0.28);
+.home-badge-top {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--white);
     text-transform: uppercase;
-    margin-top: 10px;
 }
 
-.landing-gold-line{
-    width: 48px;
+.home-badge-divider {
+    color: var(--gold);
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+.home-badge-by {
+    font-family: var(--font-display);
+    font-size: clamp(0.85rem, 2vw, 1.2rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+}
+
+.home-badge-name {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+/* Thin gold line under badge */
+.home-badge::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
     height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold),transparent);
-    margin:14px auto 0;
-
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
 }
+
+@media (max-width: 599px) {
+    .home-badge {
+        gap: 8px;
+    }
+
+    .home-badge-top,
+    .home-badge-name {
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+    }
+
+    .home-badge-by {
+        font-size: 0.75rem;
+    }
+}
+
 
 /* ============================================================
    HOMEPAGE — WELCOME TAGLINE
    ============================================================ */
-.landing-welcome{
+.landing-welcome {
     position: relative;
-    z-index:2;
-    text-align:center;
-    margin-bottom:0;
-    animation:landingFadeUp 1s eae 0.1s both;
-    padding:0.24px;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 0;
+    animation: landingFadeUp 1s ease 0.1s both;
+    padding: 0 24px;
 }
 
 .landing-welcome-h {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem,5.5vw,5rem);
+    font-size: clamp(2.2rem, 5.5vw, 5rem);
     font-weight: 600;
     color: var(--white);
     letter-spacing: 0.04em;
@@ -4344,12 +4350,10 @@ body.page-home.footer-bottom {
     .landing-welcome-h em {
         color: var(--gold-light);
         font-style: italic;
-        font-weight:400;
-        display:block;
-        font-size:0.85em;
+        font-weight: 400;
+        display: block;
+        font-size: 0.85em;
     }
-
-
 
 .landing-welcome-sub {
     font-family: var(--font-body);
@@ -4357,10 +4361,10 @@ body.page-home.footer-bottom {
     color: rgba(255,255,255,0.38);
     letter-spacing: 0.12em;
     font-style: italic;
-    margin-bottom:0;
+    margin-bottom: 0;
 }
 
-.landing-welcome-line{
+.landing-welcome-line {
     display: none;
 }
 
@@ -4371,11 +4375,11 @@ body.page-home.footer-bottom {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 520px;
+    max-width: 780px;
     padding: 44px 40px;
     background: rgba(15,35,22,0.72);
     border: 1px solid rgba(201,168,76,0.28);
-    box-shadow: 0 0 0 1px rgba(201,168,76,0.05), 0 32px 80px rgba(0,0,0,0.4), inset 0.1px 0 rgba(201,168,76,0.1);
+    box-shadow: 0 0 0 1px rgba(201,168,76,0.05), 0 32px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(201,168,76,0.1);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     text-align: center;
@@ -4398,13 +4402,11 @@ body.page-home.footer-bottom {
         border-width: 1px 0 0 1px;
     }
 
-
     .boutique-card::after {
         bottom: -1px;
         right: -1px;
         border-width: 0 1px 1px 0;
     }
-
 
 .card-eyebrow {
     font-family: var(--font-body);
@@ -4426,93 +4428,85 @@ body.page-home.footer-bottom {
         width: 22px;
         height: 1px;
         background: var(--gold);
-        opacity:0.45;
+        opacity: 0.45;
     }
 
 .card-city {
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 5vw, 3.2rem);
     font-weight: 600;
-    color:var(--white);
+    color: var(--white);
     letter-spacing: 0.06em;
-    text-transform:uppercase;
+    text-transform: uppercase;
     line-height: 1.15;
     margin-bottom: 4px;
 }
-
 
 .card-country {
     font-family: var(--font-display);
     font-size: 1rem;
     font-style: italic;
     font-weight: 400;
-    color:var(--gold-light);
-    letter-spacing:0.12em;
-    margin-bottom:24px;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    margin-bottom: 24px;
 }
 
-.card-sep{
-    width:36px;
-    height:1px;
-    background:rgba(201,168,76,0.25);
-    margin:0 auto 24px;
+.card-sep {
+    width: 36px;
+    height: 1px;
+    background: rgba(201,168,76,0.25);
+    margin: 0 auto 24px;
 }
 
-.card-details{
+.card-details {
     display: flex;
-    flex-direction:column;
-    gap:12px;
-    margin-bottom:32px;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
 }
 
-
-.card-detail-row{
-    display:grid;
+.card-detail-row {
+    display: grid;
     grid-template-columns: 76px 1fr;
-    gap:10px;
+    gap: 10px;
     align-items: start;
     text-align: left;
-
 }
 
-
-.card-detail-label{
-    font-family:var(--font-body);
+.card-detail-label {
+    font-family: var(--font-body);
     font-size: 0.52rem;
     letter-spacing: 0.2em;
     color: rgba(201,168,76,0.55);
-    text-transform:uppercase;
+    text-transform: uppercase;
     padding-top: 2px;
-    white-space:nowrap;
+    white-space: nowrap;
 }
 
-
-.card-detail-value{
-    font-family:var(--font-body);
-    font-size:0.78rem;
+.card-detail-value {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
     color: rgba(255,255,255,0.6);
-    letter-spacing:0.03em;
-    line-height:1.65;
+    letter-spacing: 0.03em;
+    line-height: 1.65;
 }
 
+    .card-detail-value a {
+        color: rgba(255,255,255,0.6);
+        text-decoration: none;
+        transition: color var(--transition);
+    }
 
-.card-detail-value a {
-    color: rgba(255,255,255,0.6);
-    text-decoration: none;
-    transition: color var(--transition);
-
-}
-
-
-.card-detail-value a:hover{
-    color:var(--gold-light);
-}
+        .card-detail-value a:hover {
+            color: var(--gold-light);
+        }
 
 /* ============================================================
    HOMEPAGE — ENTER BOUTIQUE BUTTON
    ============================================================ */
 .btn-enter-boutique {
-    display: inline-block;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
@@ -4527,43 +4521,42 @@ body.page-home.footer-bottom {
     letter-spacing: 0.3em;
     text-transform: uppercase;
     text-decoration: none;
-    position:relative;
-    overflow:hidden;
+    position: relative;
+    overflow: hidden;
     transition: all 0.4s ease;
     cursor: pointer;
 }
 
-    .btn-enter-boutique::before {
-    content:'';
+.btn-enter-boutique::before {
+    content: '';
     position: absolute;
-    inset:0;
-    background:var(--gold);
-    transform:scaleX(0);
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
-    z-index:0;
+    z-index: 0;
+}
+
+.btn-enter-boutique span,
+.btn-enter-boutique i {
+    position: relative;
+    z-index: 1;
+    transition: color 0.4s ease, transform 0.3s ease;
+}
+
+.btn-enter-boutique:hover::before {
+    transform: scaleX(1);
+}
+
+.btn-enter-boutique:hover {
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+    .btn-enter-boutique:hover i {
+        transform: translateX(5px);
     }
-
-    .btn-enter-boutique span,
-    .btn-enter-boutique i {
-        position: relative;
-        z-index: 1;
-        transition: color 0.4s ease, transform 0.3s ease;
-    }
-
-
-    .btn-enter-boutique:hover::before {
-        transform: scaleX(1);
-    }
-
-    .btn-enter-boutique:hover {
-        color: var(--white);
-        border-color: var(--gold);
-    }
-
-        .btn-enter-boutique:hover i {
-            transform: translateX(5px);
-        }
 
 /* ============================================================
    HOMEPAGE — NAV HINTS
@@ -5172,7 +5165,7 @@ body.page-home.footer-bottom {
     }
 
     .card-detail-row {
-        grid-template-columns: 66px 1fr;
+        grid-template-columns: 100px 1fr;
     }
 }
 
