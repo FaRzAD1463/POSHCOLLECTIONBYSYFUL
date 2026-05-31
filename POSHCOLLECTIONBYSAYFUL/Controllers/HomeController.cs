@@ -70,6 +70,11 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 .Where(m => m.Type == "women" && m.IsActive)
                 .FirstOrDefaultAsync();
 
+
+            ViewBag.NewArrivalsImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "newarrivals" && m.IsActive)
+                .FirstOrDefaultAsync();
+
             return View(vm);
         }
 

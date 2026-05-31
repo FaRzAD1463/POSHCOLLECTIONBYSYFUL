@@ -34,9 +34,14 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 .Where(m => m.Type == "women")
                 .FirstOrDefaultAsync();
 
+            var newArrivalsimage = await _db.BoutiqueMedia
+                .Where(m =>m.Type == "newarrivals")
+                .FirstOrDefaultAsync();
+
             ViewBag.Videos = videos;
             ViewBag.MenImage = menImage;
             ViewBag.WomenImage = womenImage;
+            ViewBag.NewArrivalsImage = newArrivalsimage;
 
             return View("~/Views/Admin/AdminBoutique/Index.cshtml");
         }
@@ -98,7 +103,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         public async Task<IActionResult> UploadImage(IFormFile file, string type)
         {
             if (file == null || file.Length == 0 ||
-                (type != "men" && type != "women"))
+                (type != "men" && type != "women" && type !="newarrivals"))
             {
                 TempData["Error"] = "Invalid request.";
                 return RedirectToAction("Index");
@@ -142,7 +147,8 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             });
 
             await _db.SaveChangesAsync();
-            TempData["Success"] = $"{(type == "men" ? "Men's" : "Women's")} image updated.";
+            string label = type == "men" ? "Men's" : type == "women" ? "Women's" : "New Arrivals";
+            TempData["Success"] = $"{label} image updated.";
             return RedirectToAction("Index");
         }
 

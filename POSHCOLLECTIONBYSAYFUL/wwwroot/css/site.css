@@ -4661,8 +4661,8 @@ body.page-home {
 
 .boutique-video-hero {
     position: relative;
-    height: 100vh;
-    min-height: 600px;
+    height: 70vh;
+    min-height: 400px;
     overflow:hidden;
     display: flex;
     align-items:center;
@@ -4852,6 +4852,35 @@ body.page-home {
 }
 
 
+/* Boutique - text below video */
+.boutique-below-video {
+    background: var(--green);
+    text-align: center;
+    padding: 60px 32px 80px;
+}
+
+.boutique-below-video .boutique-video-eyebrow {
+    margin-bottom: 20px;
+}
+
+.boutique-below-video .boutique-video-h1 {
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    margin-bottom: 0;
+
+}
+
+
+.boutique-belwo-video .boutique-video-line {
+    margin: 20px auto;
+}
+
+
+.boutique-below-video .boutique-video-sub {
+    margin-bottom: 32px;
+}
+
+
+
 /* ============================================================
    BOUTIQUE PAGE — MARQUEE STRIP
    ============================================================ */
@@ -5031,52 +5060,191 @@ body.page-home {
         letter-spacing: 0.28em;
     }
 
-
 /* ============================================================
-   BOUTIQUE PAGE — COLLECTIONS GRID
+   BOUTIQUE PAGE — CATEGORY GRID
    ============================================================ */
-.boutique-collections-grid-section {
+.bcg-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.bcg-cat-card {
+    position: relative;
+    height: 80vh;
+    min-height: 500px;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+}
+
+    .bcg-cat-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transition: transform 0.8s ease;
+        display: block;
+    }
+
+    .bcg-cat-card:hover img {
+        transform: scale(1.06);
+    }
+
+.bcg-cat-placeholder {
+    position: absolute;
+    inset: 0;
+    background: var(--green-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bcg-cat-new {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+}
+
+    .bcg-cat-new i {
+        font-size: 3rem;
+        color: rgba(201,168,76,0.3);
+    }
+
+.bcg-cat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( to top, rgba(10,25,16,0.85) 0%, rgba(10,25,16,0.2) 40%, transparent 70% );
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 40px 36px;
+    transition: background 0.4s ease;
+    z-index: 2;
+}
+
+.bcg-cat-card:hover .bcg-cat-overlay {
+    background: linear-gradient( to top, rgba(10,25,16,0.92) 0%, rgba(10,25,16,0.3) 50%, transparent 70% );
+}
+
+.bcg-cat-num {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.bcg-cat-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    display: block;
+    transition: letter-spacing 0.3s ease;
+}
+
+.bcg-cat-card:hover .bcg-cat-name {
+    letter-spacing: 0.08em;
+}
+
+/* View all button section */
+.boutique-collections-grid-section > div:last-child {
     background: var(--off-white);
-    padding: 100px 0;
-    border-top: 1px solid rgba(201,168,76,0.1);
+    margin-top: 0 !important;
+    padding: 48px 24px 60px !important;
+}
+
+/* ── Tablet (768px–1023px) ── */
+@media (max-width: 1023px) {
+    .bcg-cat-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bcg-cat-card {
+        height: 50vh;
+        min-height: 320px;
+    }
+
+        .bcg-cat-card:last-child {
+            grid-column: span 2;
+            height: 45vh;
+        }
+
+    .bcg-cat-overlay {
+        padding: 28px 24px;
+    }
+}
+
+ /* ── Mobile (max 767px) ── */
+@media (max-width: 767px) {
+    .bcg-cat-grid
+
+{
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.bcg-cat-card {
+    height: 70vh;
+    min-height: 380px;
+}
+
+    .bcg-cat-card:last-child {
+        grid-column: span 1;
+        height: 70vh;
+    }
+
+.bcg-cat-overlay {
+    padding: 24px 20px;
+}
+
+.bcg-cat-name {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+}
+
+.boutique-collections-grid-section {
+    padding: 60px 0 0;
 }
 
 .bcg-header {
-    text-align: center;
-    margin-bottom: 60px;
-    padding: 0 48px;
+    padding: 0 20px;
+    margin-bottom: 40px;
 }
 
-.bcg-eyebrow {
-    font-family: var(--font-body);
-    font-size: 0.6rem;
-    letter-spacing: 0.28em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 12px;
+.boutique-collections-grid-section > div:last-child {
+    padding: 36px 20px 48px !important;
 }
 
-.bcg-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    font-weight: 400;
-    color: var(--green);
-    letter-spacing: 0.06em;
-    margin-bottom: 12px;
 }
 
-    .bcg-title em {
-        color: var(--gold);
-        font-style: italic;
+/* ── Small Mobile (max 480px) ── */
+@media (max-width: 480px) {
+    .bcg-cat-card {
+        height: 65vh;
+        min-height: 320px;
     }
 
-.bcg-sub {
-    font-family: var(--font-body);
-    font-size: 0.6rem;
-    letter-spacing: 0.22em;
-    color: var(--gray);
-    text-transform: uppercase;
+        .bcg-cat-card:last-child {
+            height: 65vh;
+        }
+
+    .bcg-cat-name {
+        font-size: clamp(1.4rem, 7vw, 1.8rem);
+    }
+
+    .bcg-cat-overlay {
+        padding: 20px 16px;
+    }
 }
+
+
 
 /* ============================================================
    RESPONSIVE — HOMEPAGE & BOUTIQUE
