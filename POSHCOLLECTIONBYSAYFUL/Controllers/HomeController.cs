@@ -26,16 +26,20 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                     .Where(p => p.IsFeatured)
                     .Take(4)
                     .ToListAsync(),
+
                 NewArrivals = await _db.Products
                     .Include(p => p.Category)
                     .Where(p => p.IsNew)
                     .Take(8)
                     .ToListAsync(),
+
                 Categories = await _db.Categories.ToListAsync()
             };
+
             ViewBag.SliderImages = await _db.SliderImages
                 .OrderBy(s => s.Order)
                 .ToListAsync();
+
             return View(vm);
         }
 
@@ -48,20 +52,23 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                     .Where(p => p.IsFeatured)
                     .Take(6)
                     .ToListAsync(),
+
                 NewArrivals = await _db.Products
                     .Include(p => p.Category)
                     .Where(p => p.IsNew)
                     .Take(4)
                     .ToListAsync(),
+
                 Categories = await _db.Categories.ToListAsync()
             };
 
-            // Pass boutique media to view
+            // Boutique Videos
             ViewBag.BoutiqueVideos = await _db.BoutiqueMedia
                 .Where(m => m.Type == "video" && m.IsActive)
                 .OrderBy(m => m.Order)
                 .ToListAsync();
 
+            // Main Section Images
             ViewBag.MenImage = await _db.BoutiqueMedia
                 .Where(m => m.Type == "men" && m.IsActive)
                 .FirstOrDefaultAsync();
@@ -70,18 +77,34 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 .Where(m => m.Type == "women" && m.IsActive)
                 .FirstOrDefaultAsync();
 
-
             ViewBag.NewArrivalsImage = await _db.BoutiqueMedia
                 .Where(m => m.Type == "newarrivals" && m.IsActive)
+                .FirstOrDefaultAsync();
+
+            // Grid Images
+            ViewBag.GridMenImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "grid-men" && m.IsActive)
+                .FirstOrDefaultAsync();
+
+            ViewBag.GridWomenImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "grid-women" && m.IsActive)
+                .FirstOrDefaultAsync();
+
+            ViewBag.GridNewArrivalsImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "grid-newarrivals" && m.IsActive)
                 .FirstOrDefaultAsync();
 
             return View(vm);
         }
 
         public IActionResult About() => View();
+
         public IActionResult SizeGuide() => View();
+
         public IActionResult ShippingReturns() => View();
+
         public IActionResult Faq() => View();
+
         public IActionResult StoreLocator() => View();
 
         public IActionResult PrivacyPolicy() => View();
@@ -97,6 +120,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         {
             if (!ModelState.IsValid)
                 return View(vm);
+
             try
             {
                 await _email.SendContactEmailAsync(
@@ -105,14 +129,19 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                     subject: vm.Subject,
                     message: vm.Message
                 );
-                TempData["ContactSuccess"] = "Your message has been sent! We'll get back to you soon.";
+
+                TempData["ContactSuccess"] =
+                    "Your message has been sent! We'll get back to you soon.";
+
                 return RedirectToAction("Contact");
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Contact email failed: {ex.Message}");
+
                 ModelState.AddModelError("",
                     "Failed to send message. Please try again or WhatsApp us directly.");
+
                 return View(vm);
             }
         }

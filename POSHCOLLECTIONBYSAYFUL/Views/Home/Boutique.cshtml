@@ -8,6 +8,11 @@
     var menImage = ViewBag.MenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
     var womenImage = ViewBag.WomenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
     var newArrivalsImage = ViewBag.NewArrivalsImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
+
+    // GRID IMAGES
+    var gridMenImage = ViewBag.GridMenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
+    var gridWomenImage = ViewBag.GridWomenImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
+    var gridNewArrivalsImage = ViewBag.GridNewArrivalsImage as POSHCOLLECTIONBYSYFUL.Models.BoutiqueMedia;
 }
 
 <!-- ═════════════════ VIDEO HERO ═════════════════ -->
@@ -255,9 +260,9 @@
            asp-route-category="men"
            class="bcg-cat-card">
 
-            @if (menImage != null)
+            @if (gridMenImage != null)
             {
-                <img src="@menImage.Url" alt="Menswear" />
+                <img src="@gridMenImage.Url" alt="Menswear" />
             }
             else
             {
@@ -277,9 +282,9 @@
            asp-route-category="women"
            class="bcg-cat-card">
 
-            @if (womenImage != null)
+            @if (gridWomenImage != null)
             {
-                <img src="@womenImage.Url" alt="Womenswear" />
+                <img src="@gridWomenImage.Url" alt="Womenswear" />
             }
             else
             {
@@ -293,15 +298,15 @@
 
         </a>
 
-        <!-- NEW ARRIVALS (UPDATED) -->
+        <!-- NEW ARRIVALS -->
         <a asp-controller="Product"
            asp-action="Index"
            asp-route-isNew="true"
            class="bcg-cat-card">
 
-            @if (newArrivalsImage != null)
+            @if (gridNewArrivalsImage != null)
             {
-                <img src="@newArrivalsImage.Url" alt="New Arrivals" />
+                <img src="@gridNewArrivalsImage.Url" alt="New Arrivals" />
             }
             else
             {

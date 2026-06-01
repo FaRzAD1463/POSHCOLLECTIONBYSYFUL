@@ -35,13 +35,31 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
                 .FirstOrDefaultAsync();
 
             var newArrivalsimage = await _db.BoutiqueMedia
-                .Where(m =>m.Type == "newarrivals")
+                .Where(m => m.Type == "newarrivals")
+                .FirstOrDefaultAsync();
+
+            // GRID IMAGES
+            var gridMenImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "grid-men")
+                .FirstOrDefaultAsync();
+
+            var gridWomenImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "grid-women")
+                .FirstOrDefaultAsync();
+
+            var gridNewArrivalsImage = await _db.BoutiqueMedia
+                .Where(m => m.Type == "grid-newarrivals")
                 .FirstOrDefaultAsync();
 
             ViewBag.Videos = videos;
             ViewBag.MenImage = menImage;
             ViewBag.WomenImage = womenImage;
             ViewBag.NewArrivalsImage = newArrivalsimage;
+
+            // GRID VIEWBAGS
+            ViewBag.GridMenImage = gridMenImage;
+            ViewBag.GridWomenImage = gridWomenImage;
+            ViewBag.GridNewArrivalsImage = gridNewArrivalsImage;
 
             return View("~/Views/Admin/AdminBoutique/Index.cshtml");
         }
@@ -59,6 +77,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
             var allowed = new[] { ".mp4", ".webm", ".mov" };
             var ext = Path.GetExtension(file.FileName).ToLower();
+
             if (!allowed.Contains(ext))
             {
                 TempData["Error"] = "Only MP4, WebM, or MOV files allowed.";
@@ -78,7 +97,9 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             var path = Path.Combine(folder, fileName);
 
             using (var stream = new FileStream(path, FileMode.Create))
+            {
                 await file.CopyToAsync(stream);
+            }
 
             var maxOrder = await _db.BoutiqueMedia
                 .Where(m => m.Type == "video")
@@ -93,17 +114,23 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             });
 
             await _db.SaveChangesAsync();
+
             TempData["Success"] = "Video uploaded successfully.";
             return RedirectToAction("Index");
         }
 
-        // POST: Upload Men or Women image
+        // POST: Upload image
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UploadImage(IFormFile file, string type)
         {
             if (file == null || file.Length == 0 ||
-                (type != "men" && type != "women" && type !="newarrivals"))
+                (type != "men" &&
+                 type != "women" &&
+                 type != "newarrivals" &&
+                 type != "grid-men" &&
+                 type != "grid-women" &&
+                 type != "grid-newarrivals"))
             {
                 TempData["Error"] = "Invalid request.";
                 return RedirectToAction("Index");
@@ -111,6 +138,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
 
             var allowed = new[] { ".jpg", ".jpeg", ".png", ".webp" };
             var ext = Path.GetExtension(file.FileName).ToLower();
+
             if (!allowed.Contains(ext))
             {
                 TempData["Error"] = "Only JPG, PNG or WebP images allowed.";
@@ -124,7 +152,9 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             var path = Path.Combine(folder, fileName);
 
             using (var stream = new FileStream(path, FileMode.Create))
+            {
                 await file.CopyToAsync(stream);
+            }
 
             // Remove old image of same type
             var old = await _db.BoutiqueMedia
@@ -134,8 +164,12 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             foreach (var o in old)
             {
                 var oldPath = Path.Combine(_env.WebRootPath, o.Url.TrimStart('/'));
+
                 if (System.IO.File.Exists(oldPath))
+                {
                     System.IO.File.Delete(oldPath);
+                }
+
                 _db.BoutiqueMedia.Remove(o);
             }
 
@@ -147,8 +181,17 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
             });
 
             await _db.SaveChangesAsync();
-            string label = type == "men" ? "Men's" : type == "women" ? "Women's" : "New Arrivals";
+
+            string label =
+                type == "men" ? "Men's" :
+                type == "women" ? "Women's" :
+                type == "newarrivals" ? "New Arrivals" :
+                type == "grid-men" ? "Grid Men's" :
+                type == "grid-women" ? "Grid Women's" :
+                "Grid New Arrivals";
+
             TempData["Success"] = $"{label} image updated.";
+
             return RedirectToAction("Index");
         }
 
@@ -158,16 +201,23 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         public async Task<IActionResult> DeleteVideo(int id)
         {
             var media = await _db.BoutiqueMedia.FindAsync(id);
+
             if (media != null)
             {
                 var filePath = Path.Combine(_env.WebRootPath, media.Url.TrimStart('/'));
+
                 if (System.IO.File.Exists(filePath))
+                {
                     System.IO.File.Delete(filePath);
+                }
 
                 _db.BoutiqueMedia.Remove(media);
+
                 await _db.SaveChangesAsync();
+
                 TempData["Success"] = "Video deleted.";
             }
+
             return RedirectToAction("Index");
         }
 
@@ -177,11 +227,14 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         public async Task<IActionResult> ToggleVideo(int id)
         {
             var media = await _db.BoutiqueMedia.FindAsync(id);
+
             if (media != null)
             {
                 media.IsActive = !media.IsActive;
+
                 await _db.SaveChangesAsync();
             }
+
             return RedirectToAction("Index");
         }
     }
