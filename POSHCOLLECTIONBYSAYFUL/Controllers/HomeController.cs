@@ -84,6 +84,8 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers
         public IActionResult Faq() => View();
         public IActionResult StoreLocator() => View();
 
+        public IActionResult PrivacyPolicy() => View();
+
         public IActionResult Contact()
         {
             return View(new ContactViewModel());

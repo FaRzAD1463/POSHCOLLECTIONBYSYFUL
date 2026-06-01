@@ -60,8 +60,11 @@
         <a asp-area="" asp-controller="Home" asp-action="About">About</a>
         <a asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
         <a asp-area="" asp-controller="Home" asp-action="SizeGuide">Size Guide</a>
-        <a asp-area="" asp-controller="Home" asp-action="ShippingReturns">Shipping &amp; Returns</a>
+        <a asp-area="" asp-controller="Home"
+           asp-action="ShippingReturns">Shipping &amp; Returns</a>
         <a asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a>
+        <a asp-area="" asp-controller="Home"
+           asp-action="PrivacyPolicy">Privacy Policy</a>
 
         @if (User.Identity!.IsAuthenticated)
         {
@@ -78,7 +81,8 @@
         else
         {
             <a asp-area="" asp-controller="Account" asp-action="Login">Sign In</a>
-            <a asp-area="" asp-controller="Account" asp-action="Register">Create Account</a>
+            <a asp-area="" asp-controller="Account"
+               asp-action="Register">Create Account</a>
         }
         <a asp-area="" asp-controller="Cart" asp-action="Index">My Bag</a>
     </nav>
@@ -190,11 +194,11 @@
                            asp-controller="Dashboard"
                            asp-action="Index"
                            style="font-size:0.65rem;
-                                              letter-spacing:0.1em;
-                                              font-weight:700;
-                                              color:var(--gold);
-                                              border:1px solid var(--gold);
-                                              padding:4px 10px;">
+                                          letter-spacing:0.1em;
+                                          font-weight:700;
+                                          color:var(--gold);
+                                          border:1px solid var(--gold);
+                                          padding:4px 10px;">
                             ADMIN
                         </a>
                     }
@@ -216,9 +220,7 @@
                           asp-action="Logout"
                           method="post"
                           style="display:inline">
-
                         @Html.AntiForgeryToken()
-
                         <button type="submit" class="icon-btn">
                             <i class="fa fa-right-from-bracket"></i>
                         </button>
@@ -254,13 +256,19 @@
 
             <div class="footer-brand">
                 <h2>POSH COLLECTIONS</h2>
-                <p>By Syful &mdash; Premium clothing crafted for those who value refinement, quality, and timeless style.</p>
-                <p style="margin-top:10px; font-size:0.78rem; color:rgba(255,255,255,0.5); line-height:1.8;">
-                    <i class="fa fa-location-dot" style="color:var(--gold); margin-right:6px;"></i>
+                <p>
+                    By Syful &mdash; Premium clothing crafted for those who value
+                    refinement, quality, and timeless style.
+                </p>
+                <p style="margin-top:10px; font-size:0.78rem;
+                           color:rgba(255,255,255,0.5); line-height:1.8;">
+                    <i class="fa fa-location-dot"
+                       style="color:var(--gold); margin-right:6px;"></i>
                     House-35, Road-04, Block-D, Banasree, Rampura, Dhaka 1219
                 </p>
                 <p style="font-size:0.78rem; color:rgba(255,255,255,0.5); margin-top:6px;">
-                    <i class="fa fa-phone" style="color:var(--gold); margin-right:6px;"></i>
+                    <i class="fa fa-phone"
+                       style="color:var(--gold); margin-right:6px;"></i>
                     01874-365699
                 </p>
             </div>
@@ -277,17 +285,23 @@
 
             <div class="footer-col">
                 <h4>Help</h4>
-                <a asp-area="" asp-controller="Home" asp-action="SizeGuide">Size Guide</a>
+                <a asp-area="" asp-controller="Home"
+                   asp-action="SizeGuide">Size Guide</a>
                 <a asp-area="" asp-controller="Home"
                    asp-action="ShippingReturns">Shipping &amp; Returns</a>
-                <a asp-area="" asp-controller="Home" asp-action="Contact">Contact Us</a>
+                <a asp-area="" asp-controller="Home"
+                   asp-action="Contact">Contact Us</a>
                 <a asp-area="" asp-controller="Home" asp-action="Faq">FAQ</a>
-                <a asp-area="" asp-controller="Track" asp-action="Index">Track Order</a>
+                <a asp-area="" asp-controller="Track"
+                   asp-action="Index">Track Order</a>
+                <a asp-area="" asp-controller="Home"
+                   asp-action="PrivacyPolicy">Privacy Policy</a>
             </div>
 
             <div class="footer-col">
                 <h4>Connect With Us</h4>
-                <a href="https://www.facebook.com/poshcollectionsbysyful" target="_blank">
+                <a href="https://www.facebook.com/poshcollectionsbysyful"
+                   target="_blank">
                     <i class="fab fa-facebook"></i> Facebook
                 </a>
                 <a href="https://wa.me/8801874365699"
@@ -299,9 +313,14 @@
 
         </div>
         <div class="footer-bottom">
-            <p>&copy; @DateTime.Now.Year POSH COLLECTIONS BY SYFUL. All rights reserved.</p>
+            <p>
+                &copy; @DateTime.Now.Year POSH COLLECTIONS BY SYFUL.
+                All rights reserved.
+            </p>
         </div>
     </footer>
+
+   
 
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
