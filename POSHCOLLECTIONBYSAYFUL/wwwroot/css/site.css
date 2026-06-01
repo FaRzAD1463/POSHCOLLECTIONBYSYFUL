@@ -4148,6 +4148,87 @@ main {
         padding: 20px 12px 48px;
     }
 }
+
+/* ============================================================
+   PAGE LOADER
+   ============================================================ */
+#page-loader {
+    position: fixed;
+    inset: 0;
+    background: #0a1a10;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+    #page-loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+.loader-inner {
+    text-align: center;
+    animation: loaderFadeIn 0.8s ease both;
+}
+
+.loader-brand {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+    .loader-brand span {
+        color: var(--gold-light);
+    }
+
+.loader-sub {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.38em;
+    color: rgba(201,168,76,0.5);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.loader-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto;
+    animation: loaderLine 1s ease 0.3s forwards;
+}
+
+@keyframes loaderFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loaderLine {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 120px;
+    }
+}
+
+
 /* ============================================================
    HOMEPAGE — PADDING & NAVBAR FIXES
    ============================================================ */

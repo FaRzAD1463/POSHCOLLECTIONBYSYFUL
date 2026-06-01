@@ -2,6 +2,30 @@
    POSH COLLECTION BY SYFUL — site.js
    ============================================================ */
 
+// ── PAGE LOADER ──
+(function () {
+    var loader = document.getElementById('page-loader');
+    if (!loader) return;
+
+    function hideLoader() {
+        setTimeout(function () {
+            loader.classList.add('hidden');
+        }, 1200);
+    }
+
+    if (document.readyState === 'complete') {
+        hideLoader();
+    } else {
+        window.addEventListener('load', hideLoader);
+    }
+
+    // Hide on back/forward navigation
+    window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+            loader.classList.add('hidden');
+        }
+    });
+})();
 
 const navbar = document.querySelector('.navbar');
 
@@ -16,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    /* ── HERO SLIDER ── */
+    /* ── 2. HERO SLIDER ── */
     const sliderTrack = document.getElementById('sliderTrack');
     const sliderDots = document.getElementById('sliderDots');
     const slideLabels = document.querySelectorAll('.slide-label');
@@ -38,11 +62,9 @@ document.addEventListener('DOMContentLoaded', function () {
             current = (index + slides.length) % slides.length;
             sliderTrack.style.transform = `translateX(-${current * 100}%)`;
 
-            // Update dots
             document.querySelectorAll('.dot').forEach((d, i) =>
                 d.classList.toggle('active', i === current));
 
-            // Update labels
             slideLabels.forEach((l, i) =>
                 l.classList.toggle('active', i === current));
         }
@@ -60,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
         resetTimer();
     }
 
-    /* ── TOUCHPAD SWIPE NAVIGATION ── */
+    /* ── 3. TOUCHPAD SWIPE NAVIGATION ── */
     let touchStartX = 0;
     let touchStartY = 0;
 
@@ -80,7 +102,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }, { passive: true });
 
-    // Mouse wheel horizontal scroll (trackpad two-finger swipe)
     let wheelTimer;
     document.addEventListener('wheel', function (e) {
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 60) {
@@ -93,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }, { passive: true });
 
-    /* ── 2. MOBILE MENU ── */
+    /* ── 4. MOBILE MENU ── */
     const hamburger = document.querySelector('.hamburger');
     const mobileMenu = document.querySelector('.mobile-menu');
     const overlayBg = document.querySelector('.overlay-bg');
@@ -117,7 +138,6 @@ document.addEventListener('DOMContentLoaded', function () {
     closeBtn?.addEventListener('click', closeMenu);
     overlayBg?.addEventListener('click', closeMenu);
 
-    
     /* ── 5. WISHLIST TOGGLE ── */
     document.querySelectorAll('.wishlist-toggle').forEach(btn => {
         btn.addEventListener('click', function () {
@@ -153,14 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    /* ── 6. PAGE FADE IN ── */
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.4s ease';
-    requestAnimationFrame(() => {
-        document.body.style.opacity = '1';
-    });
-
-    /* ── 7. PRODUCT CARD SCROLL REVEAL ── */
+    /* ── 6. PRODUCT CARD SCROLL REVEAL ── */
     if ('IntersectionObserver' in window) {
         const cards = document.querySelectorAll('.product-card');
         const observer = new IntersectionObserver((entries) => {
@@ -183,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    /* ── 8. AUTO CLOSE ADMIN ALERTS — closes ALL alerts not just first ── */
+    /* ── 7. AUTO CLOSE ADMIN ALERTS ── */
     document.querySelectorAll('.admin-alert').forEach(alert => {
         setTimeout(() => {
             alert.style.transition = 'opacity 0.5s ease';
@@ -195,8 +208,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /* ── IMAGE PROTECTION ── */
-
-// Block right-click context menu on images
 document.addEventListener('contextmenu', function (e) {
     if (e.target.tagName === 'IMG') {
         e.preventDefault();
@@ -204,7 +215,6 @@ document.addEventListener('contextmenu', function (e) {
     }
 });
 
-// Block drag and drop saving of images
 document.addEventListener('dragstart', function (e) {
     if (e.target.tagName === 'IMG') {
         e.preventDefault();
@@ -212,14 +222,11 @@ document.addEventListener('dragstart', function (e) {
     }
 });
 
-// Block keyboard shortcuts
 document.addEventListener('keydown', function (e) {
-    // Disable Ctrl+S (Save page)
     if (e.ctrlKey && e.key === 's') {
         e.preventDefault();
         return false;
     }
-    // Disable Ctrl+U (View source)
     if (e.ctrlKey && e.key === 'u') {
         e.preventDefault();
         return false;
@@ -261,3 +268,71 @@ function pulseCartIcon() {
 function getAntiForgeryToken() {
     return document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 }
+
+// ── BOUTIQUE VIDEO SLIDER ──
+(function () {
+    var track = document.getElementById('bvTrack');
+    if (!track) return;
+
+    var dotsWrap = document.getElementById('bvDots');
+    var slides = track.querySelectorAll('.bv-slide');
+    var total = slides.length;
+    var current = 0;
+
+    if (total === 0) return;
+
+    // Build dots
+    slides.forEach(function (_, i) {
+        if (!dotsWrap) return;
+        var d = document.createElement('button');
+        d.className = 'bv-dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', function () { goTo(i); });
+        dotsWrap.appendChild(d);
+    });
+
+    function goTo(n) {
+        // Pause current video
+        var currentVideo = slides[current].querySelector('video');
+        if (currentVideo) {
+            currentVideo.pause();
+            currentVideo.removeEventListener('ended', onVideoEnded);
+        }
+
+        current = (n + total) % total;
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+
+        // Update dots
+        if (dotsWrap) {
+            dotsWrap.querySelectorAll('.bv-dot').forEach(function (d, i) {
+                d.classList.toggle('active', i === current);
+            });
+        }
+
+        // Play new video and listen for end
+        var nextVideo = slides[current].querySelector('video');
+        if (nextVideo) {
+            nextVideo.currentTime = 0;
+            nextVideo.play().catch(function () { });
+            nextVideo.addEventListener('ended', onVideoEnded);
+        } else {
+            setTimeout(function () { goTo(current + 1); }, 5000);
+        }
+    }
+
+    function onVideoEnded() {
+        goTo(current + 1);
+    }
+
+    // Hide placeholder if first video loads
+    var firstVideo = slides[0] ? slides[0].querySelector('video') : null;
+    if (firstVideo) {
+        firstVideo.addEventListener('canplay', function () {
+            var ph = document.getElementById('bvPlaceholder');
+            if (ph) ph.style.display = 'none';
+        }, { once: true });
+    }
+
+    window.bvMove = function (dir) { goTo(current + dir); };
+
+    goTo(0);
+})();
