@@ -4797,12 +4797,13 @@ body.page-home {
 
 .boutique-video-hero {
     position: relative;
+    width: 100%;
     height: 70vh;
     min-height: 400px;
-    overflow:hidden;
+    overflow: hidden;
     display: flex;
-    align-items:center;
-    justify-content:center;
+    align-items: center;
+    justify-content: center;
     background: var(--green);
 }
 
@@ -4820,7 +4821,7 @@ body.page-home {
 .boutique-video-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient( to bottom, rgba(10,25,16,0.3) 0%, rgba(10,25,16,0.5) 60%, rgba(10,25,16,0.85) 100% );
+    background: linear-gradient( to bottom, rgba(10,25,16,0.05) 0%, rgba(10,25,16,0.15) 60%, rgba(10,25,16,0.4) 100% );
 }
 
 
@@ -5549,11 +5550,20 @@ body.page-home {
 }
 
 .bv-media {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: cover;
-    opacity: 0.45;
+    object-position: center center;
+    opacity: 1;
     display: block;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .bv-arrow {
@@ -5614,16 +5624,26 @@ body.page-home {
         border-radius: 4px;
     }
 
-@media (max-width: 767px) {
-    .bv-arrow {
-        display: none;
-    }
-
-    .bv-dots {
-        bottom: 60px;
+@media (max-width: 1023px) {
+    .boutique-video-hero {
+        height: 60vh;
+        min-height: 350px;
     }
 }
- 
+
+@media (max-width: 767px) {
+    .boutique-video-hero {
+        height: 50vh;
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .boutique-video-hero {
+        height: 45vh;
+        min-height: 240px;
+    }
+}
 
 
        
