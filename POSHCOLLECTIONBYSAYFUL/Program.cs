@@ -72,7 +72,7 @@ builder.Services.AddSession(options =>
 // ── Global request body size limit (25 MB) ──
 builder.WebHost.ConfigureKestrel(serverOptions =>
 {
-    serverOptions.Limits.MaxRequestBodySize = 25 * 1024 * 1024;
+    serverOptions.Limits.MaxRequestBodySize = 50 * 1024 * 1024;
 });
 
 // LOW FIX #1 — Rate limiting

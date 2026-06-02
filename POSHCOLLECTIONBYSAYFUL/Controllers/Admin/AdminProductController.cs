@@ -18,7 +18,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
         private static readonly string[] AllowedMimeTypes =
             { "image/jpeg", "image/png", "image/webp" };
 
-        private const long MaxFileSizeBytes = 5 * 1024 * 1024; // 5 MB per image
+        private const long MaxFileSizeBytes = 50 * 1024 * 1024; // 50 MB per image
 
         public AdminProductController(ApplicationDbContext db, IWebHostEnvironment env)
         {
@@ -209,7 +209,7 @@ namespace POSHCOLLECTIONBYSYFUL.Controllers.Admin
             if (file.Length > MaxFileSizeBytes)
             {
                 modelState.AddModelError(fieldName,
-                    $"Image must be under 5 MB. '{file.FileName}' is too large.");
+                    $"Image must be under 50 MB. '{file.FileName}' is too large.");
                 return null;
             }
 
